@@ -1,0 +1,82 @@
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 7 5 * *' # dia 5 de cada mês, 3h23 em Maués
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Coletar no INEP o que mudou
+        if: github.event_name != 'push'
+        run: python scripts/coletar_escolas.py
+      - name: Validar os dados
+        run: python scripts/coletar_escolas.py --validar
+      - run: python -m unittest discover tests
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - if: github.event_name != 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: dados
+          path: public/data
+
+  publicar:
+    needs: montar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+  # Guarda no repositório os dados que acabaram de ir ao ar.
+  registrar:
+    if: github.event_name != 'push'
+    needs: publicar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v8
+        with:
+          name: dados
+          path: public/data
+      - run: |
+          git config user.name 'AdamGabriel1'
+          git config user.email 'adamgabriel289@gmail.com'
+          git add public/data
+          git diff --cached --quiet || { git commit -m 'Atualiza os dados do Censo Escolar' && git push; }

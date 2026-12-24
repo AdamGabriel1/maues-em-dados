@@ -1,0 +1,4103 @@
+{
+ "meta": {
+  "fonte": "INEP, Microdados do Censo Escolar da Educação Básica",
+  "verificado_em": "2026-12-24",
+  "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip",
+  "ano_referencia": 2025,
+  "coletado_em": "2026-12-24"
+ },
+ "dados": [
+  {
+   "codigo": "13251236",
+   "nome": "CENTRO DE EDUCACAO INDIGENA - MAUES",
+   "rede": "Estadual",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 248,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 65,
+    "medio": 183,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13089960",
+   "nome": "CENTRO DE EDUCACAO TECNOLOGICA DO AMAZONAS - CETAM",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 176,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": false,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": true
+   }
+  },
+  {
+   "codigo": "13062760",
+   "nome": "CENTRO EDUCACIONAL BATISTA EMANUEL DE MAUES",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 297,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 297,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13104748",
+   "nome": "CENTRO EDUCACIONAL JARDIM IMACULADO CORACAO DE MARIA",
+   "rede": "Privada",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 75,
+   "etapas": {
+    "infantil": 49,
+    "fundamental": 26,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13105531",
+   "nome": "CENTRO EDUCACIONAL PE ARMANDO RIZZA",
+   "rede": "Privada",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 124,
+   "etapas": {
+    "infantil": 22,
+    "fundamental": 102,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13100068",
+   "nome": "CENTRO EDUCACIONAL SANTA RITA DE CASSIA",
+   "rede": "Privada",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 77,
+   "etapas": {
+    "infantil": 11,
+    "fundamental": 66,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13232207",
+   "nome": "CENTRO RURAL DE ENSINO COM MEDIACAO TECNOLOGICA DE MAUES",
+   "rede": "Estadual",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 877,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 877,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13106856",
+   "nome": "CRECHE MUN GUILHERME EURY DE OLIVEIRA LEITE",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 236,
+   "etapas": {
+    "infantil": 236,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13106848",
+   "nome": "CRECHE MUNICIPAL RAIMUNDA MARTINS LEITE",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 446,
+   "etapas": {
+    "infantil": 446,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13106015",
+   "nome": "CRECHE MUNICIPAL RAIMUNDO DE OLIVEIRA LEITE",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 462,
+   "etapas": {
+    "infantil": 462,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039849",
+   "nome": "ESC MUC LUIZ GONZAGA LAVAREDA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 11,
+   "etapas": {
+    "infantil": 2,
+    "fundamental": 9,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13064800",
+   "nome": "ESC MUN ADOLFO PANDURA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 48,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 41,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13041029",
+   "nome": "ESC MUN AFLAUDIZIO ANTONIO CORREA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 45,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 38,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040189",
+   "nome": "ESC MUN ALDAIR BATISTA ALEGRIA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 43,
+   "etapas": {
+    "infantil": 8,
+    "fundamental": 35,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13093789",
+   "nome": "ESC MUN ALFREDO MAISTER",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 62,
+   "etapas": {
+    "infantil": 10,
+    "fundamental": 52,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040391",
+   "nome": "ESC MUN ANACLETO MATOS FERREIRA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 33,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 33,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039504",
+   "nome": "ESC MUN APARICIO DE MIRANDA LEAO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 149,
+   "etapas": {
+    "infantil": 29,
+    "fundamental": 120,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039830",
+   "nome": "ESC MUN ARGEMIRO MARTINS MONTEIRO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 26,
+   "etapas": {
+    "infantil": 4,
+    "fundamental": 22,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039539",
+   "nome": "ESC MUN BENEDITO MESSIAS DE OLIVEIRA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 33,
+   "etapas": {
+    "infantil": 4,
+    "fundamental": 29,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040936",
+   "nome": "ESC MUN BERNARDINO CARDELLY",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 15,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 9,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040774",
+   "nome": "ESC MUN BERNARDO VALENTIM DE LIMA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 71,
+   "etapas": {
+    "infantil": 12,
+    "fundamental": 54,
+    "medio": 0,
+    "eja": 5
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078771",
+   "nome": "ESC MUN BERTUDO COSTA LIMA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 38,
+   "etapas": {
+    "infantil": 5,
+    "fundamental": 33,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039571",
+   "nome": "ESC MUN BOA ESPERANCA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 50,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 36,
+    "medio": 0,
+    "eja": 7
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13060074",
+   "nome": "ESC MUN BOA ESPERANCA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 43,
+   "etapas": {
+    "infantil": 8,
+    "fundamental": 35,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039555",
+   "nome": "ESC MUN BOA ESPERANCA I",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 90,
+   "etapas": {
+    "infantil": 17,
+    "fundamental": 62,
+    "medio": 0,
+    "eja": 11
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13085395",
+   "nome": "ESC MUN BOM JARDIM",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 15,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 9,
+    "medio": 0,
+    "eja": 6
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13093797",
+   "nome": "ESC MUN BOM PASTOR",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 10,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 10,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039610",
+   "nome": "ESC MUN CARLOS JOSE ESTEVES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 18,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 12,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059629",
+   "nome": "ESC MUN CAROLINO DIAS DOS SANTOS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 69,
+   "etapas": {
+    "infantil": 16,
+    "fundamental": 48,
+    "medio": 0,
+    "eja": 5
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039636",
+   "nome": "ESC MUN CESAR AUGUSTO GADELHA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 31,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 31,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040197",
+   "nome": "ESC MUN CLARICE PARINTINS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 74,
+   "etapas": {
+    "infantil": 11,
+    "fundamental": 55,
+    "medio": 0,
+    "eja": 8
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039970",
+   "nome": "ESC MUN CONCEICAO CAVALCANTE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 28,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 21,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040847",
+   "nome": "ESC MUN DE ED EM TEMPO INTEGRAL SALUM DE ALMEIDA",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 388,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 388,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": true,
+    "informatica": true
+   }
+  },
+  {
+   "codigo": "13041053",
+   "nome": "ESC MUN DEP DARCY AUGUSTO MICHILES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 46,
+   "etapas": {
+    "infantil": 5,
+    "fundamental": 30,
+    "medio": 0,
+    "eja": 11
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059823",
+   "nome": "ESC MUN DIVINO ESPIRITO SANTO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 48,
+   "etapas": {
+    "infantil": 13,
+    "fundamental": 35,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039660",
+   "nome": "ESC MUN DOM PEDRO I",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 43,
+   "etapas": {
+    "infantil": 8,
+    "fundamental": 35,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078798",
+   "nome": "ESC MUN DONGA MICHILES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 26,
+   "etapas": {
+    "infantil": 5,
+    "fundamental": 21,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13060015",
+   "nome": "ESC MUN EDMUNDO MENDONCA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 19,
+   "etapas": {
+    "infantil": 3,
+    "fundamental": 16,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040782",
+   "nome": "ESC MUN ELIZARDO RODRIGUES GARCIA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 43,
+   "etapas": {
+    "infantil": 9,
+    "fundamental": 34,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078763",
+   "nome": "ESC MUN ELVIRA DOS SANTOS LABORDA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 24,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 14,
+    "medio": 0,
+    "eja": 10
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040200",
+   "nome": "ESC MUN EMILIANO PALHETA DE OLIVEIRA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 33,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 26,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040529",
+   "nome": "ESC MUN ENEIAS DIAS DE ALBUQUERQUE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 45,
+   "etapas": {
+    "infantil": 9,
+    "fundamental": 31,
+    "medio": 0,
+    "eja": 5
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13082477",
+   "nome": "ESC MUN ERISON DOS SANTOS NEGREIROS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 13,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 13,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13093800",
+   "nome": "ESC MUN FRANCISCA PINHEIRO DE MIRANDA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 52,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 45,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13069098",
+   "nome": "ESC MUN FRANCISCO DAS CHAGAS GOES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 101,
+   "etapas": {
+    "infantil": 14,
+    "fundamental": 87,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": true,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039679",
+   "nome": "ESC MUN FRANCISCO LOPES CAVALCANTE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 47,
+   "etapas": {
+    "infantil": 4,
+    "fundamental": 43,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059998",
+   "nome": "ESC MUN FRANCISCO PEREIRA DE OLIVEIRA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 19,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 19,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040642",
+   "nome": "ESC MUN GERVAZIO BATISTA DE MATOS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 55,
+   "etapas": {
+    "infantil": 10,
+    "fundamental": 34,
+    "medio": 0,
+    "eja": 11
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040928",
+   "nome": "ESC MUN GUALTER DE ALMEIDA E SILVA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 8,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 8,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059858",
+   "nome": "ESC MUN HERMINIO ALMEIDA DE SOUZA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 53,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 40,
+    "medio": 0,
+    "eja": 7
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": false,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039806",
+   "nome": "ESC MUN HIGINA BONILHA ROLIN",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 70,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 63,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039873",
+   "nome": "ESC MUN INDIGENA ANUMAREHIT I",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 107,
+   "etapas": {
+    "infantil": 23,
+    "fundamental": 69,
+    "medio": 0,
+    "eja": 15
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13072439",
+   "nome": "ESC MUN INDIGENA APEHURI AGKUKAG",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 18,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 18,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": false,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078682",
+   "nome": "ESC MUN INDIGENA ARIANTY ERUT HAT",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 67,
+   "etapas": {
+    "infantil": 13,
+    "fundamental": 54,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039865",
+   "nome": "ESC MUN INDIGENA AWYATO WUEREHIG",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 17,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 17,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039652",
+   "nome": "ESC MUN INDIGENA GAP NUIRUHIG",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 146,
+   "etapas": {
+    "infantil": 30,
+    "fundamental": 116,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040006",
+   "nome": "ESC MUN INDIGENA KARAWIN",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 66,
+   "etapas": {
+    "infantil": 8,
+    "fundamental": 58,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039512",
+   "nome": "ESC MUN INDIGENA MAIG-MAIG",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 19,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 19,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039962",
+   "nome": "ESC MUN INDIGENA MANOEL MICHILES FILHO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 115,
+   "etapas": {
+    "infantil": 13,
+    "fundamental": 102,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078704",
+   "nome": "ESC MUN INDIGENA MIKOI POHYT",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 59,
+   "etapas": {
+    "infantil": 12,
+    "fundamental": 47,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039881",
+   "nome": "ESC MUN INDIGENA MOPYI",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 61,
+   "etapas": {
+    "infantil": 13,
+    "fundamental": 48,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040839",
+   "nome": "ESC MUN INDIGENA MUSUEMPO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 21,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 21,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078658",
+   "nome": "ESC MUN INDIGENA MYPYNUGKURI",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 91,
+   "etapas": {
+    "infantil": 8,
+    "fundamental": 83,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13072455",
+   "nome": "ESC MUN INDIGENA NETAP WO OKAWIANO HAP",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 23,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 23,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13060031",
+   "nome": "ESC MUN INDIGENA NUITU-NUITU YWYT OKPY",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 97,
+   "etapas": {
+    "infantil": 14,
+    "fundamental": 83,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040081",
+   "nome": "ESC MUN INDIGENA NYIWA I",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 57,
+   "etapas": {
+    "infantil": 12,
+    "fundamental": 45,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078801",
+   "nome": "ESC MUN INDIGENA OK ARI",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 51,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 51,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13099728",
+   "nome": "ESC MUN INDIGENA PATAWI",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 88,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 88,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039997",
+   "nome": "ESC MUN INDIGENA PURATIG",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 36,
+   "etapas": {
+    "infantil": 5,
+    "fundamental": 31,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078828",
+   "nome": "ESC MUN INDIGENA PYSYEHYRETETE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 41,
+   "etapas": {
+    "infantil": 10,
+    "fundamental": 31,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078780",
+   "nome": "ESC MUN INDIGENA SAKUKUIG",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 28,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 22,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040669",
+   "nome": "ESC MUN INDIGENA SAO THOMAS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 31,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 31,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078852",
+   "nome": "ESC MUN INDIGENA SARI APE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 15,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 15,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059653",
+   "nome": "ESC MUN INDIGENA SEHAY YPY KORO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 9,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 9,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059904",
+   "nome": "ESC MUN INDIGENA TRIBO SATERE MAWE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 111,
+   "etapas": {
+    "infantil": 14,
+    "fundamental": 97,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059807",
+   "nome": "ESC MUN INDIGENA UIHIRE I",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 108,
+   "etapas": {
+    "infantil": 40,
+    "fundamental": 68,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13099752",
+   "nome": "ESC MUN INDIGENA UNIA PARA ASY",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 24,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 24,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040120",
+   "nome": "ESC MUN INDIGENA UNIAMOIRE I",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 79,
+   "etapas": {
+    "infantil": 13,
+    "fundamental": 66,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040766",
+   "nome": "ESC MUN INDIGENA UNIAWASAP I",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 137,
+   "etapas": {
+    "infantil": 22,
+    "fundamental": 104,
+    "medio": 0,
+    "eja": 11
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13099736",
+   "nome": "ESC MUN INDIGENA WAIAROP I",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 65,
+   "etapas": {
+    "infantil": 9,
+    "fundamental": 56,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040049",
+   "nome": "ESC MUN INDIGENA WANTERU",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 30,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 24,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13099744",
+   "nome": "ESC MUN INDIGENA WANUWAIREHIG",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 52,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 45,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059645",
+   "nome": "ESC MUN INDIGENA WARANA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 100,
+   "etapas": {
+    "infantil": 20,
+    "fundamental": 80,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078640",
+   "nome": "ESC MUN INDIGENA WARANA SA YWY",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 34,
+   "etapas": {
+    "infantil": 8,
+    "fundamental": 26,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": false,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040731",
+   "nome": "ESC MUN INDIGENA WASIRI",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 145,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 145,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078887",
+   "nome": "ESC MUN INDIGENA WE EHOG",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 26,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 26,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": false,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078720",
+   "nome": "ESC MUN INDIGENA WEGKI A WATO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": true,
+   "matriculas": 31,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 31,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13307380",
+   "nome": "ESC MUN INSTITUTO EDUCACIONAL BOAS NOVAS",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 283,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 283,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059688",
+   "nome": "ESC MUN JACINTO SOARES DOS SANTOS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 51,
+   "etapas": {
+    "infantil": 9,
+    "fundamental": 36,
+    "medio": 0,
+    "eja": 6
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039580",
+   "nome": "ESC MUN JAYME BENCHAYA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 7,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 7,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039938",
+   "nome": "ESC MUN JOANA QUINTINO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 35,
+   "etapas": {
+    "infantil": 8,
+    "fundamental": 27,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040260",
+   "nome": "ESC MUN JOAO CIRILO DE NEGREIROS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 29,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 23,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039792",
+   "nome": "ESC MUN JOAO DA ILHA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 31,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 24,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078631",
+   "nome": "ESC MUN JOAO FERREIRA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 29,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 23,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039822",
+   "nome": "ESC MUN JOAO GABRIEL",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 121,
+   "etapas": {
+    "infantil": 15,
+    "fundamental": 96,
+    "medio": 0,
+    "eja": 10
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13064789",
+   "nome": "ESC MUN JOAO PEREIRA DE MEDEIROS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 52,
+   "etapas": {
+    "infantil": 11,
+    "fundamental": 41,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040545",
+   "nome": "ESC MUN JOSE DA SILVA CARDOSO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 63,
+   "etapas": {
+    "infantil": 11,
+    "fundamental": 45,
+    "medio": 0,
+    "eja": 7
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13085409",
+   "nome": "ESC MUN JOSE DAVINO FERREIRA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 8,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 8,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040146",
+   "nome": "ESC MUN JOSE FRANCISCO DA CUNHA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 34,
+   "etapas": {
+    "infantil": 11,
+    "fundamental": 23,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040987",
+   "nome": "ESC MUN JOSE LEAO DE ARAUJO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 44,
+   "etapas": {
+    "infantil": 11,
+    "fundamental": 33,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059718",
+   "nome": "ESC MUN JOSE PERRONE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 59,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 59,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040278",
+   "nome": "ESC MUN JULIAO SILVA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 72,
+   "etapas": {
+    "infantil": 15,
+    "fundamental": 57,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040626",
+   "nome": "ESC MUN JULIO AUGUSTO CARDELLY",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 24,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 18,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": false,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040740",
+   "nome": "ESC MUN JURACEMA LIRA NEGREIROS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 21,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 21,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13041070",
+   "nome": "ESC MUN LAURIANO FREIRE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 77,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 71,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078755",
+   "nome": "ESC MUN LEMOS BARBOSA DOS SANTOS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 47,
+   "etapas": {
+    "infantil": 9,
+    "fundamental": 38,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040995",
+   "nome": "ESC MUN LUZ DE VERDADE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 56,
+   "etapas": {
+    "infantil": 12,
+    "fundamental": 31,
+    "medio": 0,
+    "eja": 13
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13064797",
+   "nome": "ESC MUN MANOEL CORREA DORZANE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 42,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 35,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039709",
+   "nome": "ESC MUN MANOEL MACEDO DE SOUZA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 48,
+   "etapas": {
+    "infantil": 12,
+    "fundamental": 36,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040375",
+   "nome": "ESC MUN MARCELINO CARDOSO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 41,
+   "etapas": {
+    "infantil": 13,
+    "fundamental": 28,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078810",
+   "nome": "ESC MUN MARIA AMAZONINA FERREIRA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 67,
+   "etapas": {
+    "infantil": 14,
+    "fundamental": 53,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059955",
+   "nome": "ESC MUN MARIA CONCEICAO MEDEIROS DA ROCHA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 81,
+   "etapas": {
+    "infantil": 14,
+    "fundamental": 67,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078739",
+   "nome": "ESC MUN MARIA DO CARMO MOTA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 38,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 27,
+    "medio": 0,
+    "eja": 5
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040324",
+   "nome": "ESC MUN MARIA LENISE ROLIM CRUZ",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 33,
+   "etapas": {
+    "infantil": 5,
+    "fundamental": 28,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040952",
+   "nome": "ESC MUN MARIA MADALENA MULTIMO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 71,
+   "etapas": {
+    "infantil": 16,
+    "fundamental": 55,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039695",
+   "nome": "ESC MUN MARIA MENDES DE OLIVEIRA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 37,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 31,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059866",
+   "nome": "ESC MUN MARIA NILZA LIMA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 10,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 10,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039857",
+   "nome": "ESC MUN MARIO DE ALMEIDA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 59,
+   "etapas": {
+    "infantil": 12,
+    "fundamental": 47,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13078690",
+   "nome": "ESC MUN MILTON BELIZARIO DE PAIVA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 41,
+   "etapas": {
+    "infantil": 9,
+    "fundamental": 32,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13056948",
+   "nome": "ESC MUN MONTE SALEM",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 18,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 18,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040308",
+   "nome": "ESC MUN NELSON DIAS DE OLIVEIRA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 39,
+   "etapas": {
+    "infantil": 11,
+    "fundamental": 28,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040286",
+   "nome": "ESC MUN NIVALDO PEREIRA DE MENEZES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 21,
+   "etapas": {
+    "infantil": 5,
+    "fundamental": 16,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13041045",
+   "nome": "ESC MUN NOEME LEDA LEVY",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 18,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 18,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040944",
+   "nome": "ESC MUN NOSSA SENHORA DA CONCEICAO",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 204,
+   "etapas": {
+    "infantil": 204,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13041037",
+   "nome": "ESC MUN NOVA JERUSALEM",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 33,
+   "etapas": {
+    "infantil": 4,
+    "fundamental": 22,
+    "medio": 0,
+    "eja": 7
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13082507",
+   "nome": "ESC MUN NOVA VIDA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 20,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 20,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13072447",
+   "nome": "ESC MUN OLAVO SILVA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 17,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 10,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040219",
+   "nome": "ESC MUN OSMAR BRANDAO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 36,
+   "etapas": {
+    "infantil": 4,
+    "fundamental": 32,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059700",
+   "nome": "ESC MUN OVIDIO GOMES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 24,
+   "etapas": {
+    "infantil": 4,
+    "fundamental": 20,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040227",
+   "nome": "ESC MUN PADRE DEMETRIO SANNA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 109,
+   "etapas": {
+    "infantil": 16,
+    "fundamental": 87,
+    "medio": 0,
+    "eja": 6
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": true,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040065",
+   "nome": "ESC MUN PADRE LEAO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 104,
+   "etapas": {
+    "infantil": 16,
+    "fundamental": 74,
+    "medio": 0,
+    "eja": 14
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040030",
+   "nome": "ESC MUN PRIMO MICHILES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 36,
+   "etapas": {
+    "infantil": 5,
+    "fundamental": 25,
+    "medio": 0,
+    "eja": 6
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039628",
+   "nome": "ESC MUN PROF EDMUNDO XAVIER DE ALBURQUERQUE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 89,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 71,
+    "medio": 0,
+    "eja": 11
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040316",
+   "nome": "ESC MUN PROF JOAO LEITE DA SILVA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 39,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 33,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040340",
+   "nome": "ESC MUN PROFESSOR MARIO ALMEIDA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 19,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 19,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040723",
+   "nome": "ESC MUN PROFESSORA MARIA INES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 44,
+   "etapas": {
+    "infantil": 9,
+    "fundamental": 26,
+    "medio": 0,
+    "eja": 9
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13072420",
+   "nome": "ESC MUN RAIMUNDA DINELLY DA SILVA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 46,
+   "etapas": {
+    "infantil": 10,
+    "fundamental": 36,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040758",
+   "nome": "ESC MUN RAIMUNDO BENARDINO DA COSTA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 30,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 23,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040790",
+   "nome": "ESC MUN RAIMUNDO DE GOES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 74,
+   "etapas": {
+    "infantil": 14,
+    "fundamental": 60,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040251",
+   "nome": "ESC MUN RAIMUNDO WALMIR MICHILES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 51,
+   "etapas": {
+    "infantil": 8,
+    "fundamental": 43,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13082493",
+   "nome": "ESC MUN RAUL ALVES BARROSO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 82,
+   "etapas": {
+    "infantil": 11,
+    "fundamental": 66,
+    "medio": 0,
+    "eja": 5
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13041088",
+   "nome": "ESC MUN RAULINO PINTO DE ALMEIDA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 12,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 12,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040022",
+   "nome": "ESC MUN SALIME BENCHAYA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 22,
+   "etapas": {
+    "infantil": 5,
+    "fundamental": 17,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059971",
+   "nome": "ESC MUN SANTA LUZIA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 14,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 14,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059637",
+   "nome": "ESC MUN SANTO ANTONIO II",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 33,
+   "etapas": {
+    "infantil": 10,
+    "fundamental": 23,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040464",
+   "nome": "ESC MUN SAO FRANCISCO DAS CHAGAS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 39,
+   "etapas": {
+    "infantil": 8,
+    "fundamental": 31,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13130609",
+   "nome": "ESC MUN SAO FRANCISCO DO TIJUCO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 6,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 6,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040600",
+   "nome": "ESC MUN SAO RAIMUNDO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 17,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 17,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13064835",
+   "nome": "ESC MUN SAO RAIMUNDO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 17,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 17,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040618",
+   "nome": "ESC MUN SAO RAIMUNDO I",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 55,
+   "etapas": {
+    "infantil": 15,
+    "fundamental": 40,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059939",
+   "nome": "ESC MUN SAO SEBASTIAO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 79,
+   "etapas": {
+    "infantil": 14,
+    "fundamental": 65,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040685",
+   "nome": "ESC MUN SEBASTIAO NEGREIROS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 38,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 24,
+    "medio": 0,
+    "eja": 7
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040294",
+   "nome": "ESC MUN SENADOR JOAO BOSCO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 126,
+   "etapas": {
+    "infantil": 26,
+    "fundamental": 100,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040693",
+   "nome": "ESC MUN SENADOR JOAO BOSCO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 48,
+   "etapas": {
+    "infantil": 11,
+    "fundamental": 37,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040707",
+   "nome": "ESC MUN SENADOR JOAO BOSCO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 84,
+   "etapas": {
+    "infantil": 21,
+    "fundamental": 63,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040103",
+   "nome": "ESC MUN SENADORA EUNICE MICHILES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 123,
+   "etapas": {
+    "infantil": 12,
+    "fundamental": 111,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039946",
+   "nome": "ESC MUN SERGIO MAZZINE DE OLIVEIRA LEITE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 88,
+   "etapas": {
+    "infantil": 11,
+    "fundamental": 72,
+    "medio": 0,
+    "eja": 5
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059785",
+   "nome": "ESC MUN SIDNEY LEITE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 11,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 11,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13069128",
+   "nome": "ESC MUN SIDNEY RICARDO DE OLIVEIRA LEITE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 31,
+   "etapas": {
+    "infantil": 8,
+    "fundamental": 23,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040162",
+   "nome": "ESC MUN TANCREDO NEVES",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 41,
+   "etapas": {
+    "infantil": 5,
+    "fundamental": 36,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040804",
+   "nome": "ESC MUN TORQUATO BELIZARIO DOS SANTOS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 48,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 36,
+    "medio": 0,
+    "eja": 5
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13064851",
+   "nome": "ESC MUN TURMA DA MONICA",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 246,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 246,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13059840",
+   "nome": "ESC MUN VITOR RIBEIRO DE SOUZA FILHO",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 9,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 9,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040014",
+   "nome": "ESC PADRE JOHN MAIKA",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 40,
+   "etapas": {
+    "infantil": 7,
+    "fundamental": 33,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040855",
+   "nome": "ESCOLA ESTADUAL ADELAIDE CABRAL",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 171,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 171,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040863",
+   "nome": "ESCOLA ESTADUAL CASTELO BRANCO",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 244,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 244,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040871",
+   "nome": "ESCOLA ESTADUAL CLOVIS NEGREIROS",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 163,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 163,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13100360",
+   "nome": "ESCOLA ESTADUAL JOAO PAULO II",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 293,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 293,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040880",
+   "nome": "ESCOLA ESTADUAL MIRIAM SAKYAMA",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 240,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 215,
+    "medio": 0,
+    "eja": 25
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13099892",
+   "nome": "ESCOLA ESTADUAL PREFEITO DONGA MICHILES",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 501,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 501,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": true,
+    "informatica": true
+   }
+  },
+  {
+   "codigo": "13040898",
+   "nome": "ESCOLA ESTADUAL PROFESSORA SANTINA FELIZOLA",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 545,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 545,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": true,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039733",
+   "nome": "ESCOLA ESTADUAL PROFª MARIA DA GRACA NOGUEIRA",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 1241,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 1241,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": true,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13040901",
+   "nome": "ESCOLA ESTADUAL SAO PEDRO",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 1166,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 888,
+    "medio": 0,
+    "eja": 278
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": true,
+    "informatica": true
+   }
+  },
+  {
+   "codigo": "13040910",
+   "nome": "ESCOLA ESTADUAL WALTON RODRIGUES BIZANTINO",
+   "rede": "Estadual",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 593,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 352,
+    "medio": 0,
+    "eja": 241
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": true,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13110284",
+   "nome": "ESCOLA INFANTIL NOSSA SENHORA DO PERPETUO SOCORRO",
+   "rede": "Privada",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 27,
+   "etapas": {
+    "infantil": 27,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13064819",
+   "nome": "ESCOLA MUN DE EDUCACAO EM TEMPO INTEGRAL LIVRO ABERTO",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 169,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 169,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": true,
+    "informatica": true
+   }
+  },
+  {
+   "codigo": "13106309",
+   "nome": "ESCOLA MUN MANOEL DE MATOS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 19,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 19,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13107410",
+   "nome": "ESCOLA MUNICIPAL ARI FELICIANO DOS SANTOS",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 68,
+   "etapas": {
+    "infantil": 12,
+    "fundamental": 49,
+    "medio": 0,
+    "eja": 7
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": true
+   }
+  },
+  {
+   "codigo": "13039784",
+   "nome": "ESCOLA MUNICIPAL FRANCISCO CANINDE CAVALCANTE",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 709,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 662,
+    "medio": 0,
+    "eja": 47
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": true,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039814",
+   "nome": "ESCOLA MUNICIPAL JANDIRA MC COMB",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 614,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 587,
+    "medio": 0,
+    "eja": 27
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13111531",
+   "nome": "ESCOLA MUNICIPAL JARDIM FRATERNIDADE PADRE SILVIO MIOTTO",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 162,
+   "etapas": {
+    "infantil": 56,
+    "fundamental": 106,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13039482",
+   "nome": "ESCOLA MUNICIPAL SANTINA PRADO DE NEGREIROS",
+   "rede": "Municipal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 190,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 190,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13111540",
+   "nome": "ESCOLA MUNICIPAL SAO JOSE",
+   "rede": "Municipal",
+   "zona": "Rural",
+   "terra_indigena": false,
+   "matriculas": 9,
+   "etapas": {
+    "infantil": 6,
+    "fundamental": 3,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": false,
+    "agua_potavel": true,
+    "energia_rede": false,
+    "biblioteca": false,
+    "quadra": false,
+    "informatica": false
+   }
+  },
+  {
+   "codigo": "13104993",
+   "nome": "FUNDACAO BENEFICENTE PALAVRA VIVA",
+   "rede": "Privada",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 142,
+   "etapas": {
+    "infantil": 142,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": true,
+    "informatica": true
+   }
+  },
+  {
+   "codigo": "13321234",
+   "nome": "IFAM - CAMPUS MAUES",
+   "rede": "Federal",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 448,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 373,
+    "eja": 0
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": true,
+    "informatica": true
+   }
+  },
+  {
+   "codigo": "13104012",
+   "nome": "SESC CLOVIS PRADO DE NEGREIROS",
+   "rede": "Privada",
+   "zona": "Urbana",
+   "terra_indigena": false,
+   "matriculas": 60,
+   "etapas": {
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 60
+   },
+   "infra": {
+    "internet": true,
+    "agua_potavel": true,
+    "energia_rede": true,
+    "biblioteca": true,
+    "quadra": true,
+    "informatica": false
+   }
+  }
+ ]
+}

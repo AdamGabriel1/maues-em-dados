@@ -1,0 +1,353 @@
+{
+ "meta": {
+  "fonte": "INEP, Microdados do Censo Escolar da Educação Básica",
+  "verificado_em": "2026-12-24",
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "ano_referencia": "2007-2025",
+  "coletado_em": "2026-12-24"
+ },
+ "dados": [
+  {
+   "ano": 2007,
+   "escolas": 184,
+   "matriculas": 19657,
+   "etapas": {
+    "infantil": 1771,
+    "fundamental": 14622,
+    "medio": 1944,
+    "eja": 1092
+   },
+   "com_internet": 1,
+   "rurais": 164,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2007.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 21262154",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2008,
+   "escolas": 183,
+   "matriculas": 20476,
+   "etapas": {
+    "infantil": 2125,
+    "fundamental": 14951,
+    "medio": 2163,
+    "eja": 1090
+   },
+   "com_internet": 2,
+   "rurais": 163,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2008.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 21948920",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2009,
+   "escolas": 183,
+   "matriculas": 19116,
+   "etapas": {
+    "infantil": 1878,
+    "fundamental": 14570,
+    "medio": 1990,
+    "eja": 539
+   },
+   "com_internet": 5,
+   "rurais": 163,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2009.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 23728236",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2010,
+   "escolas": 182,
+   "matriculas": 18785,
+   "etapas": {
+    "infantil": 1842,
+    "fundamental": 14502,
+    "medio": 1834,
+    "eja": 346
+   },
+   "com_internet": 8,
+   "rurais": 159,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2010.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 22915352",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2011,
+   "escolas": 182,
+   "matriculas": 18226,
+   "etapas": {
+    "infantil": 1742,
+    "fundamental": 13689,
+    "medio": 2168,
+    "eja": 343
+   },
+   "com_internet": 10,
+   "rurais": 160,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2011.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 25876456",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2012,
+   "escolas": 186,
+   "matriculas": 19754,
+   "etapas": {
+    "infantil": 2034,
+    "fundamental": 14011,
+    "medio": 2516,
+    "eja": 643
+   },
+   "com_internet": 11,
+   "rurais": 162,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2012.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 26810161",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2013,
+   "escolas": 189,
+   "matriculas": 19727,
+   "etapas": {
+    "infantil": 2165,
+    "fundamental": 13528,
+    "medio": 2831,
+    "eja": 838
+   },
+   "com_internet": 15,
+   "rurais": 162,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2013.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 27811885",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2014,
+   "escolas": 191,
+   "matriculas": 19474,
+   "etapas": {
+    "infantil": 2154,
+    "fundamental": 13376,
+    "medio": 2815,
+    "eja": 751
+   },
+   "com_internet": 15,
+   "rurais": 164,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2014.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 25793004",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2015,
+   "escolas": 190,
+   "matriculas": 19168,
+   "etapas": {
+    "infantil": 2044,
+    "fundamental": 13303,
+    "medio": 2900,
+    "eja": 733
+   },
+   "com_internet": 14,
+   "rurais": 163,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2015.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 26651713",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2016,
+   "escolas": 191,
+   "matriculas": 19507,
+   "etapas": {
+    "infantil": 2174,
+    "fundamental": 13121,
+    "medio": 3081,
+    "eja": 804
+   },
+   "com_internet": 11,
+   "rurais": 163,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2016.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 26542757",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2017,
+   "escolas": 190,
+   "matriculas": 19612,
+   "etapas": {
+    "infantil": 2349,
+    "fundamental": 13088,
+    "medio": 3076,
+    "eja": 887
+   },
+   "com_internet": 12,
+   "rurais": 160,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2017.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 25695287",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2018,
+   "escolas": 189,
+   "matriculas": 19688,
+   "etapas": {
+    "infantil": 2386,
+    "fundamental": 13021,
+    "medio": 3140,
+    "eja": 806
+   },
+   "com_internet": 18,
+   "rurais": 159,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2018.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 26049090",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2019,
+   "escolas": 189,
+   "matriculas": 19244,
+   "etapas": {
+    "infantil": 2233,
+    "fundamental": 12678,
+    "medio": 3184,
+    "eja": 636
+   },
+   "com_internet": 20,
+   "rurais": 158,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2019.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 26219731",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2020,
+   "escolas": 189,
+   "matriculas": 19210,
+   "etapas": {
+    "infantil": 2360,
+    "fundamental": 12555,
+    "medio": 3175,
+    "eja": 857
+   },
+   "com_internet": 19,
+   "rurais": 155,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2020.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 26033386",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2021,
+   "escolas": 189,
+   "matriculas": 19608,
+   "etapas": {
+    "infantil": 2315,
+    "fundamental": 12526,
+    "medio": 3420,
+    "eja": 1143
+   },
+   "com_internet": 44,
+   "rurais": 157,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2021.zip",
+    "versao": "Wed, 08 Mar 2023 20:18:00 GMT / 25942916",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2022,
+   "escolas": 186,
+   "matriculas": 19351,
+   "etapas": {
+    "infantil": 2632,
+    "fundamental": 12292,
+    "medio": 3336,
+    "eja": 908
+   },
+   "com_internet": 51,
+   "rurais": 157,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2022.zip",
+    "versao": "Mon, 06 Feb 2023 22:19:00 GMT / 26394408",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2023,
+   "escolas": 186,
+   "matriculas": 19390,
+   "etapas": {
+    "infantil": 2907,
+    "fundamental": 11869,
+    "medio": 3266,
+    "eja": 841
+   },
+   "com_internet": 88,
+   "rurais": 157,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2023.zip",
+    "versao": "Mon, 19 Feb 2024 21:11:24 GMT / 32094587",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2024,
+   "escolas": 185,
+   "matriculas": 19704,
+   "etapas": {
+    "infantil": 3013,
+    "fundamental": 12006,
+    "medio": 3296,
+    "eja": 880
+   },
+   "com_internet": 84,
+   "rurais": 155,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2024.zip",
+    "versao": "Wed, 08 Jul 2026 12:22:27 GMT / 33829396",
+    "coletado_em": "2026-12-24"
+   }
+  },
+  {
+   "ano": 2025,
+   "escolas": 186,
+   "matriculas": 19223,
+   "etapas": {
+    "infantil": 2820,
+    "fundamental": 12064,
+    "medio": 3175,
+    "eja": 913
+   },
+   "com_internet": 156,
+   "rurais": 155,
+   "origem": {
+    "url": "https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip",
+    "versao": "Fri, 31 Jul 2026 14:49:25 GMT / 537217189",
+    "coletado_em": "2026-12-24"
+   }
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+import { StrictMode, useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router'
+import type { Dados } from './dados.ts'
+import Escolas from './Escolas.tsx'
+import Fontes from './Fontes.tsx'
+import Inicio from './Inicio.tsx'
+import './estilo.css'
+
+const PAGINAS: Record<string, string> = { '/': 'Visão geral', '/escolas': 'Escolas', '/fontes': 'Fontes e método' }
+
+async function carregar(): Promise<Dados> {
+  const ler = async (nome: string) => {
+    const r = await fetch(`${import.meta.env.BASE_URL}data/${nome}.json`)
+    if (!r.ok) throw new Error(`${nome}: ${r.status}`)
+    return r.json()
+  }
+  const [escolas, serie] = await Promise.all([ler('escolas'), ler('escolas-serie')])
+  return { escolas, serie }
+}
+
+function Site() {
+  const [dados, setDados] = useState<Dados>()
+  const [erro, setErro] = useState(false)
+  const { pathname } = useLocation()
+  const conteudo = useRef<HTMLElement>(null)
+  const primeira = useRef(pathname)
+
+  const buscar = () => {
+    setErro(false)
+    carregar().then(setDados, () => setErro(true))
+  }
+  useEffect(buscar, [])
+
+  useEffect(() => {
+    document.title = `${PAGINAS[pathname] ?? 'Página não encontrada'} | Maués em Dados`
+    if (primeira.current === pathname) return
+    primeira.current = ''
+    scrollTo(0, 0)
+    conteudo.current?.focus({ preventScroll: true })
+  }, [pathname])
+
+  return (
+    <>
+      <button type="button" className="pular" onClick={() => conteudo.current?.focus()}>Ir para o conteúdo</button>
+      <header>
+        <div className="faixa">
+          <NavLink to="/" className="marca">
+            <img src={`${import.meta.env.BASE_URL}icone.svg`} alt="" width="30" height="30" />
+            Maués em Dados
+          </NavLink>
+          <nav aria-label="Páginas">
+            {Object.entries(PAGINAS).map(([rota, nome]) => <NavLink key={rota} to={rota} end>{nome}</NavLink>)}
+          </nav>
+        </div>
+      </header>
+      <main ref={conteudo} tabIndex={-1}>
+        {erro ? (
+          <div role="alert">
+            <h1>Não foi possível carregar os dados</h1>
+            <p>Verifique sua conexão e tente de novo.</p>
+            <button type="button" onClick={buscar}>Tentar de novo</button>
+          </div>
+        ) : !dados ? (
+          <p className="espera" role="status">Carregando dados…</p>
+        ) : (
+          <Routes>
+            <Route path="/" element={<Inicio {...dados} />} />
+            <Route path="/escolas" element={<Escolas {...dados} />} />
+            <Route path="/fontes" element={<Fontes {...dados} />} />
+            <Route path="*" element={<><h1>Página não encontrada</h1><p>Use o menu para escolher outra página.</p></>} />
+          </Routes>
+        )}
+      </main>
+      <footer>
+        <p>Projeto independente, feito com dados públicos. Não é um site da Prefeitura de Maués.</p>
+      </footer>
+    </>
+  )
+}
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode><HashRouter><Site /></HashRouter></StrictMode>,
+)
