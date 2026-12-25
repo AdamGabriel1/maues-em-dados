@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { diaDoAno, filtrar, paraCsv, SEM_FILTRO, soma, ultimaMedicao, type Dados } from './dados.ts'
+import { mesesCompletos, diaDoAno, filtrar, paraCsv, SEM_FILTRO, soma, ultimaMedicao, type Dados } from './dados.ts'
 
 const ler = (nome: string) => JSON.parse(readFileSync(new URL(`../public/data/${nome}`, import.meta.url), 'utf8'))
 const escolas: Dados['escolas'] = ler('escolas.json')
@@ -49,4 +49,10 @@ test('última medição usa a faixa do mesmo dia do ano', () => {
     assert.equal(m.dia, e.recente.at(-1)![0])
     assert.ok(m.minimo <= m.mediana && m.mediana <= m.maximo)
   }
+})
+
+test('o mês em curso não conta como completo', () => {
+  assert.equal(mesesCompletos('2026-12-24'), 11)
+  assert.equal(mesesCompletos('2026-11-30'), 11)
+  assert.equal(mesesCompletos('2026-01-05'), 0)
 })

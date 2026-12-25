@@ -12,12 +12,14 @@ const paginas = {
   Orcamento: () => import('./Orcamento.tsx'),
   Populacao: () => import('./Populacao.tsx'),
   Rios: () => import('./Rios.tsx'),
+  Queimadas: () => import('./Queimadas.tsx'),
 }
 const Orcamento = lazy(() => paginas.Orcamento().catch(() => ({ default: SemConexao })))
 const Populacao = lazy(() => paginas.Populacao().catch(() => ({ default: SemConexao })))
+const Queimadas = lazy(() => paginas.Queimadas().catch(() => ({ default: SemConexao })))
 const Rios = lazy(() => paginas.Rios().catch(() => ({ default: SemConexao })))
 
-const PAGINAS: Record<string, string> = { '/': 'Visão geral', '/escolas': 'Escolas', '/populacao': 'População', '/orcamento': 'Orçamento', '/rios': 'Rios', '/fontes': 'Fontes e método' }
+const PAGINAS: Record<string, string> = { '/': 'Visão geral', '/escolas': 'Escolas', '/populacao': 'População', '/orcamento': 'Orçamento', '/rios': 'Rios', '/queimadas': 'Queimadas', '/fontes': 'Fontes e método' }
 
 async function carregar(): Promise<Dados> {
   const ler = async (nome: string) => {
@@ -25,8 +27,8 @@ async function carregar(): Promise<Dados> {
     if (!r.ok) throw new Error(`${nome}: ${r.status}`)
     return r.json()
   }
-  const [escolas, serie, populacao, orcamento, rio] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio'].map(ler))
-  return { escolas, serie, populacao, orcamento, rio }
+  const [escolas, serie, populacao, orcamento, rio, queimadas] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas'].map(ler))
+  return { escolas, serie, populacao, orcamento, rio, queimadas }
 }
 
 function Site() {
@@ -81,6 +83,7 @@ function Site() {
             <Route path="/populacao" element={<Populacao {...dados} />} />
             <Route path="/orcamento" element={<Orcamento {...dados} />} />
             <Route path="/rios" element={<Rios {...dados} />} />
+            <Route path="/queimadas" element={<Queimadas {...dados} />} />
             <Route path="/fontes" element={<Fontes {...dados} />} />
             <Route path="*" element={<><h1>Página não encontrada</h1><p>Use o menu para escolher outra página.</p></>} />
           </Routes>

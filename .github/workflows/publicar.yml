@@ -31,7 +31,7 @@ jobs:
       - name: Coletar no INEP o que mudou
         if: github.event_name != 'push' && github.event.schedule != '41 10 * * *'
         run: python scripts/coletar_escolas.py
-      - name: Coletar população, orçamento e rios
+      - name: Coletar população, orçamento, rios e queimadas
         if: github.event_name != 'push' && github.event.schedule != '41 10 * * *'
         run: python scripts/coletar_municipio.py
       - name: Coletar os rios

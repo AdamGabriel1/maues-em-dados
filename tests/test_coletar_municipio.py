@@ -65,6 +65,19 @@ class Orcamento(unittest.TestCase):
             self.assertEqual(c.ler_receitas(itens, "teste"), (90.0, 70.0))
 
 
+class Queimadas(unittest.TestCase):
+    def test_filtra_satelite_estado_e_soma_por_mes(self):
+        csv_mensal = ["data_hora_gmt,satelite,municipio,estado",
+                      "2026-09-02 17:00:00,AQUA_M-T,MAUÉS,AMAZONAS",
+                      "2026-09-03 17:00:00,NOAA-20,MAUÉS,AMAZONAS",
+                      "2026-09-04 17:00:00,AQUA_M-T,PARINTINS,PARÁ",
+                      "2026-10-05 17:00:00,AQUA_M-T,OUTRA,AMAZONAS"]
+        meses = {codigo: {} for codigo in c.MUNICIPIOS}
+        self.assertEqual(c.contar_focos(csv_mensal, meses, c.SATELITE), "2026-10-05")
+        self.assertEqual(meses[c.MAUES]["2026"], [0] * 8 + [1, 0, 0, 0])
+        self.assertEqual(meses["1303403"], {})
+
+
 class Arquivos(unittest.TestCase):
     def test_dados_publicados_passam_na_validacao(self):
         for nome, (_, validar) in c.PARTES.items():

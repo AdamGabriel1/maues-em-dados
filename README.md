@@ -12,6 +12,8 @@ Projeto independente, sem vínculo com a Prefeitura ou com o INEP.
 | População (IBGE, desde 1970) | Pronta |
 | Orçamento (Siconfi, desde 2014) | Pronta |
 | Nível dos rios (ANA) | Pronta |
+| Focos de queimada (INPE, desde 2003) | Pronta |
+| API pública em JSON (`/api/v1/`) | Pronta |
 | Comparação com Itacoatiara e Parintins | Pronta em população e orçamento |
 | Uso offline | Pronto, depois da primeira visita |
 
@@ -38,7 +40,7 @@ npm run build
 python scripts/coletar_escolas.py             # baixa do INEP só os anos que mudaram
 python scripts/coletar_escolas.py --validar   # confere os JSON, sem internet
 
-python scripts/coletar_municipio.py           # população, orçamento e rios, em cerca de 2 minutos
+python scripts/coletar_municipio.py           # população, orçamento, rios e queimadas (a primeira coleta de focos baixa cerca de 800 MB)
 python scripts/coletar_municipio.py rio       # só uma parte
 python scripts/coletar_municipio.py --validar
 ```
@@ -89,3 +91,7 @@ Só entram dados das escolas. Telefones e as tabelas de gestores e docentes não
 ## Licença dos dados
 
 Os dados são do INEP, filtrados e resumidos aqui. Não foi encontrada licença específica dos microdados; o rodapé do site do INEP indica CC BY-ND 3.0. Cite "INEP, Microdados do Censo Escolar" ao reutilizar.
+
+## API
+
+JSON estático, sem chave, liberado para outros sites. O endereço base é `https://adamgabriel1.github.io/maues-em-dados/api/v1/`, e `index.json` lista tudo. É gerada a partir de `public/data` a cada publicação (`scripts/api.mjs`).

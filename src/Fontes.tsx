@@ -1,6 +1,6 @@
 import { data, type Dados } from './dados.ts'
 
-export default function Fontes({ escolas, serie, populacao, orcamento, rio }: Dados) {
+export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas }: Dados) {
   const base = import.meta.env.BASE_URL
   return (
     <div className="texto">
@@ -64,6 +64,23 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio }: Da
         <li>Em Maués não há sensor automático ativo no nosso levantamento. A leitura da régua de Osório Fonseca chega com meses de atraso.</li>
       </ul>
 
+      <h2>Queimadas</h2>
+      <p>
+        Usamos os focos do <a href={queimadas.meta.url}>Programa Queimadas do INPE</a>, só do satélite de referência (AQUA, passagem
+        da tarde), que o INPE usa para comparar anos.
+      </p>
+      <ul>
+        <li>Um foco é um ponto de calor visto pelo satélite. Não é o número de incêndios nem a área queimada.</li>
+        <li>Fumaça, nuvens e fogo pequeno ou fora do horário de passagem escapam.</li>
+        <li>O AQUA está no fim da vida útil e sua órbita vem mudando. Leia os anos mais recentes com cautela.</li>
+      </ul>
+
+      <h2 id="api">API</h2>
+      <p>
+        Os mesmos dados em JSON, sem chave e com acesso liberado para outros sites. Comece pelo <a href={`${base}api/v1/index.json`}>índice</a>.
+        Os endereços com <code>v1</code> mantêm o formato; mudanças que quebrem programas vão para <code>v2</code>.
+      </p>
+
       <h2>Arquivos</h2>
       <ul>
         <li><a href={`${base}data/escolas.json`}>Escolas em {escolas.meta.ano_referencia} (JSON)</a></li>
@@ -71,6 +88,7 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio }: Da
         <li><a href={`${base}data/populacao.json`}>População (JSON)</a></li>
         <li><a href={`${base}data/orcamento.json`}>Orçamento (JSON)</a></li>
         <li><a href={`${base}data/rio.json`}>Rios (JSON)</a></li>
+        <li><a href={`${base}data/queimadas.json`}>Queimadas (JSON)</a></li>
       </ul>
       <h3>Arquivos originais do Censo Escolar</h3>
       <ul className="anos">

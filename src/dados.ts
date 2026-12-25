@@ -51,12 +51,20 @@ export type Dados = {
   populacao: { meta: Meta; municipios: Populacao[]; idades: Faixa[] }
   orcamento: { meta: Meta; municipios: Orcamento[]; ausencias: string[] }
   rio: { meta: Meta; estacoes: Estacao[] }
+  queimadas: Queimadas
 }
 
 export type Populacao = { codigo: string; nome: string; censos: Record<string, number>; estimativas: Record<string, number> }
 export type Faixa = { faixa: string; homens: number; mulheres: number }
 export type Contas = { ano: number; despesa: number; receita: number; transferencias: number; funcoes: Record<string, number> }
 export type Orcamento = { codigo: string; nome: string; anos: Contas[] }
+export type Queimadas = {
+  meta: Meta
+  /** Data do foco mais recente nos arquivos. */
+  ate: string
+  anual_ate: number
+  municipios: { codigo: string; nome: string; anos: Record<string, number[]> }[]
+}
 export type Marca = { data: string; cm: number }
 export type Estacao = {
   codigo: string
@@ -123,4 +131,11 @@ export function paraCsv({ colunas, linhas }: Tabela, meta: Meta) {
     ...linhas.map((l) => [...l, meta.fonte, meta.url, data(meta.coletado_em)]),
   ]
   return '\uFEFF' + comFonte.map((l) => l.map(campo).join(';')).join('\r\n') + '\r\n'
+}
+
+/** Meses inteiros do ano de `ate`: o mês em curso fica fora das comparações. */
+export function mesesCompletos(ate: string) {
+  const fim = new Date(`${ate}T00:00:00Z`)
+  const mes = fim.getUTCMonth()
+  return new Date(fim.getTime() + 864e5).getUTCMonth() === mes ? mes : mes + 1
 }

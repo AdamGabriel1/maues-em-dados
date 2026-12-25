@@ -1,4 +1,4 @@
-"""Coleta população (IBGE), orçamento (Tesouro) e nível dos rios (ANA).
+"""Coleta população (IBGE), orçamento (Tesouro), rios (ANA) e focos de queimada (INPE).
 
   python scripts/coletar_municipio.py                    coleta tudo
   python scripts/coletar_municipio.py rio                coleta só uma parte
@@ -6,12 +6,18 @@
 
 Usa apenas a biblioteca padrão. Cada parte é gravada inteira ou não é gravada.
 """
+import csv
+import io
 import json
 import re
+import shutil
 import statistics
 import sys
+import tempfile
+import zipfile
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from contextlib import contextmanager
 from datetime import date, timedelta
 from urllib.parse import quote
 
@@ -30,6 +36,9 @@ ESTACOES = {
 }
 ANOS_MINIMOS = 15  # por dia do ano, para a faixa histórica fazer sentido
 DIAS_RECENTES = 400
+INPE = "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv"
+SATELITE = "AQUA_M-T"  # satélite de referência: o único que permite comparar anos
+ANO_FOCOS = 2003  # primeiro ano da série anual de referência
 
 
 def baixar_json(url):
@@ -248,10 +257,100 @@ def validar_rio(doc):
         exigir(datas and datas == sorted(set(datas)), f'{e["nome"]}: dias repetidos ou fora de ordem')
 
 
+# ---------- queimadas ----------
+
+def contar_focos(linhas, meses, satelite=None):
+    """Soma em meses[código][ano] (12 posições) os focos dos três municípios; devolve a data do mais recente.
+
+    O arquivo anual já vem só com o satélite de referência; o mensal traz todos e precisa do filtro.
+    """
+    codigos = {nome.upper(): codigo for codigo, nome in MUNICIPIOS.items()}
+    ultimo = ""
+    for x in csv.DictReader(linhas):
+        if satelite and x["satelite"] != satelite:
+            continue
+        data = (x["data_pas"] if "data_pas" in x else x["data_hora_gmt"])[:10]
+        ultimo = max(ultimo, data)
+        codigo = codigos.get(x["municipio"])
+        if codigo and x["estado"] == "AMAZONAS":
+            meses[codigo].setdefault(data[:4], [0] * 12)[int(data[5:7]) - 1] += 1
+    return ultimo
+
+
+def listar_inpe(pasta, padrao):
+    with abrir(f"{INPE}/{pasta}/") as r:
+        return sorted(set(re.findall(padrao, r.read().decode("utf-8", "replace"))))
+
+
+@contextmanager
+def baixado(url):
+    """Baixa o arquivo inteiro antes de ler: os mensais passam de 100 MB e a conexão às vezes cai no meio."""
+    with tempfile.TemporaryFile() as tmp:
+        for tentativa in range(3):
+            try:
+                with abrir(url) as r:
+                    shutil.copyfileobj(r, tmp)
+                    tamanho = r.headers.get("Content-Length")
+                exigir(tamanho is None or tmp.tell() == int(tamanho), f"download incompleto de {url}")
+                break
+            except (OSError, ErroDados):
+                if tentativa == 2:
+                    raise
+                tmp.seek(0)
+                tmp.truncate()
+        tmp.seek(0)
+        yield tmp
+
+
+def coletar_queimadas():
+    anterior = ler_json(DESTINO / "queimadas.json")
+    meses = {codigo: {} for codigo in MUNICIPIOS}
+    anuais = listar_inpe("anual/Brasil_sat_ref", r"focos_br_ref_(\d{4})\.zip")
+    anuais = [int(a) for a in anuais if int(a) >= ANO_FOCOS]
+    exigir(anuais and anuais[0] == ANO_FOCOS and len(anuais) == anuais[-1] - ANO_FOCOS + 1, "faltam anos na série anual do INPE")
+    for ano in anuais:
+        # Ano fechado e já coletado do arquivo anual não muda: não baixa de novo.
+        if anterior and ano <= anterior["anual_ate"]:
+            for m in anterior["municipios"]:
+                meses[m["codigo"]][str(ano)] = m["anos"][str(ano)]
+            continue
+        with baixado(f"{INPE}/anual/Brasil_sat_ref/focos_br_ref_{ano}.zip") as tmp:
+            with zipfile.ZipFile(tmp) as z, z.open(z.namelist()[0]) as f:
+                contar_focos(io.TextIOWrapper(f, "utf-8"), meses)
+        print(f"  focos de {ano}", file=sys.stderr)
+    ultimo = f"{anuais[-1]}-12-31"
+    for mes in listar_inpe("mensal/Brasil", r"focos_mensal_br_(\d{6})\.csv"):
+        if int(mes[:4]) <= anuais[-1]:
+            continue
+        with baixado(f"{INPE}/mensal/Brasil/focos_mensal_br_{mes}.csv") as r:
+            ultimo = max(ultimo, contar_focos(io.TextIOWrapper(r, "utf-8"), meses, SATELITE))
+        print(f"  focos de {mes}", file=sys.stderr)
+    anos = [str(a) for a in range(ANO_FOCOS, int(ultimo[:4]) + 1)]
+    return {
+        "meta": meta("INPE, Programa Queimadas, satélite de referência AQUA_M-T",
+                     "https://terrabrasilis.dpi.inpe.br/queimadas/portal/", f"{ANO_FOCOS}-{ultimo[:4]}"),
+        "ate": ultimo,
+        "anual_ate": anuais[-1],
+        "municipios": [{"codigo": codigo, "nome": nome, "anos": {a: meses[codigo].get(a, [0] * 12) for a in anos}}
+                       for codigo, nome in MUNICIPIOS.items()],
+    }
+
+
+def validar_queimadas(doc):
+    exigir([m["codigo"] for m in doc["municipios"]] == list(MUNICIPIOS), "municípios inesperados")
+    anos = [str(a) for a in range(ANO_FOCOS, int(doc["ate"][:4]) + 1)]
+    for m in doc["municipios"]:
+        exigir(list(m["anos"]) == anos, f'{m["nome"]}: anos faltando')
+        exigir(all(len(v) == 12 and min(v) >= 0 for v in m["anos"].values()), f'{m["nome"]}: meses inválidos')
+        # Na Amazônia não há ano sem nenhum foco: zero indica nome de município que mudou.
+        exigir(all(sum(v) for a, v in m["anos"].items() if int(a) <= doc["anual_ate"]), f'{m["nome"]}: ano sem focos')
+
+
 PARTES = {
     "populacao": (coletar_populacao, validar_populacao),
     "orcamento": (coletar_orcamento, validar_orcamento),
     "rio": (coletar_rio, validar_rio),
+    "queimadas": (coletar_queimadas, validar_queimadas),
 }
 
 
@@ -275,5 +374,5 @@ def main(argumentos):
 if __name__ == "__main__":
     try:
         main(sys.argv[1:])
-    except (ErroDados, OSError, ET.ParseError, KeyError, TypeError, ValueError, StopIteration) as erro:
+    except (ErroDados, OSError, ET.ParseError, zipfile.BadZipFile, KeyError, TypeError, ValueError, StopIteration) as erro:
         sys.exit(f"ERRO: {type(erro).__name__}: {erro}\nA parte com erro não foi alterada.")
