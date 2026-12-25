@@ -37,5 +37,10 @@ for (const e of rio.estacoes) gravar(`rios/${e.codigo}.json`, `Rio ${e.rio} em $
 const queimadas = ler('queimadas')
 gravar('queimadas.json', 'Focos de calor por município, ano e mês', queimadas.meta, { ate: queimadas.ate, municipios: queimadas.municipios })
 
+const chuva = ler('chuva')
+gravar('chuva.json', 'Chuva em Maués por ano e mês, em mm', chuva.meta, { estacao: chuva.estacao, anos: chuva.anos })
+const guarana = ler('guarana')
+gravar('guarana.json', 'Guaraná: toneladas e hectares colhidos por ano', guarana.meta, { anos: guarana.anos })
+
 writeFileSync(join(raiz, 'dist/api/v1/index.json'), JSON.stringify({ versao: 1, recursos: indice }, null, 2))
 console.log(`api/v1: ${indice.length} recursos`)

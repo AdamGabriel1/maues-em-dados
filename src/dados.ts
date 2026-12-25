@@ -52,7 +52,23 @@ export type Dados = {
   orcamento: { meta: Meta; municipios: Orcamento[]; ausencias: string[] }
   rio: { meta: Meta; estacoes: Estacao[] }
   queimadas: Queimadas
+  /** Milímetros por mês; null quando faltou medição em algum dia. */
+  chuva: { meta: Meta; estacao: { codigo: string; nome: string; municipio: string }; anos: Record<string, (number | null)[]> }
+  guarana: { meta: Meta; anos: { ano: number; toneladas: number; hectares: number; amazonas: number }[] }
+  servicos: { conferido_em: string; grupos: GrupoServicos[] }
 }
+
+export type Servico = {
+  nome: string
+  telefones?: string[]
+  whatsapp?: string
+  endereco?: string
+  horario?: string
+  nota?: string
+  fonte: string
+  url: string
+}
+export type GrupoServicos = { nome: string; nota?: string; itens: Servico[] }
 
 export type Populacao = { codigo: string; nome: string; censos: Record<string, number>; estimativas: Record<string, number> }
 export type Faixa = { faixa: string; homens: number; mulheres: number }
@@ -116,6 +132,23 @@ export const soma = (valores: number[]) => valores.reduce((a, b) => a + b, 0)
 export const numero = (n: number) => n.toLocaleString('pt-BR')
 export const porcento = (parte: number, total: number) => (total ? Math.round((100 * parte) / total) : 0)
 export const data = (iso: string) => iso.split('-').reverse().join('/')
+
+export const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+export const MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+
+/** Média de chuva de cada mês, ignorando os meses sem medição completa. */
+export function mediaMensal(anos: (number | null)[][]) {
+  return MESES.map((_, i) => {
+    const medidos = anos.map((m) => m[i]).filter((v) => v !== null)
+    return medidos.length ? soma(medidos) / medidos.length : 0
+  })
+}
+
+/** Endereço de chamada: códigos de três dígitos ficam como estão; os demais levam o código do país. */
+export const discar = (telefone: string) => {
+  const digitos = telefone.replace(/\D/g, '')
+  return digitos.length > 3 ? `+55${digitos}` : digitos
+}
 
 export type Celula = string | number
 export type Tabela = { colunas: string[]; linhas: Celula[][] }

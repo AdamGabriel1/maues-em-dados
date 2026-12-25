@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { mesesCompletos, diaDoAno, filtrar, paraCsv, SEM_FILTRO, soma, ultimaMedicao, type Dados } from './dados.ts'
+import { discar, mediaMensal, mesesCompletos, diaDoAno, filtrar, paraCsv, SEM_FILTRO, soma, ultimaMedicao, type Dados } from './dados.ts'
 
 const ler = (nome: string) => JSON.parse(readFileSync(new URL(`../public/data/${nome}`, import.meta.url), 'utf8'))
 const escolas: Dados['escolas'] = ler('escolas.json')
@@ -48,6 +48,20 @@ test('última medição usa a faixa do mesmo dia do ano', () => {
     const m = ultimaMedicao(e)
     assert.equal(m.dia, e.recente.at(-1)![0])
     assert.ok(m.minimo <= m.mediana && m.mediana <= m.maximo)
+  }
+})
+
+test('mês sem medição completa não entra na média', () => {
+  const ano = (v: number | null) => Array<number | null>(12).fill(v)
+  assert.equal(mediaMensal([ano(100), ano(null), ano(300)])[0], 200)
+})
+
+test('todo serviço tem fonte e como falar ou chegar, e o telefone é discável', () => {
+  const servicos: Dados['servicos'] = ler('servicos.json')
+  assert.match(servicos.conferido_em, /^\d{4}-\d\d-\d\d$/)
+  for (const s of servicos.grupos.flatMap((g) => g.itens)) {
+    assert.ok(s.fonte && s.url.startsWith('https://') && (s.telefones || s.whatsapp || s.endereco), s.nome)
+    for (const t of [...(s.telefones ?? []), ...(s.whatsapp ? [s.whatsapp] : [])]) assert.match(discar(t), /^(1\d\d|\+5592(3\d{7}|9\d{8}))$/, s.nome)
   }
 })
 

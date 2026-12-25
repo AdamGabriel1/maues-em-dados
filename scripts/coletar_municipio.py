@@ -1,4 +1,4 @@
-"""Coleta população (IBGE), orçamento (Tesouro), rios (ANA) e focos de queimada (INPE).
+"""Coleta população e guaraná (IBGE), orçamento (Tesouro), rios e chuva (ANA) e focos de queimada (INPE).
 
   python scripts/coletar_municipio.py                    coleta tudo
   python scripts/coletar_municipio.py rio                coleta só uma parte
@@ -6,6 +6,7 @@
 
 Usa apenas a biblioteca padrão. Cada parte é gravada inteira ou não é gravada.
 """
+import calendar
 import csv
 import io
 import json
@@ -38,6 +39,8 @@ ANOS_MINIMOS = 15  # por dia do ano, para a faixa histórica fazer sentido
 DIAS_RECENTES = 400
 INPE = "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv"
 SATELITE = "AQUA_M-T"  # satélite de referência: o único que permite comparar anos
+PLUVIOMETRO = {"codigo": "00357001", "nome": "Maués", "municipio": "Maués"}
+ANO_CHUVA = 1999  # de 1990 a 1998 a estação marcou bem menos que as vizinhas (357003 e 357004): medição suspeita
 ANO_FOCOS = 2003  # primeiro ano da série anual de referência
 
 
@@ -257,6 +260,64 @@ def validar_rio(doc):
         exigir(datas and datas == sorted(set(datas)), f'{e["nome"]}: dias repetidos ou fora de ordem')
 
 
+# ---------- chuva ----------
+
+def ler_chuva(raiz):
+    """{ano: [mm de cada mês]}. O mês com algum dia sem medição fica None: a soma sairia menor que a real."""
+    meses = {}
+    for x in raiz.iter("SerieHistorica"):
+        mes, nivel = x.findtext("DataHora")[:7], int(x.findtext("NivelConsistencia"))
+        ano, n = int(mes[:4]), int(mes[5:])
+        dias = [x.findtext(f"Chuva{d:02}") for d in range(1, calendar.monthrange(ano, n)[1] + 1)]
+        valor = round(sum(map(float, dias)), 1) if all(dias) else None
+        # Prefere o dado consistido, a não ser que só o bruto esteja completo.
+        meses[mes] = max(meses.get(mes, (False, 0, None)), (valor is not None, nivel, valor), key=lambda t: t[:2])
+    anos = {}
+    for mes, (_, _, valor) in sorted(meses.items()):
+        anos.setdefault(mes[:4], [None] * 12)[int(mes[5:]) - 1] = valor
+    return anos
+
+
+def coletar_chuva():
+    raiz = baixar_xml(f'{ANA}/HidroSerieHistorica?codEstacao={PLUVIOMETRO["codigo"]}'
+                      f"&dataInicio=01/01/{ANO_CHUVA}&dataFim=&tipoDados=2&nivelConsistencia=")
+    anos = ler_chuva(raiz)
+    exigir(anos, "estação de chuva sem dados")
+    return {"meta": meta("ANA, Rede Hidrometeorológica Nacional", "https://www.snirh.gov.br/hidroweb/", f"{ANO_CHUVA}-{max(anos)}"),
+            "estacao": PLUVIOMETRO, "anos": anos}
+
+
+def validar_chuva(doc):
+    anos = doc["anos"]
+    exigir(list(anos) == [str(a) for a in range(ANO_CHUVA, int(max(anos)) + 1)], "chuva: anos faltando")
+    valores = [v for meses in anos.values() for v in meses if v is not None]
+    exigir(all(len(m) == 12 for m in anos.values()) and all(0 <= v < 1200 for v in valores), "chuva: valor fora do esperado")
+    completos = [sum(m) for m in anos.values() if None not in m]
+    exigir(len(completos) >= 20, "chuva: poucos anos completos")
+    exigir(all(1000 < t < 5000 for t in completos), "chuva: total anual fora do esperado")
+
+
+# ---------- guaraná ----------
+
+def coletar_guarana():
+    resposta = baixar_json(f"{IBGE}/1613/periodos/all/variaveis/214|216?localidades=N6[{MAUES}]|N3[13]&classificacao=82[2732]")
+    exigir([(v["id"], v["unidade"]) for v in resposta] == [("214", "Toneladas"), ("216", "Hectares")], "guaraná: unidades mudaram")
+    # "..." é dado não disponível: o ano fica de fora.
+    toneladas, hectares = ({s["localidade"]["id"]: {a: int(v) for a, v in s["serie"].items() if v.isdigit()}
+                            for s in r["resultados"][0]["series"]} for r in resposta)
+    anos = [{"ano": int(a), "toneladas": t, "hectares": hectares[MAUES][a], "amazonas": toneladas["13"][a]}
+            for a, t in sorted(toneladas[MAUES].items())]
+    return {"meta": meta("IBGE, Produção Agrícola Municipal, tabela 1613", "https://sidra.ibge.gov.br/tabela/1613",
+                         f'{anos[0]["ano"]}-{anos[-1]["ano"]}'), "anos": anos}
+
+
+def validar_guarana(doc):
+    anos = doc["anos"]
+    exigir(len(anos) >= 40 and [a["ano"] for a in anos] == list(range(anos[0]["ano"], anos[-1]["ano"] + 1)), "guaraná: anos faltando")
+    for a in anos:
+        exigir(0 < a["toneladas"] <= a["amazonas"] < 5000 and 0 < a["hectares"] < 20000, f'guaraná {a["ano"]}: valor fora do esperado')
+
+
 # ---------- queimadas ----------
 
 def contar_focos(linhas, meses, satelite=None):
@@ -350,6 +411,8 @@ PARTES = {
     "populacao": (coletar_populacao, validar_populacao),
     "orcamento": (coletar_orcamento, validar_orcamento),
     "rio": (coletar_rio, validar_rio),
+    "chuva": (coletar_chuva, validar_chuva),
+    "guarana": (coletar_guarana, validar_guarana),
     "queimadas": (coletar_queimadas, validar_queimadas),
 }
 
