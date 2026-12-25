@@ -47,6 +47,19 @@ class Rio(unittest.TestCase):
             c.montar_estacao("16250000", historico, {ultimo: 400.0})
 
 
+class Chuva(unittest.TestCase):
+    def test_mes_incompleto_fica_sem_total(self):
+        cheio = {f"Chuva{d:02}": 1.5 for d in range(1, 31)}
+        r = ET.fromstring("<r>" + mes("2020-04-01", 1, 0, **cheio) + mes("2020-06-01", 1, 0, **{**cheio, "Chuva30": ""}) + "</r>")
+        self.assertEqual(c.ler_chuva(r), {"2020": [None] * 3 + [45.0] + [None] * 8})
+
+    def test_prefere_consistido_so_se_estiver_completo(self):
+        bruto, consistido = ({f"Chuva{d:02}": v for d in range(1, 31)} for v in (1, 2))
+        for faltando, esperado in ({}, 60.0), ({"Chuva09": ""}, 30.0):
+            r = ET.fromstring("<r>" + mes("2020-04-01", 2, 0, **{**consistido, **faltando}) + mes("2020-04-01", 1, 0, **bruto) + "</r>")
+            self.assertEqual(c.ler_chuva(r)["2020"][3], esperado)
+
+
 class Orcamento(unittest.TestCase):
     def test_soma_das_funcoes_precisa_bater(self):
         itens = [despesa("Despesas Exceto Intraorçamentárias", 30.0), despesa("10 - Saúde", 10.0), despesa("12 - Educação", 20.0),

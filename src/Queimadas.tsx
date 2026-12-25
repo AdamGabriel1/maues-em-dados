@@ -1,9 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { data, mesesCompletos, numero, soma, type Dados } from './dados.ts'
+import { data, MESES, mesesCompletos, numero, soma, type Dados } from './dados.ts'
 import { Grafico } from './Grafico.tsx'
 import { CORES, eixo, Legenda, margem } from './graficos.tsx'
-
-const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
 export default function Queimadas({ queimadas }: Dados) {
   const { meta, ate, municipios } = queimadas

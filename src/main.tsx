@@ -5,6 +5,7 @@ import type { Dados } from './dados.ts'
 import Escolas from './Escolas.tsx'
 import Fontes from './Fontes.tsx'
 import Inicio from './Inicio.tsx'
+import Servicos from './Servicos.tsx'
 import './estilo.css'
 
 const SemConexao = () => <><h1>Sem conexão</h1><p>Esta página ainda não foi guardada neste aparelho. Conecte-se e recarregue.</p></>
@@ -13,13 +14,17 @@ const paginas = {
   Populacao: () => import('./Populacao.tsx'),
   Rios: () => import('./Rios.tsx'),
   Queimadas: () => import('./Queimadas.tsx'),
+  Chuva: () => import('./Chuva.tsx'),
+  Guarana: () => import('./Guarana.tsx'),
 }
+const Chuva = lazy(() => paginas.Chuva().catch(() => ({ default: SemConexao })))
+const Guarana = lazy(() => paginas.Guarana().catch(() => ({ default: SemConexao })))
 const Orcamento = lazy(() => paginas.Orcamento().catch(() => ({ default: SemConexao })))
 const Populacao = lazy(() => paginas.Populacao().catch(() => ({ default: SemConexao })))
 const Queimadas = lazy(() => paginas.Queimadas().catch(() => ({ default: SemConexao })))
 const Rios = lazy(() => paginas.Rios().catch(() => ({ default: SemConexao })))
 
-const PAGINAS: Record<string, string> = { '/': 'Visão geral', '/escolas': 'Escolas', '/populacao': 'População', '/orcamento': 'Orçamento', '/rios': 'Rios', '/queimadas': 'Queimadas', '/fontes': 'Fontes e método' }
+const PAGINAS: Record<string, string> = { '/': 'Visão geral', '/escolas': 'Escolas', '/populacao': 'População', '/orcamento': 'Orçamento', '/rios': 'Rios', '/chuva': 'Chuva', '/queimadas': 'Queimadas', '/guarana': 'Guaraná', '/servicos': 'Telefones', '/fontes': 'Fontes e método' }
 
 async function carregar(): Promise<Dados> {
   const ler = async (nome: string) => {
@@ -27,8 +32,8 @@ async function carregar(): Promise<Dados> {
     if (!r.ok) throw new Error(`${nome}: ${r.status}`)
     return r.json()
   }
-  const [escolas, serie, populacao, orcamento, rio, queimadas] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas'].map(ler))
-  return { escolas, serie, populacao, orcamento, rio, queimadas }
+  const [escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas', 'chuva', 'guarana', 'servicos'].map(ler))
+  return { escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos }
 }
 
 function Site() {
@@ -84,6 +89,9 @@ function Site() {
             <Route path="/orcamento" element={<Orcamento {...dados} />} />
             <Route path="/rios" element={<Rios {...dados} />} />
             <Route path="/queimadas" element={<Queimadas {...dados} />} />
+            <Route path="/chuva" element={<Chuva {...dados} />} />
+            <Route path="/guarana" element={<Guarana {...dados} />} />
+            <Route path="/servicos" element={<Servicos {...dados} />} />
             <Route path="/fontes" element={<Fontes {...dados} />} />
             <Route path="*" element={<><h1>Página não encontrada</h1><p>Use o menu para escolher outra página.</p></>} />
           </Routes>

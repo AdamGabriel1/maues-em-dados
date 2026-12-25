@@ -113,3 +113,14 @@ dd { margin: 0; font-weight: 600; }
   .cabeca-lista h3 { flex: 1; }
 }
 @media (forced-colors: active) { .trilho span { background: CanvasText; } }
+
+.servicos { list-style: none; padding: 0; margin: 0; display: grid; gap: 0 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.servicos li { border-top: 2px solid var(--mata); padding: .75rem 0 1.25rem; }
+.servicos h3, .servicos p { margin: 0 0 .25rem; }
+.telefone { display: flex; align-items: center; min-height: 44px; font-size: 1.375rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.calendario { max-height: none; position: relative; }
+.calendario th, .calendario td { text-align: center; padding-inline: .25rem; }
+.calendario th:first-child { text-align: left; min-width: 9rem; }
+.calendario .agora { background: var(--mata); color: #fff; }
+.marcado { display: block; height: 14px; min-width: 1.5rem; border-radius: 3px; background: var(--fruto); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

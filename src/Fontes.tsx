@@ -1,6 +1,6 @@
 import { data, type Dados } from './dados.ts'
 
-export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas }: Dados) {
+export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos }: Dados) {
   const base = import.meta.env.BASE_URL
   return (
     <div className="texto">
@@ -64,6 +64,30 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li>Em Maués não há sensor automático ativo no nosso levantamento. A leitura da régua de Osório Fonseca chega com meses de atraso.</li>
       </ul>
 
+      <h2>Chuva</h2>
+      <p>
+        Usamos o pluviômetro {chuva.estacao.codigo} da <a href={chuva.meta.url}>rede da ANA</a>, na cidade de Maués. Somamos os dias de
+        cada mês.
+      </p>
+      <ul>
+        <li>Se faltou medição em um dia, o mês fica sem total, e o ano também. Nada é estimado.</li>
+        <li>Começamos em 1999. De 1990 a 1998 este pluviômetro marcou bem menos que os outros do município, sinal de defeito.</li>
+        <li>Um pluviômetro mede um ponto. Pode chover na cidade e não nas comunidades, e o contrário.</li>
+        <li>As leituras chegam com meses de atraso, e a ANA pode corrigir as mais recentes.</li>
+      </ul>
+
+      <h2>Guaraná</h2>
+      <p>
+        A produção vem da <a href={guarana.meta.url}>Produção Agrícola Municipal do IBGE</a>. São estimativas feitas com técnicos e
+        produtores locais, não uma contagem. O calendário é da Embrapa.
+      </p>
+
+      <h2>Telefones</h2>
+      <p>
+        Cada item traz a sua fonte. Consultamos as páginas em {data(servicos.conferido_em)}, sem ligar para os números. Deixamos fora os
+        celulares que o portal da prefeitura mostra junto do nome de pessoas.
+      </p>
+
       <h2>Queimadas</h2>
       <p>
         Usamos os focos do <a href={queimadas.meta.url}>Programa Queimadas do INPE</a>, só do satélite de referência (AQUA, passagem
@@ -88,6 +112,9 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li><a href={`${base}data/populacao.json`}>População (JSON)</a></li>
         <li><a href={`${base}data/orcamento.json`}>Orçamento (JSON)</a></li>
         <li><a href={`${base}data/rio.json`}>Rios (JSON)</a></li>
+        <li><a href={`${base}data/chuva.json`}>Chuva (JSON)</a></li>
+        <li><a href={`${base}data/guarana.json`}>Guaraná (JSON)</a></li>
+        <li><a href={`${base}data/servicos.json`}>Telefones (JSON)</a></li>
         <li><a href={`${base}data/queimadas.json`}>Queimadas (JSON)</a></li>
       </ul>
       <h3>Arquivos originais do Censo Escolar</h3>

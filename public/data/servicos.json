@@ -1,0 +1,286 @@
+{
+ "conferido_em": "2026-12-25",
+ "grupos": [
+  {
+   "nome": "Emergência",
+   "nota": "Números nacionais e gratuitos. Não confirmamos quais têm equipe em Maués: se não atender, ligue para o hospital ou a delegacia.",
+   "itens": [
+    {
+     "nome": "Polícia Militar",
+     "telefones": [
+      "190"
+     ],
+     "fonte": "Anatel",
+     "url": "https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia"
+    },
+    {
+     "nome": "SAMU",
+     "telefones": [
+      "192"
+     ],
+     "fonte": "Anatel",
+     "url": "https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia"
+    },
+    {
+     "nome": "Corpo de Bombeiros",
+     "telefones": [
+      "193"
+     ],
+     "fonte": "Anatel",
+     "url": "https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia"
+    },
+    {
+     "nome": "Polícia Civil",
+     "telefones": [
+      "197"
+     ],
+     "fonte": "Anatel",
+     "url": "https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia"
+    },
+    {
+     "nome": "Defesa Civil",
+     "telefones": [
+      "199"
+     ],
+     "fonte": "Anatel",
+     "url": "https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia"
+    },
+    {
+     "nome": "Emergência nos rios (Marinha)",
+     "telefones": [
+      "185"
+     ],
+     "fonte": "Anatel",
+     "url": "https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia"
+    },
+    {
+     "nome": "Atendimento à mulher",
+     "telefones": [
+      "180"
+     ],
+     "fonte": "Anatel",
+     "url": "https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia"
+    },
+    {
+     "nome": "Direitos humanos",
+     "telefones": [
+      "100"
+     ],
+     "fonte": "Anatel",
+     "url": "https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia"
+    },
+    {
+     "nome": "Disque Denúncia",
+     "telefones": [
+      "181"
+     ],
+     "fonte": "Anatel",
+     "url": "https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia"
+    },
+    {
+     "nome": "Disque Saúde (SUS)",
+     "telefones": [
+      "136"
+     ],
+     "fonte": "Anatel",
+     "url": "https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia"
+    }
+   ]
+  },
+  {
+   "nome": "Saúde",
+   "itens": [
+    {
+     "nome": "Hospital de Maués Dona Mundiquinha",
+     "telefones": [
+      "(92) 3542-1282"
+     ],
+     "endereco": "Estrada Miri Moraes, s/n, Mário Fonseca",
+     "horario": "24 horas, todos os dias",
+     "fonte": "CNES, Ministério da Saúde, registro atualizado em 09/07/2026",
+     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2018144"
+    },
+    {
+     "nome": "Secretaria Municipal de Saúde",
+     "telefones": [
+      "(92) 99217-6788"
+     ],
+     "endereco": "Av. Dr. Pereira Barreto, 493, Maresia",
+     "horario": "Manhã e tarde",
+     "nota": "O cadastro repete este número para os postos das comunidades. O portal da prefeitura indica outro endereço: Av. Dr. Pereira Barreto, 98, Centro.",
+     "fonte": "CNES, Ministério da Saúde, registro atualizado em 09/07/2026",
+     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/6742572"
+    },
+    {
+     "nome": "Centro de Saúde Aracy Mafra Monteiro",
+     "endereco": "Av. Pereira Barreto, 332, Centro",
+     "horario": "Manhã, tarde e noite",
+     "fonte": "CNES, Ministério da Saúde, registro atualizado em 25/08/2026",
+     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2019493"
+    },
+    {
+     "nome": "Centro de Saúde Cecília de Oliveira Souza",
+     "endereco": "Rua Padre Demétrio, s/n, Ramalho Júnior",
+     "horario": "Manhã, tarde e noite",
+     "fonte": "CNES, Ministério da Saúde, registro atualizado em 09/07/2026",
+     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2019485"
+    },
+    {
+     "nome": "Centro de Saúde Francisco Sérgio de Oliveira Leite",
+     "endereco": "Rua Cel. João Verçosa Rolim, s/n, Santa Luzia",
+     "horario": "Manhã, tarde e noite",
+     "fonte": "CNES, Ministério da Saúde, registro atualizado em 09/07/2026",
+     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2019515"
+    },
+    {
+     "nome": "Centro de Saúde Irmã Verônica Kumagai",
+     "endereco": "Rua Senador José Esteves, s/n, Mário Fonseca",
+     "horario": "Manhã, tarde e noite",
+     "fonte": "CNES, Ministério da Saúde, registro atualizado em 09/07/2026",
+     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2019507"
+    },
+    {
+     "nome": "Centro de Saúde Jorge de Almeida Brito",
+     "endereco": "Rua Adolfo Carneiro, s/n, Mirante do Éden",
+     "horario": "Manhã, tarde e noite",
+     "fonte": "CNES, Ministério da Saúde, registro atualizado em 09/07/2026",
+     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2019477"
+    },
+    {
+     "nome": "Centro de Saúde Santa Teresa",
+     "endereco": "Estrada dos Moraes, s/n, Santa Teresa",
+     "horario": "Manhã, tarde e noite",
+     "fonte": "CNES, Ministério da Saúde, registro atualizado em 09/07/2026",
+     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/7249624"
+    },
+    {
+     "nome": "CAPS, saúde mental",
+     "endereco": "Av. Getúlio Vargas, 360, Maresia",
+     "horario": "Manhã e tarde",
+     "fonte": "CNES, Ministério da Saúde, registro atualizado em 09/07/2026",
+     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/6740898"
+    },
+    {
+     "nome": "Casai, saúde indígena",
+     "telefones": [
+      "(92) 3533-5459"
+     ],
+     "endereco": "Estrada dos Moraes, 2191, Santa Tereza",
+     "horario": "24 horas, todos os dias",
+     "fonte": "CNES, Ministério da Saúde, registro atualizado em 30/04/2026",
+     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/7393830"
+    }
+   ]
+  },
+  {
+   "nome": "Água, polícia e trânsito",
+   "itens": [
+    {
+     "nome": "SAAE, água e esgoto",
+     "telefones": [
+      "(92) 3542-1253"
+     ],
+     "whatsapp": "(92) 99297-5637",
+     "endereco": "Av. Presidente Castelo, 22, Santa Tereza",
+     "horario": "Segunda a sexta, 8h às 12h e 14h às 18h",
+     "nota": "O horário é do Portal da Transparência.",
+     "fonte": "Site do SAAE Maués",
+     "url": "https://saaemaues.am.gov.br"
+    },
+    {
+     "nome": "Delegacia de Polícia Civil (48ª DIP)",
+     "telefones": [
+      "(92) 3667-7648"
+     ],
+     "endereco": "Rua Batista Michiles, 784, Maresia",
+     "fonte": "Lista de contatos da Polícia Civil do Amazonas, outubro de 2023",
+     "url": "https://www.policiacivil.am.gov.br/wp-content/uploads/2023/10/Lista-de-Contatos-SITE-COM-EMAIL.pdf"
+    },
+    {
+     "nome": "Departamento Municipal de Trânsito",
+     "endereco": "Rua Rui Barbosa, s/n, Centro",
+     "horario": "Segunda a sexta, 8h às 12h e 14h às 18h",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    }
+   ]
+  },
+  {
+   "nome": "Prefeitura",
+   "nota": "O portal da prefeitura só traz celulares de pessoas. Por isso aqui estão apenas endereço e horário.",
+   "itens": [
+    {
+     "nome": "Prefeitura e Finanças",
+     "endereco": "Rua Quintino Bocaiúva, 248, Centro",
+     "horario": "Segunda a sexta, 8h às 12h",
+     "nota": "O setor de Finanças também abre das 14h às 18h.",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    },
+    {
+     "nome": "Tributos municipais",
+     "endereco": "Rua Getúlio Vargas, 331, esquina com Mendes Guerreiro, Centro",
+     "horario": "Segunda a sexta, 8h às 17h",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    },
+    {
+     "nome": "Assistência Social",
+     "endereco": "Av. Rui Barbosa, Centro",
+     "horario": "Segunda a sexta, 7h às 13h",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    },
+    {
+     "nome": "Educação",
+     "endereco": "Av. Dr. Pereira Barreto, 233, Centro",
+     "horario": "Segunda a sexta, 8h às 12h e 14h às 18h",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    },
+    {
+     "nome": "Obras e Serviços Públicos",
+     "endereco": "Estrada dos Moraes, Santa Tereza",
+     "horario": "Segunda a sexta, 8h às 12h e 14h às 18h",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    },
+    {
+     "nome": "Produção e Abastecimento",
+     "endereco": "Estrada dos Moraes, km 1",
+     "horario": "Segunda a sexta, 8h às 12h e 14h às 18h",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    },
+    {
+     "nome": "Meio Ambiente",
+     "endereco": "Estrada dos Moraes, s/n, Santa Tereza",
+     "horario": "Segunda a sexta, 8h às 12h e 14h às 18h",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    },
+    {
+     "nome": "Cultura e Turismo",
+     "endereco": "Rua Boa Vista, s/n, Ramalho Júnior",
+     "horario": "Segunda a sexta, 8h às 12h e 14h às 18h",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    },
+    {
+     "nome": "Defesa Civil municipal",
+     "endereco": "Rua Eduardo Ribeiro, Centro",
+     "horario": "Segunda a sexta, 8h às 12h",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    },
+    {
+     "nome": "Instituto de Terras (Itermaués)",
+     "endereco": "Rua Presidente Costa e Silva, 159, Centro",
+     "horario": "Segunda a sexta, 8h às 12h e 14h às 18h",
+     "fonte": "Portal da Transparência de Maués",
+     "url": "https://transparenciamunicipalaam.org.br/p/maues/t/orgaos-publicos-municipais"
+    }
+   ]
+  }
+ ]
+}
