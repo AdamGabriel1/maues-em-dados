@@ -48,7 +48,44 @@ export type Ano = {
 export type Dados = {
   escolas: { meta: Meta; dados: Escola[] }
   serie: { meta: Meta; dados: Ano[] }
+  populacao: { meta: Meta; municipios: Populacao[]; idades: Faixa[] }
+  orcamento: { meta: Meta; municipios: Orcamento[]; ausencias: string[] }
+  rio: { meta: Meta; estacoes: Estacao[] }
 }
+
+export type Populacao = { codigo: string; nome: string; censos: Record<string, number>; estimativas: Record<string, number> }
+export type Faixa = { faixa: string; homens: number; mulheres: number }
+export type Contas = { ano: number; despesa: number; receita: number; transferencias: number; funcoes: Record<string, number> }
+export type Orcamento = { codigo: string; nome: string; anos: Contas[] }
+export type Marca = { data: string; cm: number }
+export type Estacao = {
+  codigo: string
+  nome: string
+  municipio: string
+  rio: string
+  inicio: number
+  maior: Marca
+  menor: Marca
+  /** Mínimo, mediana e máximo de cada um dos 365 dias, em anos anteriores. */
+  faixa: [number, number, number][]
+  recente: [string, number][]
+}
+
+/** Posição de 0 a 364. Em ano bissexto, 29/2 usa a posição de 28/2. */
+export function diaDoAno(iso: string) {
+  const [, mes, dia] = iso.split('-').map(Number)
+  return Date.UTC(2001, mes - 1, mes === 2 ? Math.min(dia, 28) : dia) / 864e5 - Date.UTC(2001, 0, 1) / 864e5
+}
+
+export function ultimaMedicao({ recente, faixa }: Estacao) {
+  const [dia, cm] = recente.at(-1)!
+  const [minimo, mediana, maximo] = faixa[diaDoAno(dia)]
+  return { dia, cm, minimo, mediana, maximo }
+}
+
+export const ultimoAno = <T>(porAno: Record<string, T>) => Math.max(...Object.keys(porAno).map(Number))
+export const metros = (cm: number) => `${(cm / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} m`
+export const milhoes = (reais: number) => `R$ ${(reais / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`
 
 export type Filtros = { busca: string; rede: string; zona: string; etapa: string; internet: string }
 export const SEM_FILTRO: Filtros = { busca: '', rede: '', zona: '', etapa: '', internet: '' }

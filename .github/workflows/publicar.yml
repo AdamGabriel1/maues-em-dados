@@ -5,6 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: '23 7 5 * *' # dia 5 de cada mês, 3h23 em Maués
+    - cron: '41 10 * * *' # todo dia, 6h41 em Maués: só os rios
   workflow_dispatch:
 
 permissions:
@@ -28,10 +29,16 @@ jobs:
           node-version: 22
           cache: npm
       - name: Coletar no INEP o que mudou
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && github.event.schedule != '41 10 * * *'
         run: python scripts/coletar_escolas.py
+      - name: Coletar população, orçamento e rios
+        if: github.event_name != 'push' && github.event.schedule != '41 10 * * *'
+        run: python scripts/coletar_municipio.py
+      - name: Coletar os rios
+        if: github.event.schedule == '41 10 * * *'
+        run: python scripts/coletar_municipio.py rio
       - name: Validar os dados
-        run: python scripts/coletar_escolas.py --validar
+        run: python scripts/coletar_escolas.py --validar && python scripts/coletar_municipio.py --validar
       - run: python -m unittest discover tests
       - run: npm ci
       - run: npm test
@@ -79,4 +86,4 @@ jobs:
           git config user.name 'AdamGabriel1'
           git config user.email 'adamgabriel289@gmail.com'
           git add public/data
-          git diff --cached --quiet || { git commit -m 'Atualiza os dados do Censo Escolar' && git push; }
+          git diff --cached --quiet || { git commit -m 'Atualiza os dados' && git push; }

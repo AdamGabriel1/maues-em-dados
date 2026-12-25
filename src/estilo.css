@@ -29,7 +29,7 @@ header { background: var(--mata); }
 .marca { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.125rem; min-height: 44px; }
 header a { color: #fff; text-decoration: none; }
 header :focus-visible { outline-color: #fff; }
-nav { display: flex; gap: 1.25rem; }
+nav { display: flex; gap: 0 1.25rem; flex-wrap: wrap; }
 nav a { display: flex; align-items: center; min-height: 48px; border-bottom: 4px solid transparent; white-space: nowrap; }
 nav a.active { border-color: #f0705c; font-weight: 600; }
 .pular { position: absolute; left: 1rem; top: -5rem; z-index: 1; }
@@ -57,6 +57,10 @@ button:hover { background: #e9efeb; }
 label { font-size: .9375rem; font-weight: 600; }
 .filtros label { min-width: 0; }
 .filtros input, .filtros select { display: block; width: 100%; font-weight: 400; margin-top: .25rem; padding-inline: .6rem; }
+select.solto { margin-left: .5rem; font-weight: 400; }
+.legenda { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; padding: 0; margin: 0 0 .5rem; font-size: .9375rem; }
+.legenda li::before { content: ''; display: inline-block; width: 1.1rem; height: .7rem; margin-right: .4rem; background: var(--cor); }
+main > .grafico + .grafico, .dupla + .grafico, .grafico + .dupla { margin-top: 1.25rem; }
 .resultado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; min-height: 44px; margin: 1rem 0; }
 .resultado p { margin: 0; font-size: 1.1875rem; }
 .vazio, .espera { padding-block: 2.5rem; color: var(--tinta-2); }

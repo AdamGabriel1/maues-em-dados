@@ -9,9 +9,11 @@ Projeto independente, sem vínculo com a Prefeitura ou com o INEP.
 | Etapa | Estado |
 |---|---|
 | Escolas (Censo Escolar, desde 2007) | Pronta |
-| População (IBGE) | A fazer |
-| Orçamento (Siconfi) | A fazer |
-| Uso offline e comparação com outros municípios | A fazer |
+| População (IBGE, desde 1970) | Pronta |
+| Orçamento (Siconfi, desde 2014) | Pronta |
+| Nível dos rios (ANA) | Pronta |
+| Comparação com Itacoatiara e Parintins | Pronta em população e orçamento |
+| Uso offline | Pronto, depois da primeira visita |
 
 ## Como rodar
 
@@ -35,6 +37,10 @@ npm run build
 ```sh
 python scripts/coletar_escolas.py             # baixa do INEP só os anos que mudaram
 python scripts/coletar_escolas.py --validar   # confere os JSON, sem internet
+
+python scripts/coletar_municipio.py           # população, orçamento e rios, em cerca de 2 minutos
+python scripts/coletar_municipio.py rio       # só uma parte
+python scripts/coletar_municipio.py --validar
 ```
 
 O script lê os links na página do INEP, filtra Maués, valida e grava em `public/data/`:
@@ -57,12 +63,17 @@ O nome do repositório vira a `base` do site automaticamente.
 | Gatilho | O que faz |
 |---|---|
 | Push na `main` | Valida os dados já versionados, testa e publica |
-| Dia 5 de cada mês, ou execução manual | Também consulta o INEP e registra os dados novos no repositório |
+| Dia 5 de cada mês, ou execução manual | Também coleta todas as fontes e registra os dados novos no repositório |
+| Todo dia | Coleta só os rios, registra e publica |
 
 A publicação só começa se coleta, validação, testes e build passarem. Caso contrário, o site no ar não muda. Se a `main` exigir pull request, o último job não conseguirá registrar os dados.
 
 ## Limitações
 
+- O nível dos rios serve para acompanhamento. Não é alerta de cheia ou seca.
+- A estação de Maués (Osório Fonseca, rio Paraconi) não tem sensor automático, e a leitura chega com meses de atraso. Itacoatiara e Parintins são quase em tempo real.
+- Cada régua tem seu próprio zero: não compare o nível de uma cidade com o de outra.
+- Os valores do orçamento não são corrigidos pela inflação.
 - São contadas só escolas em atividade. Paralisadas e extintas ficam fora.
 - Matrícula não é o mesmo que estudante: uma pessoa pode ter mais de uma.
 - As escolas informam os próprios dados ao censo.

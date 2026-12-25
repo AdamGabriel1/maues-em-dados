@@ -2,10 +2,9 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Too
 import type { Dados } from './dados.ts'
 import { numero, porcento } from './dados.ts'
 import { Grafico } from './Grafico.tsx'
+import { CORES, eixo, margem } from './graficos.tsx'
 
-const COR = '#0b6e58'
-const eixo = { stroke: '#8a968f', tick: { fill: '#46544d', fontSize: 13 }, tickLine: false }
-const margem = { top: 12, right: 12, bottom: 0, left: 0 }
+const COR = CORES[0]
 
 export default function Historico({ serie }: { serie: Dados['serie'] }) {
   const { meta, dados } = serie

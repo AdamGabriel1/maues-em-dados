@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { filtrar, paraCsv, SEM_FILTRO, soma, type Dados } from './dados.ts'
+import { diaDoAno, filtrar, paraCsv, SEM_FILTRO, soma, ultimaMedicao, type Dados } from './dados.ts'
 
 const ler = (nome: string) => JSON.parse(readFileSync(new URL(`../public/data/${nome}`, import.meta.url), 'utf8'))
 const escolas: Dados['escolas'] = ler('escolas.json')
@@ -34,3 +34,19 @@ test('CSV escapa separador e aspas e leva a fonte em cada linha', () => {
 })
 
 test('soma de lista vazia é zero', () => assert.equal(soma([]), 0))
+
+test('dia do ano ignora 29 de fevereiro', () => {
+  assert.equal(diaDoAno('2026-01-01'), 0)
+  assert.equal(diaDoAno('2024-02-29'), diaDoAno('2024-02-28'))
+  assert.equal(diaDoAno('2024-03-01'), 59)
+  assert.equal(diaDoAno('2024-12-31'), 364)
+})
+
+test('última medição usa a faixa do mesmo dia do ano', () => {
+  const rio: Dados['rio'] = ler('rio.json')
+  for (const e of rio.estacoes) {
+    const m = ultimaMedicao(e)
+    assert.equal(m.dia, e.recente.at(-1)![0])
+    assert.ok(m.minimo <= m.mediana && m.mediana <= m.maximo)
+  }
+})

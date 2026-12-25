@@ -61,14 +61,14 @@ export function Grafico({ titulo, nota, tabela, meta, arquivo, children }: Props
 }
 
 /** Barras horizontais em HTML: rótulo e valor sempre visíveis, sem depender de toque. */
-export function Barras({ itens, total }: { itens: { nome: string; valor: number }[]; total?: number }) {
+export function Barras({ itens, total, formato = numero }: { itens: { nome: string; valor: number }[]; total?: number; formato?: (n: number) => string }) {
   const maximo = total ?? Math.max(1, ...itens.map((i) => i.valor))
   return (
     <ul className="barras">
       {itens.map((i) => (
         <li key={i.nome}>
           <span>{i.nome}</span>
-          <strong>{numero(i.valor)}</strong>
+          <strong>{formato(i.valor)}</strong>
           <span className="trilho"><span style={{ width: `${(100 * i.valor) / (maximo || 1)}%` }} /></span>
         </li>
       ))}

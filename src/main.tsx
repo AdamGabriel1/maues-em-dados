@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useRef, useState } from 'react'
+import { lazy, StrictMode, Suspense, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router'
 import type { Dados } from './dados.ts'
@@ -7,7 +7,17 @@ import Fontes from './Fontes.tsx'
 import Inicio from './Inicio.tsx'
 import './estilo.css'
 
-const PAGINAS: Record<string, string> = { '/': 'Visão geral', '/escolas': 'Escolas', '/fontes': 'Fontes e método' }
+const SemConexao = () => <><h1>Sem conexão</h1><p>Esta página ainda não foi guardada neste aparelho. Conecte-se e recarregue.</p></>
+const paginas = {
+  Orcamento: () => import('./Orcamento.tsx'),
+  Populacao: () => import('./Populacao.tsx'),
+  Rios: () => import('./Rios.tsx'),
+}
+const Orcamento = lazy(() => paginas.Orcamento().catch(() => ({ default: SemConexao })))
+const Populacao = lazy(() => paginas.Populacao().catch(() => ({ default: SemConexao })))
+const Rios = lazy(() => paginas.Rios().catch(() => ({ default: SemConexao })))
+
+const PAGINAS: Record<string, string> = { '/': 'Visão geral', '/escolas': 'Escolas', '/populacao': 'População', '/orcamento': 'Orçamento', '/rios': 'Rios', '/fontes': 'Fontes e método' }
 
 async function carregar(): Promise<Dados> {
   const ler = async (nome: string) => {
@@ -15,8 +25,8 @@ async function carregar(): Promise<Dados> {
     if (!r.ok) throw new Error(`${nome}: ${r.status}`)
     return r.json()
   }
-  const [escolas, serie] = await Promise.all([ler('escolas'), ler('escolas-serie')])
-  return { escolas, serie }
+  const [escolas, serie, populacao, orcamento, rio] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio'].map(ler))
+  return { escolas, serie, populacao, orcamento, rio }
 }
 
 function Site() {
@@ -64,12 +74,17 @@ function Site() {
         ) : !dados ? (
           <p className="espera" role="status">Carregando dados…</p>
         ) : (
+          <Suspense fallback={<p className="espera" role="status">Carregando…</p>}>
           <Routes>
             <Route path="/" element={<Inicio {...dados} />} />
             <Route path="/escolas" element={<Escolas {...dados} />} />
+            <Route path="/populacao" element={<Populacao {...dados} />} />
+            <Route path="/orcamento" element={<Orcamento {...dados} />} />
+            <Route path="/rios" element={<Rios {...dados} />} />
             <Route path="/fontes" element={<Fontes {...dados} />} />
             <Route path="*" element={<><h1>Página não encontrada</h1><p>Use o menu para escolher outra página.</p></>} />
           </Routes>
+          </Suspense>
         )}
       </main>
       <footer>
@@ -78,6 +93,18 @@ function Site() {
     </>
   )
 }
+
+/** Depois da primeira visita, o site abre sem internet (veja public/sw.js). */
+async function guardarParaDepois() {
+  await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
+  const { active } = await navigator.serviceWorker.ready
+  // Quem pediu economia de dados só guarda as páginas que visitar.
+  const conexao = (navigator as { connection?: { saveData?: boolean } }).connection
+  if (!conexao?.saveData) await Promise.allSettled([...Object.values(paginas).map((p) => p()), import('./Historico.tsx')])
+  const baixados = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.startsWith(location.origin))
+  active?.postMessage([location.pathname, ...baixados])
+}
+if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => guardarParaDepois().catch(() => {}))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode><HashRouter><Site /></HashRouter></StrictMode>,

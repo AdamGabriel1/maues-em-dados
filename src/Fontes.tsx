@@ -1,6 +1,6 @@
 import { data, type Dados } from './dados.ts'
 
-export default function Fontes({ escolas, serie }: Dados) {
+export default function Fontes({ escolas, serie, populacao, orcamento, rio }: Dados) {
   const base = import.meta.env.BASE_URL
   return (
     <div className="texto">
@@ -35,12 +35,44 @@ export default function Fontes({ escolas, serie }: Dados) {
         o site do INEP indica Creative Commons Atribuição-SemDerivações 3.0 para o seu conteúdo. Este painel não é um site oficial.
       </p>
 
+      <h2>População</h2>
+      <p>
+        Usamos os <a href={populacao.meta.url}>censos e as estimativas do IBGE</a>. O censo conta as pessoas; a estimativa é uma
+        projeção para os anos sem censo. Conferimos se as faixas de idade somam o total do censo.
+      </p>
+
+      <h2>Orçamento</h2>
+      <p>
+        Usamos a Declaração de Contas Anuais que as prefeituras enviam ao <a href={orcamento.meta.url}>Siconfi</a>, do Tesouro
+        Nacional. A despesa é a liquidada, ou seja, o serviço já foi prestado ou o bem foi entregue. Só entram anos em que a soma das áreas bate com o total declarado.
+      </p>
+      <ul>
+        <li>A receita já desconta as deduções, como a do Fundeb.</li>
+        <li>Pagamentos entre órgãos da própria prefeitura (intraorçamentários) ficam fora, para não contar duas vezes.</li>
+        <li>Os valores não foram corrigidos pela inflação.</li>
+        {orcamento.ausencias.map((a) => <li key={a}>Ficou fora: {a}.</li>)}
+      </ul>
+
+      <h2>Rios</h2>
+      <p>
+        Usamos as estações da <a href={rio.meta.url}>rede hidrometeorológica da ANA</a>. Juntamos a leitura da régua feita por
+        observador com a do sensor automático, depois de conferir que as duas batem nos dias em comum.
+      </p>
+      <ul>
+        <li>A faixa histórica usa todos os anos anteriores disponíveis, com pelo menos 15 medições para cada dia.</li>
+        <li>As leituras recentes são preliminares e a ANA pode corrigi-las.</li>
+        <li>Em Maués não há sensor automático ativo no nosso levantamento. A leitura da régua de Osório Fonseca chega com meses de atraso.</li>
+      </ul>
+
       <h2>Arquivos</h2>
       <ul>
         <li><a href={`${base}data/escolas.json`}>Escolas em {escolas.meta.ano_referencia} (JSON)</a></li>
         <li><a href={`${base}data/escolas-serie.json`}>Totais por ano (JSON)</a></li>
+        <li><a href={`${base}data/populacao.json`}>População (JSON)</a></li>
+        <li><a href={`${base}data/orcamento.json`}>Orçamento (JSON)</a></li>
+        <li><a href={`${base}data/rio.json`}>Rios (JSON)</a></li>
       </ul>
-      <h3>Arquivos originais</h3>
+      <h3>Arquivos originais do Censo Escolar</h3>
       <ul className="anos">
         {serie.dados.map((d) => <li key={d.ano}><a href={d.origem.url}>{d.ano}</a>, coletado em {data(d.origem.coletado_em)}</li>)}
       </ul>

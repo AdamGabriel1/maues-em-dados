@@ -1,10 +1,14 @@
 import { Link } from 'react-router'
-import { numero, porcento, type Dados } from './dados.ts'
+import { data, metros, milhoes, numero, porcento, ultimaMedicao, ultimoAno, type Dados } from './dados.ts'
 import { Fonte } from './Grafico.tsx'
 
-export default function Inicio({ escolas, serie }: Dados) {
+export default function Inicio({ escolas, serie, populacao, orcamento, rio }: Dados) {
   const atual = serie.dados.at(-1)!
   const primeiro = serie.dados[0]
+  const { estimativas } = populacao.municipios[0]
+  const contas = orcamento.municipios[0].anos.at(-1)!
+  const parintins = rio.estacoes.find((e) => e.nome === 'Parintins')!
+  const medicao = ultimaMedicao(parintins)
   return (
     <>
       <h1 className="manchete">
@@ -21,6 +25,12 @@ export default function Inicio({ escolas, serie }: Dados) {
       </dl>
       <Fonte meta={escolas.meta} />
       <p><Link className="chamada" to="/escolas">Procurar uma escola</Link></p>
+      <h2>Também no painel</h2>
+      <dl className="numeros">
+        <div><dt>População estimada em {ultimoAno(estimativas)}</dt><dd>{numero(estimativas[ultimoAno(estimativas)])}</dd><Link to="/populacao">Ver população</Link></div>
+        <div><dt>Despesa da prefeitura em {contas.ano}</dt><dd>{milhoes(contas.despesa)}</dd><Link to="/orcamento">Ver orçamento</Link></div>
+        <div><dt>Rio Amazonas em Parintins, {data(medicao.dia)}</dt><dd>{metros(medicao.cm)}</dd><Link to="/rios">Ver rios</Link></div>
+      </dl>
     </>
   )
 }
