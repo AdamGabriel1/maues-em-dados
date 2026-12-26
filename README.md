@@ -14,11 +14,18 @@ Projeto independente, sem vínculo com a Prefeitura ou com o INEP.
 | Nível dos rios (ANA) | Pronta |
 | Chuva (ANA, desde 1999) | Pronta |
 | Guaraná (IBGE, desde 1981) e calendário de cultivo (Embrapa) | Pronta |
+| Nascimentos e mães adolescentes (IBGE, desde 2021) | Pronta |
+| Água, esgoto e lixo (Censo 2022) | Pronta |
+| PIB (desde 2002), lavouras e rebanhos (IBGE) | Pronta |
+| IDEB por etapa e rede (INEP, desde 2005) | Pronta |
+| Mortalidade infantil (DataSUS, desde 2006) | Pronta |
+| Vacinação de crianças (DataSUS, 2013 a 2022) | Encerrada na fonte em 2022 |
 | Telefones e serviços | Pronta, atualização manual |
 | Focos de queimada (INPE, desde 2003) | Pronta |
 | API pública em JSON (`/api/v1/`) | Pronta |
 | Comparação com Itacoatiara e Parintins | Pronta em população e orçamento |
-| Uso offline | Pronto, depois da primeira visita |
+| Uso offline e instalação como aplicativo | Pronto, depois da primeira visita |
+| Tema escuro (segue o aparelho), impressão e link para uma busca de escolas | Pronto |
 
 ## Como rodar
 
@@ -44,7 +51,7 @@ python scripts/coletar_escolas.py             # baixa do INEP só os anos que mu
 python scripts/coletar_escolas.py --validar   # confere os JSON, sem internet
 
 python scripts/coletar_municipio.py           # tudo menos escolas (a primeira coleta de focos baixa cerca de 800 MB)
-python scripts/coletar_municipio.py rio       # só uma parte
+python scripts/coletar_municipio.py rio       # só uma parte; o IDEB (ideb) baixa cerca de 60 MB
 python scripts/coletar_municipio.py --validar
 ```
 
@@ -55,7 +62,7 @@ O script lê os links na página do INEP, filtra Maués, valida e grava em `publ
 
 Os ZIP originais não são guardados. O de 2025 tem 537 MB, então a primeira coleta de um ano pode demorar. Para refazer tudo, apague os dois JSON e rode o script.
 
-Se algo falhar, o script termina com erro e não altera os arquivos. Uma variação acima de 15% entre dois anos também interrompe: confira na fonte e, se for real, ajuste `VARIACAO_MAXIMA`.
+No Censo Escolar, se algo falhar, o script termina com erro e não altera os arquivos. Nas demais fontes, cada uma é independente: a que falhar fica como estava, as outras são atualizadas e o script termina com erro dizendo quais falharam. Uma variação acima de 15% entre dois anos também interrompe: confira na fonte e, se for real, ajuste `VARIACAO_MAXIMA`.
 
 ### Telefones
 
@@ -71,11 +78,16 @@ O nome do repositório vira a `base` do site automaticamente.
 
 | Gatilho | O que faz |
 |---|---|
+| Pull request | Valida os dados, testa e monta o site, sem publicar |
 | Push na `main` | Valida os dados já versionados, testa e publica |
 | Dia 5 de cada mês, ou execução manual | Também coleta todas as fontes e registra os dados novos no repositório |
 | Todo dia | Coleta só os rios, registra e publica |
 
-A publicação só começa se coleta, validação, testes e build passarem. Caso contrário, o site no ar não muda. Se a `main` exigir pull request, o último job não conseguirá registrar os dados.
+A publicação só começa se validação, testes e build passarem. Caso contrário, o site no ar não muda.
+
+Se a coleta de uma fonte falhar, o que deu certo é publicado mesmo assim, com os dados anteriores da fonte que falhou, e o job **avisar** marca a execução como falha para o GitHub notificar. A página mostra a data de coleta de cada fonte.
+
+Se a `main` exigir pull request, o job `registrar` não conseguirá guardar os dados.
 
 ## Limitações
 
@@ -84,7 +96,13 @@ A publicação só começa se coleta, validação, testes e build passarem. Caso
 - A chuva é de um único pluviômetro, na cidade, e também chega com meses de atraso. A série da ANA começa em 1980, mas de 1990 a 1998 ele marcou de 30% a 89% do que mediam os vizinhos. Por isso usamos só de 1999 em diante.
 - Os telefones foram conferidos nas páginas oficiais, sem ligar para eles.
 - Cada régua tem seu próprio zero: não compare o nível de uma cidade com o de outra.
-- Os valores do orçamento não são corrigidos pela inflação.
+- Os valores do orçamento e do PIB não são corrigidos pela inflação.
+- Os nascimentos começam em 2021: antes disso, a idade das mães em Maués oscila demais (5% com menos de 20 anos em 2020, 25% em 2021).
+- A vacinação termina em 2022. Dali em diante o Ministério da Saúde publica em painéis sem exportação automática.
+- A mortalidade infantil de um município pequeno oscila muito de um ano para outro, e o ano mais recente pode ser revisado.
+- O IDEB mede aprovação e provas de português e matemática, não a qualidade inteira de uma escola.
+- Pesca e extrativismo não aparecem nas pesquisas de lavouras e rebanhos.
+- Saneamento é o retrato do Censo de 2022.
 - São contadas só escolas em atividade. Paralisadas e extintas ficam fora.
 - Matrícula não é o mesmo que estudante: uma pessoa pode ter mais de uma.
 - As escolas informam os próprios dados ao censo.
@@ -93,13 +111,24 @@ A publicação só começa se coleta, validação, testes e build passarem. Caso
 - Não há coordenadas das escolas nos arquivos.
 - Se o INEP mudar o formato ou o endereço dos arquivos, a coleta para até o script ser ajustado.
 
+## Estrutura
+
+```
+src/        o site (uma página por arquivo; dados.ts tem os tipos e as contas)
+scripts/    coleta (Python, só biblioteca padrão) e geração da API
+public/     dados em JSON, ícones e o service worker
+tests/      testes da coleta; os do site ficam em src/dados.test.ts
+```
+
+Para acrescentar uma fonte: escreva `coletar_x` e `validar_x` em `scripts/coletar_municipio.py`, registre em `PARTES`, carregue o JSON em `src/main.tsx`, crie a página e inclua o arquivo em `scripts/api.mjs` e em "Fontes".
+
 ## Dados pessoais
 
 Só entram dados das escolas. Telefones e as tabelas de gestores e docentes não são publicados. A validação recusa qualquer campo fora da lista permitida.
 
 ## Licença dos dados
 
-Os dados são do INEP, filtrados e resumidos aqui. Não foi encontrada licença específica dos microdados; o rodapé do site do INEP indica CC BY-ND 3.0. Cite "INEP, Microdados do Censo Escolar" ao reutilizar.
+Os dados de escolas são do INEP, filtrados e resumidos aqui; as demais fontes estão na página "Fontes e método". Não foi encontrada licença específica dos microdados; o rodapé do site do INEP indica CC BY-ND 3.0. Cite "INEP, Microdados do Censo Escolar" ao reutilizar.
 
 ## API
 

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { milhoes, porcento, type Dados } from './dados.ts'
 import { Barras, Grafico } from './Grafico.tsx'
-import { CORES, eixo, Legenda, margem } from './graficos.tsx'
+import { CORES, eixo, Legenda, margem, GRADE, cursor } from './graficos.tsx'
 
 export default function Orcamento({ orcamento }: Dados) {
   const { meta, municipios } = orcamento
@@ -42,10 +42,10 @@ export default function Orcamento({ orcamento }: Dados) {
           <Legenda itens={comAno.map((m) => [m.nome, CORES[municipios.findIndex((x) => x.nome === m.nome)]])} />
           <ResponsiveContainer width="100%" height={420}>
             <BarChart data={comparacao} layout="vertical" margin={margem} barGap={2} title="Parte da despesa por área e município">
-              <CartesianGrid horizontal={false} stroke="#dbe2dd" />
+              <CartesianGrid horizontal={false} stroke={GRADE} />
               <XAxis type="number" {...eixo} tickFormatter={(v) => `${v}%`} />
               <YAxis type="category" dataKey="nome" {...eixo} axisLine={false} width={112} interval={0} />
-              <Tooltip formatter={(v) => `${v}%`} cursor={{ fill: '#e9efeb' }} />
+              <Tooltip formatter={(v) => `${v}%`} cursor={cursor} />
               {comAno.map((m) => <Bar key={m.nome} dataKey={m.nome} fill={CORES[municipios.findIndex((x) => x.nome === m.nome)]} isAnimationActive={false} />)}
             </BarChart>
           </ResponsiveContainer>
@@ -59,7 +59,7 @@ export default function Orcamento({ orcamento }: Dados) {
         <Legenda itens={[['Receita', CORES[0]], ['Despesa', CORES[1]]]} />
         <ResponsiveContainer width="100%" height={280}>
           <LineChart data={anos} margin={margem} title="Receita e despesa por ano; use as setas para percorrer os anos">
-            <CartesianGrid vertical={false} stroke="#dbe2dd" />
+            <CartesianGrid vertical={false} stroke={GRADE} />
             <XAxis dataKey="ano" {...eixo} minTickGap={24} />
             <YAxis {...eixo} axisLine={false} width={76} tickFormatter={(v) => `R$\u00a0${v / 1e6}\u00a0mi`} />
             <Tooltip formatter={(v) => milhoes(Number(v))} />

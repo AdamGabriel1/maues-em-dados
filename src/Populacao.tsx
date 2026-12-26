@@ -1,9 +1,9 @@
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { numero, porcento, soma, ultimoAno, type Dados } from './dados.ts'
+import { maesAdolescentes, numero, porcento, soma, ultimoAno, type Dados } from './dados.ts'
 import { Grafico } from './Grafico.tsx'
-import { CORES, eixo, Legenda, margem } from './graficos.tsx'
+import { CORES, eixo, Legenda, margem, GRADE, cursor } from './graficos.tsx'
 
-export default function Populacao({ populacao }: Dados) {
+export default function Populacao({ populacao, nascimentos }: Dados) {
   const { meta, municipios, idades } = populacao
   const maues = municipios[0]
   const ano = ultimoAno(maues.estimativas)
@@ -12,6 +12,11 @@ export default function Populacao({ populacao }: Dados) {
   const total = soma(idades.map((i) => i.homens + i.mulheres))
   const jovens = soma(idades.slice(0, 3).map((i) => i.homens + i.mulheres))
   const piramide = idades.toReversed().map((i) => ({ faixa: i.faixa.replace(' anos', ''), homens: -i.homens, mulheres: i.mulheres }))
+  const locais = nascimentos.municipios
+  const nasc = locais[0].anos.at(-1)!
+  const adolescentes = locais[0].anos.map((a, i) => ({
+    ano: a.ano, ...Object.fromEntries(locais.map((l) => [l.nome, maesAdolescentes(l.anos[i])])),
+  })) as Record<string, number>[]
   return (
     <>
       <h1>População</h1>
@@ -27,7 +32,7 @@ export default function Populacao({ populacao }: Dados) {
         <Legenda itens={[['Censo', CORES[1]], ['Estimativa', CORES[0]]]} />
         <ResponsiveContainer width="100%" height={280}>
           <LineChart data={pontos} margin={margem} title="População por ano; use as setas para percorrer os anos">
-            <CartesianGrid vertical={false} stroke="#dbe2dd" />
+            <CartesianGrid vertical={false} stroke={GRADE} />
             <XAxis dataKey="ano" type="number" domain={['dataMin', 'dataMax']} ticks={[1970, 1980, 1991, 2000, 2010, 2022]} {...eixo} />
             <YAxis {...eixo} axisLine={false} width={58} tickFormatter={numero} />
             <Tooltip formatter={(v) => numero(Number(v))} />
@@ -46,7 +51,7 @@ export default function Populacao({ populacao }: Dados) {
             <BarChart data={piramide} layout="vertical" stackOffset="sign" margin={margem} barCategoryGap={2} title="População por idade e sexo">
               <XAxis type="number" {...eixo} tickFormatter={(v) => numero(Math.abs(v))} />
               <YAxis type="category" dataKey="faixa" {...eixo} axisLine={false} width={84} interval={0} />
-              <Tooltip formatter={(v) => numero(Math.abs(Number(v)))} cursor={{ fill: '#e9efeb' }} />
+              <Tooltip formatter={(v) => numero(Math.abs(Number(v)))} cursor={cursor} />
               <Bar dataKey="homens" name="Homens" stackId="a" fill={CORES[0]} isAnimationActive={false} />
               <Bar dataKey="mulheres" name="Mulheres" stackId="a" fill={CORES[1]} isAnimationActive={false} />
             </BarChart>
@@ -70,6 +75,31 @@ export default function Populacao({ populacao }: Dados) {
           <p className="nota">Os dois números são de censos, por isso dá para comparar.</p>
         </section>
       </div>
+
+      <h2>Nascimentos</h2>
+      <p>
+        Em {nasc.ano} foram registrados {numero(nasc.total)} nascimentos de mães que moram em Maués. Em {maesAdolescentes(nasc)}% deles a
+        mãe tinha menos de 20 anos. No Amazonas eram {maesAdolescentes(locais[1].anos.at(-1)!)}% e no Brasil, {maesAdolescentes(locais[2].anos.at(-1)!)}%.
+      </p>
+      <Grafico
+        titulo="Mães com menos de 20 anos, em % dos nascimentos" meta={nascimentos.meta} arquivo="maues-maes-adolescentes"
+        nota="Registros em cartório, por ano do registro. A série começa em 2021 porque, antes disso, os números de Maués oscilam de um jeito que sugere erro na informação."
+        tabela={{
+          colunas: ['Ano', 'Nascimentos em Maués', ...locais.map((l) => `${l.nome} (%)`)],
+          linhas: locais[0].anos.map((a, i) => [String(a.ano), a.total, ...locais.map((l) => maesAdolescentes(l.anos[i]))]),
+        }}
+      >
+        <Legenda itens={locais.map((l, i) => [l.nome, CORES[i]])} />
+        <ResponsiveContainer width="100%" height={260}>
+          <BarChart data={adolescentes} margin={margem} barGap={2} title="Porcentagem de mães com menos de 20 anos">
+            <CartesianGrid vertical={false} stroke={GRADE} />
+            <XAxis dataKey="ano" {...eixo} />
+            <YAxis {...eixo} axisLine={false} width={48} tickFormatter={(v) => `${v}%`} />
+            <Tooltip formatter={(v) => `${v}%`} cursor={cursor} />
+            {locais.map((l, i) => <Bar key={l.nome} dataKey={l.nome} fill={CORES[i]} isAnimationActive={false} />)}
+          </BarChart>
+        </ResponsiveContainer>
+      </Grafico>
     </>
   )
 }

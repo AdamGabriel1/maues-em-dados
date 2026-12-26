@@ -10,6 +10,9 @@ import './estilo.css'
 
 const SemConexao = () => <><h1>Sem conexão</h1><p>Esta página ainda não foi guardada neste aparelho. Conecte-se e recarregue.</p></>
 const paginas = {
+  Economia: () => import('./Economia.tsx'),
+  Saude: () => import('./Saude.tsx'),
+  Saneamento: () => import('./Saneamento.tsx'),
   Orcamento: () => import('./Orcamento.tsx'),
   Populacao: () => import('./Populacao.tsx'),
   Rios: () => import('./Rios.tsx'),
@@ -17,6 +20,9 @@ const paginas = {
   Chuva: () => import('./Chuva.tsx'),
   Guarana: () => import('./Guarana.tsx'),
 }
+const Economia = lazy(() => paginas.Economia().catch(() => ({ default: SemConexao })))
+const Saneamento = lazy(() => paginas.Saneamento().catch(() => ({ default: SemConexao })))
+const Saude = lazy(() => paginas.Saude().catch(() => ({ default: SemConexao })))
 const Chuva = lazy(() => paginas.Chuva().catch(() => ({ default: SemConexao })))
 const Guarana = lazy(() => paginas.Guarana().catch(() => ({ default: SemConexao })))
 const Orcamento = lazy(() => paginas.Orcamento().catch(() => ({ default: SemConexao })))
@@ -24,7 +30,7 @@ const Populacao = lazy(() => paginas.Populacao().catch(() => ({ default: SemCone
 const Queimadas = lazy(() => paginas.Queimadas().catch(() => ({ default: SemConexao })))
 const Rios = lazy(() => paginas.Rios().catch(() => ({ default: SemConexao })))
 
-const PAGINAS: Record<string, string> = { '/': 'Visão geral', '/escolas': 'Escolas', '/populacao': 'População', '/orcamento': 'Orçamento', '/rios': 'Rios', '/chuva': 'Chuva', '/queimadas': 'Queimadas', '/guarana': 'Guaraná', '/servicos': 'Telefones', '/fontes': 'Fontes e método' }
+const PAGINAS: Record<string, string> = { '/': 'Visão geral', '/escolas': 'Escolas', '/populacao': 'População', '/saude': 'Saúde', '/economia': 'Economia', '/orcamento': 'Orçamento', '/saneamento': 'Saneamento', '/rios': 'Rios', '/chuva': 'Chuva', '/queimadas': 'Queimadas', '/guarana': 'Guaraná', '/servicos': 'Telefones', '/fontes': 'Fontes' }
 
 async function carregar(): Promise<Dados> {
   const ler = async (nome: string) => {
@@ -32,8 +38,8 @@ async function carregar(): Promise<Dados> {
     if (!r.ok) throw new Error(`${nome}: ${r.status}`)
     return r.json()
   }
-  const [escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas', 'chuva', 'guarana', 'servicos'].map(ler))
-  return { escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos }
+  const [escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas', 'chuva', 'guarana', 'servicos', 'nascimentos', 'saneamento', 'economia', 'ideb', 'mortalidade', 'vacinacao'].map(ler))
+  return { escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao }
 }
 
 function Site() {
@@ -48,6 +54,11 @@ function Site() {
     carregar().then(setDados, () => setErro(true))
   }
   useEffect(buscar, [])
+
+  // No celular o menu rola na horizontal: a página atual precisa aparecer.
+  useEffect(() => {
+    document.querySelector('nav a.active')?.scrollIntoView({ block: 'nearest', inline: 'center' })
+  }, [pathname])
 
   useEffect(() => {
     document.title = `${PAGINAS[pathname] ?? 'Página não encontrada'} | Maués em Dados`
@@ -85,6 +96,9 @@ function Site() {
           <Routes>
             <Route path="/" element={<Inicio {...dados} />} />
             <Route path="/escolas" element={<Escolas {...dados} />} />
+            <Route path="/saude" element={<Saude {...dados} />} />
+            <Route path="/economia" element={<Economia {...dados} />} />
+            <Route path="/saneamento" element={<Saneamento {...dados} />} />
             <Route path="/populacao" element={<Populacao {...dados} />} />
             <Route path="/orcamento" element={<Orcamento {...dados} />} />
             <Route path="/rios" element={<Rios {...dados} />} />
@@ -111,9 +125,10 @@ async function guardarParaDepois() {
   const { active } = await navigator.serviceWorker.ready
   // Quem pediu economia de dados só guarda as páginas que visitar.
   const conexao = (navigator as { connection?: { saveData?: boolean } }).connection
-  if (!conexao?.saveData) await Promise.allSettled([...Object.values(paginas).map((p) => p()), import('./Historico.tsx')])
+  if (!conexao?.saveData) await Promise.allSettled([...Object.values(paginas).map((p) => p()), import('./Historico.tsx'), import('./Ideb.tsx')])
   const baixados = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.startsWith(location.origin))
-  active?.postMessage([location.pathname, ...baixados])
+  // `completo`: a lista tem todos os arquivos desta versão, então os de versões antigas podem sair.
+  active?.postMessage({ urls: [location.pathname, ...baixados], completo: !conexao?.saveData })
 }
 if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => guardarParaDepois().catch(() => {}))
 

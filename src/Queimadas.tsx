@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { data, MESES, mesesCompletos, numero, soma, type Dados } from './dados.ts'
 import { Grafico } from './Grafico.tsx'
-import { CORES, eixo, Legenda, margem } from './graficos.tsx'
+import { CORES, eixo, Legenda, margem, GRADE, cursor } from './graficos.tsx'
 
 export default function Queimadas({ queimadas }: Dados) {
   const { meta, ate, municipios } = queimadas
@@ -37,10 +37,10 @@ export default function Queimadas({ queimadas }: Dados) {
       >
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={porAno} margin={margem} title="Focos de calor por ano">
-            <CartesianGrid vertical={false} stroke="#dbe2dd" />
+            <CartesianGrid vertical={false} stroke={GRADE} />
             <XAxis dataKey="ano" {...eixo} minTickGap={16} />
             <YAxis {...eixo} axisLine={false} width={52} tickFormatter={numero} />
-            <Tooltip formatter={(v) => numero(Number(v))} cursor={{ fill: '#e9efeb' }} />
+            <Tooltip formatter={(v) => numero(Number(v))} cursor={cursor} />
             <Bar dataKey="focos" name="Focos" fill={CORES[1]} isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>
@@ -52,10 +52,10 @@ export default function Queimadas({ queimadas }: Dados) {
         <Legenda itens={[[String(ano), CORES[1]], [`Média de ${anteriores[0]} a ${anteriores.at(-1)}`, CORES[0]]]} />
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={porMes} margin={margem} barGap={2} title="Focos de calor por mês">
-            <CartesianGrid vertical={false} stroke="#dbe2dd" />
+            <CartesianGrid vertical={false} stroke={GRADE} />
             <XAxis dataKey="mes" {...eixo} />
             <YAxis {...eixo} axisLine={false} width={52} tickFormatter={numero} />
-            <Tooltip formatter={(v) => numero(Number(v))} cursor={{ fill: '#e9efeb' }} />
+            <Tooltip formatter={(v) => numero(Number(v))} cursor={cursor} />
             <Bar dataKey="atual" name={String(ano)} fill={CORES[1]} isAnimationActive={false} />
             <Bar dataKey="media" name="Média" fill={CORES[0]} isAnimationActive={false} />
           </BarChart>

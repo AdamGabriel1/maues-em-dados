@@ -56,7 +56,50 @@ export type Dados = {
   chuva: { meta: Meta; estacao: { codigo: string; nome: string; municipio: string }; anos: Record<string, (number | null)[]> }
   guarana: { meta: Meta; anos: { ano: number; toneladas: number; hectares: number; amazonas: number }[] }
   servicos: { conferido_em: string; grupos: GrupoServicos[] }
+  nascimentos: { meta: Meta; municipios: Nascimentos[] }
+  saneamento: { meta: Meta; municipios: Saneamento[] }
+  economia: Economia
+  ideb: { meta: Meta; etapas: Record<EtapaIdeb, Ideb[]> }
+  mortalidade: { meta: Meta; locais: { nome: string; anos: Record<string, number> }[] }
+  vacinacao: { meta: Meta; metas: Record<string, number>; locais: { nome: string; vacinas: Record<string, Record<string, number>> }[] }
 }
+
+export const ETAPAS_IDEB = { anos_iniciais: 'Anos iniciais (1º ao 5º)', anos_finais: 'Anos finais (6º ao 9º)', ensino_medio: 'Ensino médio' }
+export type EtapaIdeb = keyof typeof ETAPAS_IDEB
+/** Notas de 0 a 10 por rede (Pública, Municipal, Estadual, Federal) e por ano. */
+export type Ideb = { codigo: string; nome: string; redes: Record<string, Record<string, number>> }
+
+export type Nascimentos = { codigo: string; nome: string; anos: { ano: number; total: number; mae_ate_19: number; idade_ignorada: number }[] }
+
+/** Nomes, na ordem de exibição, das categorias de cada tema do saneamento. */
+export const SANEAMENTO = {
+  agua: { titulo: 'De onde vem a água', itens: { rede: 'Rede geral', poco: 'Poço ou nascente', rio: 'Rio, igarapé ou lago', outra: 'Outra forma' } },
+  esgoto: {
+    titulo: 'Para onde vai o esgoto',
+    itens: { rede: 'Rede ou fossa ligada à rede', fossa_septica: 'Fossa séptica', fossa_rudimentar: 'Fossa rudimentar ou buraco', a_ceu_aberto: 'Vala, rio ou outra forma', sem_banheiro: 'Sem banheiro nem sanitário' },
+  },
+  lixo: { titulo: 'O que se faz com o lixo', itens: { coletado: 'Coletado', queimado: 'Queimado em casa', enterrado: 'Enterrado em casa', jogado: 'Jogado em terreno ou área pública', outro: 'Outro destino' } },
+}
+export type TemaSaneamento = keyof typeof SANEAMENTO
+export type Saneamento = { codigo: string; nome: string; domicilios: number } & Record<TemaSaneamento, Record<string, number>>
+
+export const SETORES = {
+  publico: 'Administração, educação e saúde públicas',
+  servicos: 'Comércio e serviços',
+  agropecuaria: 'Agropecuária',
+  industria: 'Indústria',
+  impostos: 'Impostos sobre produtos',
+}
+export type Economia = {
+  meta: Meta
+  /** Em reais da época. Os setores saem anos depois do total; até lá são null. */
+  pib: ({ ano: number; total: number } & Record<keyof typeof SETORES, number | null>)[]
+  lavouras: { ano: number; itens: { nome: string; unidade: string; quantidade: number; valor: number }[] }
+  rebanho: { ano: number; itens: { nome: string; cabecas: number }[] }
+}
+
+/** Mães com menos de 20 anos, em % dos nascimentos com idade informada. */
+export const maesAdolescentes = (a: Nascimentos['anos'][number]) => porcento(a.mae_ate_19, a.total - a.idade_ignorada)
 
 export type Servico = {
   nome: string
@@ -107,14 +150,31 @@ export function ultimaMedicao({ recente, faixa }: Estacao) {
   return { dia, cm, minimo, mediana, maximo }
 }
 
+/** Texto curto que situa a última medição na história da estação. */
+export function situacao({ cm, minimo, mediana, maximo }: ReturnType<typeof ultimaMedicao>) {
+  if (cm > maximo) return 'acima do maior valor já medido nesta época'
+  if (cm < minimo) return 'abaixo do menor valor já medido nesta época'
+  const diferenca = cm - mediana
+  if (Math.abs(diferenca) < 10) return 'perto do normal para a época'
+  return `${metros(Math.abs(diferenca))} ${diferenca > 0 ? 'acima' : 'abaixo'} do normal para a época`
+}
+
 export const ultimoAno = <T>(porAno: Record<string, T>) => Math.max(...Object.keys(porAno).map(Number))
+export const decimal = (v: number) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 export const metros = (cm: number) => `${(cm / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} m`
 export const milhoes = (reais: number) => `R$ ${(reais / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`
+/** Como `milhoes`, mas não arredonda valores pequenos para zero. */
+export const reais = (v: number) => (v >= 1e6 ? milhoes(v) : `R$ ${Math.round(v / 1000).toLocaleString('pt-BR')} mil`)
 
 export type Filtros = { busca: string; rede: string; zona: string; etapa: string; internet: string }
 export const SEM_FILTRO: Filtros = { busca: '', rede: '', zona: '', etapa: '', internet: '' }
 
 const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
+/** Lê os filtros do endereço, para que uma busca possa ser compartilhada. */
+export function filtrosDaUrl(params: URLSearchParams): Filtros {
+  return Object.fromEntries(Object.keys(SEM_FILTRO).map((k) => [k, params.get(k) ?? ''])) as Filtros
+}
 
 export function filtrar(escolas: Escola[], f: Filtros) {
   const termos = semAcento(f.busca).split(/\s+/)

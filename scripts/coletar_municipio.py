@@ -1,10 +1,11 @@
-"""Coleta população e guaraná (IBGE), orçamento (Tesouro), rios e chuva (ANA) e focos de queimada (INPE).
+"""Coleta população, nascimentos, saneamento, economia e guaraná (IBGE), IDEB (INEP), mortalidade infantil e
+vacinação (DataSUS), orçamento (Tesouro), rios e chuva (ANA) e focos de queimada (INPE).
 
   python scripts/coletar_municipio.py                    coleta tudo
   python scripts/coletar_municipio.py rio                coleta só uma parte
   python scripts/coletar_municipio.py --validar          só confere os JSON já gerados
 
-Usa apenas a biblioteca padrão. Cada parte é gravada inteira ou não é gravada.
+Usa apenas a biblioteca padrão. Cada parte é gravada inteira ou não é gravada, e a falha de uma não impede as outras.
 """
 import calendar
 import csv
@@ -15,12 +16,14 @@ import shutil
 import statistics
 import sys
 import tempfile
+import time
+import urllib.request
 import zipfile
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from contextlib import contextmanager
 from datetime import date, timedelta
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 from coletar_escolas import DESTINO, ErroDados, abrir, exigir, ler_json
 
@@ -407,7 +410,373 @@ def validar_queimadas(doc):
         exigir(all(sum(v) for a, v in m["anos"].items() if int(a) <= doc["anual_ate"]), f'{m["nome"]}: ano sem focos')
 
 
+# ---------- saneamento ----------
+
+def categorias(resposta):
+    """{município: {nome da categoria: valor}} de uma variável com uma classificação. "-" é zero."""
+    por_local = defaultdict(dict)
+    for r in resposta[0]["resultados"]:
+        nome = next(iter(r["classificacoes"][0]["categoria"].values()))
+        for s in r["series"]:
+            valor = next(iter(s["serie"].values()))
+            por_local[s["localidade"]["id"]][nome] = 0 if valor == "-" else int(valor)
+    return por_local
+
+
+def agrupar_agua(c):
+    """Principal forma de abastecimento, esteja ou não o domicílio ligado à rede."""
+    grupos = {"rede": c["Possui ligação à rede geral e a utiliza como forma principal"], "poco": 0, "rio": 0, "outra": 0}
+    for nome, valor in c.items():
+        # Só as folhas têm " - ": as outras linhas são subtotais.
+        if " - " not in nome:
+            continue
+        forma = nome.rsplit(" - ", 1)[1]
+        grupo = "poco" if forma.startswith(("Poço", "Fonte")) else "rio" if forma.startswith("Rios") else "outra"
+        grupos[grupo] += valor
+    return grupos
+
+
+ESGOTO = {
+    "rede": ["Rede geral ou pluvial", "Fossa séptica ou fossa filtro ligada à rede"],
+    "fossa_septica": ["Fossa séptica ou fossa filtro não ligada à rede"],
+    "fossa_rudimentar": ["Fossa rudimentar ou buraco"],
+    "a_ceu_aberto": ["Vala", "Rio, lago, córrego ou mar", "Outra forma"],
+    "sem_banheiro": ["Não tinham banheiro nem sanitário"],
+}
+LIXO = {
+    "coletado": ["Coletado no domicílio por serviço de limpeza", "Depositado em caçamba de serviço de limpeza"],
+    "queimado": ["Queimado na propriedade"],
+    "enterrado": ["Enterrado na propriedade"],
+    "jogado": ["Jogado em terreno baldio, encosta ou área pública"],
+    "outro": ["Outro destino"],
+}
+
+
+def agrupar(c, grupos):
+    return {grupo: sum(c[n] for n in nomes) for grupo, nomes in grupos.items()}
+
+
+def coletar_saneamento():
+    locais = "N6[" + ",".join(MUNICIPIOS) + "]"
+
+    def ler(tabela, classificacao):
+        return categorias(baixar_json(
+            f"{IBGE}/{tabela}/periodos/2022/variaveis/381?localidades={locais}&classificacao={classificacao}[all]"))
+    agua, esgoto, lixo = ler(6803, 1821), ler(6805, 11558), ler(6892, 67)
+    return {
+        "meta": meta("IBGE, Censo Demográfico, tabelas 6803, 6805 e 6892", "https://sidra.ibge.gov.br/tabela/6803", 2022),
+        "municipios": [{"codigo": c, "nome": n, "domicilios": agua[c]["Total"], "agua": agrupar_agua(agua[c]),
+                        "esgoto": agrupar(esgoto[c], ESGOTO), "lixo": agrupar(lixo[c], LIXO)}
+                       for c, n in MUNICIPIOS.items()],
+    }
+
+
+def validar_saneamento(doc):
+    exigir([m["codigo"] for m in doc["municipios"]] == list(MUNICIPIOS), "saneamento: municípios inesperados")
+    for m in doc["municipios"]:
+        for tema in ("agua", "esgoto", "lixo"):
+            total = sum(m[tema].values())
+            exigir(m["domicilios"] > 1000 and total == m["domicilios"],
+                   f'{m["nome"]}: {tema} soma {total}, há {m["domicilios"]} domicílios')
+
+
+# ---------- economia ----------
+
+SETORES = {"37": "total", "513": "agropecuaria", "517": "industria", "6575": "servicos", "525": "publico", "543": "impostos"}
+FRUTOS = ("Abacaxi", "Coco-da-baía")  # o IBGE conta estes em mil frutos, não em toneladas
+
+
+def pib_por_ano(resposta):
+    """Valores em reais. A divisão por setor sai anos depois do total: enquanto não sai, fica None."""
+    anos = defaultdict(dict)
+    for v in resposta:
+        for ano, valor in v["resultados"][0]["series"][0]["serie"].items():
+            anos[int(ano)][SETORES[v["id"]]] = int(valor) * 1000 if valor.lstrip("-").isdigit() else None
+    return [{"ano": a, **anos[a]} for a in sorted(anos) if anos[a]["total"] is not None]
+
+
+def producao(resposta, variaveis):
+    """{nome do produto: {campo: valor}}, só com o que Maués de fato produz."""
+    itens = defaultdict(dict)
+    for v in resposta:
+        for r in v["resultados"]:
+            codigo, nome = next(iter(r["classificacoes"][0]["categoria"].items()))
+            valor = next(iter(r["series"][0]["serie"].values()))
+            if codigo != "0" and valor.isdigit() and int(valor):
+                itens[nome][variaveis[v["id"]]] = int(valor)
+    return itens
+
+
+def coletar_economia():
+    onde = f"localidades=N6[{MAUES}]"
+    pib = pib_por_ano(baixar_json(f'{IBGE}/5938/periodos/all/variaveis/{"|".join(SETORES)}?{onde}'))
+    lavouras = baixar_json(f"{IBGE}/5457/periodos/-1/variaveis/214|215?{onde}&classificacao=782[all]")
+    rebanho = baixar_json(f"{IBGE}/3939/periodos/-1/variaveis/105?{onde}&classificacao=79[all]")
+    ano_lavoura = int(max(lavouras[0]["resultados"][0]["series"][0]["serie"]))
+    ano_rebanho = int(max(rebanho[0]["resultados"][0]["series"][0]["serie"]))
+    plantado = producao(lavouras, {"214": "quantidade", "215": "valor"})
+    culturas = [{"nome": n.rstrip("*"), "unidade": "mil frutos" if n.rstrip("*") in FRUTOS else "t",
+                 "quantidade": i["quantidade"], "valor": i["valor"] * 1000}
+                for n, i in plantado.items() if "quantidade" in i and "valor" in i]
+    # "Suíno - matrizes" e "Galináceos - galinhas" já estão dentro do total da espécie.
+    criacoes = [{"nome": n.removesuffix(" - total"), "cabecas": i["cabecas"]}
+                for n, i in producao(rebanho, {"105": "cabecas"}).items() if " - " not in n or n.endswith(" - total")]
+    return {
+        "meta": meta("IBGE, PIB dos Municípios, Produção Agrícola Municipal e Pesquisa da Pecuária Municipal",
+                     "https://sidra.ibge.gov.br/tabela/5938", f'{pib[0]["ano"]}-{pib[-1]["ano"]}'),
+        "pib": pib,
+        "lavouras": {"ano": ano_lavoura, "itens": sorted(culturas, key=lambda c: -c["valor"])},
+        "rebanho": {"ano": ano_rebanho, "itens": sorted(criacoes, key=lambda c: -c["cabecas"])},
+    }
+
+
+def validar_economia(doc):
+    pib = doc["pib"]
+    exigir(len(pib) >= 15 and [p["ano"] for p in pib] == list(range(pib[0]["ano"], pib[-1]["ano"] + 1)), "economia: PIB com anos faltando")
+    for p in pib:
+        exigir(10_000_000 < p["total"] < 100_000_000_000, f'PIB {p["ano"]}: valor fora do esperado')
+        partes = [p[s] for s in SETORES.values() if s != "total"]
+        if None not in partes:
+            # A fonte arredonda cada parcela em mil reais.
+            exigir(abs(sum(partes) - p["total"]) <= 5000, f'PIB {p["ano"]}: setores não somam o total')
+    exigir(any(None not in p.values() for p in pib), "economia: nenhum ano com PIB por setor")
+    exigir(doc["lavouras"]["itens"] and doc["rebanho"]["itens"], "economia: sem lavouras ou rebanho")
+
+
+# ---------- nascimentos ----------
+
+COMPARADOS = {MAUES: "Maués", "13": "Amazonas", "1": "Brasil"}
+IDADES_ADOLESCENTES = ("5370", "5414")  # menos de 15 e de 15 a 19 anos
+IDADE_IGNORADA = "5413"
+# Antes disso a idade da mãe em Maués oscila sem explicação (5% em 2020, 25% em 2021), ao contrário do estado e do país.
+ANO_NASCIMENTOS = 2021
+
+
+def ler_nascimentos(resposta):
+    """{local: {ano do registro: {grupo de idade da mãe: nascidos vivos}}}."""
+    dados = defaultdict(lambda: defaultdict(dict))
+    for r in resposta[0]["resultados"]:
+        idade = next(k for c in r["classificacoes"] if c["nome"].startswith("Idade") for k in c["categoria"])
+        for s in r["series"]:
+            for ano, valor in s["serie"].items():
+                if valor.isdigit() or valor == "-":
+                    dados[s["localidade"]["id"]][int(ano)][idade] = 0 if valor == "-" else int(valor)
+    return dados
+
+
+def coletar_nascimentos():
+    idades = ",".join(["0", *IDADES_ADOLESCENTES, IDADE_IGNORADA])
+    dados = ler_nascimentos(baixar_json(
+        f"{IBGE}/2609/periodos/all/variaveis/217?localidades=N6[{MAUES}]|N3[13]|N1[all]"
+        f"&classificacao=232[0]|240[{idades}]|2[0]"))
+    municipios = [{"codigo": c, "nome": n, "anos": [
+        {"ano": ano, "total": v["0"], "mae_ate_19": sum(v[i] for i in IDADES_ADOLESCENTES), "idade_ignorada": v[IDADE_IGNORADA]}
+        for ano, v in sorted(dados[c].items()) if ano >= ANO_NASCIMENTOS]} for c, n in COMPARADOS.items()]
+    anos = [a["ano"] for a in municipios[0]["anos"]]
+    return {"meta": meta("IBGE, Estatísticas do Registro Civil, tabela 2609", "https://sidra.ibge.gov.br/tabela/2609",
+                         f"{anos[0]}-{anos[-1]}"), "municipios": municipios}
+
+
+def validar_nascimentos(doc):
+    exigir([m["codigo"] for m in doc["municipios"]] == list(COMPARADOS), "nascimentos: locais inesperados")
+    for m in doc["municipios"]:
+        anos = [a["ano"] for a in m["anos"]]
+        exigir(len(anos) >= 5 and anos == list(range(ANO_NASCIMENTOS, anos[-1] + 1)), f'{m["nome"]}: nascimentos com anos faltando')
+        for a in m["anos"]:
+            exigir(0 <= a["mae_ate_19"] <= a["total"] - a["idade_ignorada"] and a["total"] > 100,
+                   f'{m["nome"]} {a["ano"]}: nascimentos fora do esperado')
+
+
+# ---------- IDEB ----------
+
+INEP_IDEB = "https://download.inep.gov.br/ideb/resultados"
+ETAPAS_IDEB = ("anos_iniciais", "anos_finais", "ensino_medio")
+XLSX = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+
+
+def linhas_xlsx(arquivo):
+    """Cada linha da primeira planilha como {coluna: texto}. A biblioteca padrão basta para isso."""
+    with zipfile.ZipFile(arquivo) as z:
+        with z.open("xl/sharedStrings.xml") as f:
+            textos = ["".join(t.text or "" for t in si.iter(f"{XLSX}t")) for si in ET.parse(f).getroot()]
+        with z.open("xl/worksheets/sheet1.xml") as f:
+            for _, linha in ET.iterparse(f):
+                if linha.tag != f"{XLSX}row":
+                    continue
+                valores = {}
+                for c in linha:
+                    v = c.find(f"{XLSX}v")
+                    if v is not None:
+                        valores[re.sub(r"\d", "", c.get("r"))] = textos[int(v.text)] if c.get("t") == "s" else v.text
+                yield valores
+                linha.clear()
+
+
+def ler_ideb(linhas):
+    """{código do município: {rede: {ano: nota}}}. Sem nota ("-" ou "ND"), o ano fica de fora."""
+    colunas, notas = None, defaultdict(dict)
+    for linha in linhas:
+        if colunas is None:
+            # A linha com os nomes técnicos vem depois de vários títulos.
+            if "CO_MUNICIPIO" in linha.values():
+                colunas = {nome: letra for letra, nome in linha.items()}
+            continue
+        codigo = linha.get(colunas["CO_MUNICIPIO"])
+        if codigo not in MUNICIPIOS:
+            continue
+        anos = {}
+        for nome, letra in colunas.items():
+            m = re.fullmatch(r"VL_OBSERVADO_(\d{4})", nome)
+            valor = linha.get(letra, "").replace(",", ".")
+            if m and re.fullmatch(r"\d+(\.\d+)?", valor):
+                anos[m[1]] = round(float(valor), 1)
+        if anos:
+            notas[codigo][linha[colunas["REDE"]]] = anos
+    exigir(colunas, "IDEB: a planilha mudou de formato")
+    return notas
+
+
+def existe(url):
+    """O servidor do INEP derruba conexões de vez em quando: tenta três vezes antes de desistir."""
+    pedido = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "maues-em-dados"})
+    for tentativa in range(3):
+        try:
+            with urllib.request.urlopen(pedido, timeout=60):
+                return True
+        except OSError as erro:
+            if getattr(erro, "code", None) == 404:
+                return False
+            if tentativa == 2:
+                raise
+            time.sleep(5 * (tentativa + 1))
+
+
+def edicao_do_ideb():
+    """O IDEB sai a cada dois anos, em anos ímpares: procura a edição mais nova já publicada."""
+    ano = date.today().year
+    for edicao in range(ano if ano % 2 else ano - 1, 2022, -2):
+        if existe(f"{INEP_IDEB}/divulgacao_{ETAPAS_IDEB[0]}_municipios_{edicao}.zip"):
+            return edicao
+    raise ErroDados("IDEB: nenhuma edição encontrada no INEP")
+
+
+def coletar_ideb():
+    edicao = edicao_do_ideb()
+    etapas = {}
+    for etapa in ETAPAS_IDEB:
+        with baixado(f"{INEP_IDEB}/divulgacao_{etapa}_municipios_{edicao}.zip") as tmp, zipfile.ZipFile(tmp) as z:
+            planilhas = [n for n in z.namelist() if n.endswith(".xlsx")]
+            exigir(len(planilhas) == 1, f"IDEB {etapa}: esperava uma planilha")
+            notas = ler_ideb(linhas_xlsx(io.BytesIO(z.read(planilhas[0]))))
+        etapas[etapa] = [{"codigo": c, "nome": n, "redes": notas.get(c, {})} for c, n in MUNICIPIOS.items()]
+        print(f"  IDEB {etapa}", file=sys.stderr)
+    return {"meta": meta("INEP, IDEB por município",
+                         "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb", edicao),
+            "etapas": etapas}
+
+
+def validar_ideb(doc):
+    exigir(list(doc["etapas"]) == list(ETAPAS_IDEB), "IDEB: etapas inesperadas")
+    for etapa, municipios in doc["etapas"].items():
+        exigir([m["codigo"] for m in municipios] == list(MUNICIPIOS), f"IDEB {etapa}: municípios inesperados")
+        exigir(str(doc["meta"]["ano_referencia"]) in municipios[0]["redes"].get("Pública", {}),
+               f"IDEB {etapa}: Maués sem nota da rede pública na última edição")
+        exigir(all(0 <= v <= 10 for m in municipios for anos in m["redes"].values() for v in anos.values()),
+               f"IDEB {etapa}: nota fora de 0 a 10")
+
+
+# ---------- mortalidade infantil ----------
+
+MORTALIDADE = "https://servicodados.ibge.gov.br/api/v1/pesquisas/indicadores/30279/resultados"
+# A API do IBGE usa o código do município sem o dígito verificador.
+LOCAIS_MORTALIDADE = {"130290": "Maués", "130190": "Itacoatiara", "130340": "Parintins", "13": "Amazonas"}
+
+
+def ler_mortalidade(resposta):
+    """{local: {ano: óbitos de menores de um ano por mil nascidos vivos}}."""
+    return {r["localidade"]: {a: float(v) for a, v in sorted(r["res"].items()) if v and re.fullmatch(r"\d+(\.\d+)?", v)}
+            for r in resposta[0]["res"]}
+
+
+def coletar_mortalidade():
+    taxas = ler_mortalidade(baixar_json(f'{MORTALIDADE}/{"|".join(LOCAIS_MORTALIDADE)}'))
+    anos = list(taxas["130290"])
+    return {"meta": meta("Ministério da Saúde (DataSUS), pelo IBGE Cidades",
+                         "https://cidades.ibge.gov.br/brasil/am/maues/panorama", f"{anos[0]}-{anos[-1]}"),
+            "locais": [{"nome": n, "anos": taxas[c]} for c, n in LOCAIS_MORTALIDADE.items()]}
+
+
+def validar_mortalidade(doc):
+    exigir([x["nome"] for x in doc["locais"]] == list(LOCAIS_MORTALIDADE.values()), "mortalidade: locais inesperados")
+    for x in doc["locais"]:
+        exigir(len(x["anos"]) >= 15 and all(0 <= v < 100 for v in x["anos"].values()), f'{x["nome"]}: mortalidade fora do esperado')
+
+
+# ---------- vacinação ----------
+
+TABNET = "http://tabnet.datasus.gov.br/cgi/webtabx.exe?bd_pni/cpnibr.def"
+# Nome no site: (rótulo no TabNet, código do imunizante, meta de cobertura em %).
+VACINAS = {
+    "BCG": ("BCG", "072", 90),
+    "Poliomielite": ("Poliomielite", "074", 95),
+    "Penta": ("Penta", "080", 95),
+    "Tríplice viral (1ª dose)": ("Tríplice Viral  D1", "021", 95),
+}
+ANOS_VACINACAO = range(2013, 2023)  # o DataSUS encerrou esta série em 2022
+LOCAIS_VACINACAO = {"Maués": ("SMunicípio", "130290 MAUES|130290|6"), "Amazonas": ("SUnidade da Federação", "Amazonas|13|2"), "Brasil": None}
+
+
+def ler_vacinacao(html):
+    """{ano: cobertura em %} da tabela que o TabNet escreve dentro de um script."""
+    return {ano: round(float(v), 1) for ano, v in re.findall(r'\["(\d{4})"\s*,\{v:\s*([\d.]+)', html)}
+
+
+def pedir_tabnet(incremento, filtro):
+    campos = [("Linha", "Ano|CO_ANO|1|BD_pni\\CNV\\ANO.CNV"), ("Coluna", "--Não-Ativa--"), ("Incremento", incremento),
+              *[("PAno", f"{a}|{a}|4") for a in ANOS_VACINACAO], *([filtro] if filtro else []),
+              ("nomedef", "bd_pni/cpnibr.def"), ("formato", "table"), ("mostre", "Mostra")]
+    pedido = urllib.request.Request(TABNET, data=urlencode(campos, encoding="latin-1").replace("+", "%20").encode(),
+                                    headers={"User-Agent": "maues-em-dados"})
+    with urllib.request.urlopen(pedido, timeout=180) as r:
+        return r.read().decode("latin-1")
+
+
+def coletar_vacinacao():
+    def incremento(rotulo, codigo):
+        # O TabNet recebe a própria fórmula do indicador como valor do campo.
+        return (f"{rotulo}|= case when sum(case when FATO.CO_IMUNO = '{codigo}' then NU_POPULACAO end)  > 0 then "
+                f"sum(case when FATO.CO_IMUNO = '{codigo}' then QT_DOSE end)* 100/"
+                f"sum(case when FATO.CO_IMUNO = '{codigo}' then NU_POPULACAO end) else 0 end|2")
+    locais = [{"nome": nome, "vacinas": {v: ler_vacinacao(pedir_tabnet(incremento(r, c), filtro))
+                                         for v, (r, c, _) in VACINAS.items()}}
+              for nome, filtro in LOCAIS_VACINACAO.items()]
+    return {"meta": meta("Ministério da Saúde (DataSUS), Programa Nacional de Imunizações",
+                         "http://tabnet.datasus.gov.br/cgi/dhdat.exe?bd_pni/cpnibr.def",
+                         f"{ANOS_VACINACAO[0]}-{ANOS_VACINACAO[-1]}"),
+            "metas": {v: meta_ for v, (_, _, meta_) in VACINAS.items()}, "locais": locais}
+
+
+def validar_vacinacao(doc):
+    exigir([x["nome"] for x in doc["locais"]] == list(LOCAIS_VACINACAO), "vacinação: locais inesperados")
+    anos = [str(a) for a in ANOS_VACINACAO]
+    for x in doc["locais"]:
+        exigir(list(x["vacinas"]) == list(VACINAS), f'{x["nome"]}: vacinas faltando')
+        for vacina, valores in x["vacinas"].items():
+            # Passar de 100% é possível: a população-alvo é estimada.
+            exigir(list(valores) == anos and all(10 < v < 250 for v in valores.values()),
+                   f'{x["nome"]} {vacina}: cobertura fora do esperado')
+    # O TabNet ignora em silêncio um filtro que não reconhece e devolve o país inteiro.
+    series = [x["vacinas"] for x in doc["locais"]]
+    exigir(all(a != b for i, a in enumerate(series) for b in series[i + 1:]), "vacinação: dois locais com os mesmos números; o filtro falhou")
+
+
 PARTES = {
+    "ideb": (coletar_ideb, validar_ideb),
+    "mortalidade": (coletar_mortalidade, validar_mortalidade),
+    "vacinacao": (coletar_vacinacao, validar_vacinacao),
+    "nascimentos": (coletar_nascimentos, validar_nascimentos),
+    "saneamento": (coletar_saneamento, validar_saneamento),
+    "economia": (coletar_economia, validar_economia),
     "populacao": (coletar_populacao, validar_populacao),
     "orcamento": (coletar_orcamento, validar_orcamento),
     "rio": (coletar_rio, validar_rio),
@@ -420,22 +789,29 @@ PARTES = {
 def main(argumentos):
     pedidas = [a for a in argumentos if a != "--validar"] or list(PARTES)
     exigir(set(pedidas) <= set(PARTES), f"partes válidas: {', '.join(PARTES)}")
+    falhas = []
     for nome in pedidas:
         coletar, validar = PARTES[nome]
         arquivo = DESTINO / f"{nome}.json"
-        if "--validar" in argumentos:
-            doc = ler_json(arquivo)
-            exigir(doc, f"falta {arquivo.name}")
-            validar(doc)
-        else:
-            doc = coletar()
-            validar(doc)
-            arquivo.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
+        try:
+            if "--validar" in argumentos:
+                doc = ler_json(arquivo)
+                exigir(doc, f"falta {arquivo.name}")
+                validar(doc)
+            else:
+                doc = coletar()
+                validar(doc)
+                arquivo.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
+        except Exception as erro:  # uma fonte fora do ar ou que mudou de formato não derruba as outras
+            falhas.append(nome)
+            print(f"ERRO em {nome}: {type(erro).__name__}: {erro}", file=sys.stderr)
+            continue
         print(f"{nome}: dados válidos")
+    exigir(not falhas, f"falharam e não foram alteradas: {', '.join(falhas)}")
 
 
 if __name__ == "__main__":
     try:
         main(sys.argv[1:])
-    except (ErroDados, OSError, ET.ParseError, zipfile.BadZipFile, KeyError, TypeError, ValueError, StopIteration) as erro:
-        sys.exit(f"ERRO: {type(erro).__name__}: {erro}\nA parte com erro não foi alterada.")
+    except ErroDados as erro:
+        sys.exit(f"ERRO: {erro}")
