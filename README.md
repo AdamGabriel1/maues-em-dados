@@ -104,3 +104,7 @@ Os dados são do INEP, filtrados e resumidos aqui. Não foi encontrada licença 
 ## API
 
 JSON estático, sem chave, liberado para outros sites. O endereço base é `https://adamgabriel1.github.io/maues-em-dados/api/v1/`, e `index.json` lista tudo. É gerada a partir de `public/data` a cada publicação (`scripts/api.mjs`).
+
+## Licença do código
+
+MIT, veja [LICENSE](LICENSE). Os dados seguem a nota acima.
