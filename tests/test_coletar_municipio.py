@@ -1,9 +1,13 @@
 """Testes da leitura e da validação de população, orçamento e rios."""
+import io
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import date, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 import coletar_municipio as c
@@ -45,6 +49,76 @@ class Rio(unittest.TestCase):
         self.assertEqual(c.montar_estacao("16250000", historico, {ultimo: 104.0})["recente"][-1], [ultimo.isoformat(), 100])
         with self.assertRaises(c.ErroDados):
             c.montar_estacao("16250000", historico, {ultimo: 400.0})
+
+
+def categoria(nome, valor):
+    return {"classificacoes": [{"categoria": {"1": nome}}], "series": [{"localidade": {"id": "1302900"}, "serie": {"2022": valor}}]}
+
+
+class Saneamento(unittest.TestCase):
+    def test_agua_soma_a_mesma_forma_com_e_sem_ligacao_a_rede(self):
+        resposta = [{"resultados": [
+            categoria("Possui ligação à rede geral e a utiliza como forma principal", "10"),
+            categoria("Possui ligação à rede geral, mas utiliza principalmente outra forma", "3"),
+            categoria("Possui ligação à rede geral, mas utiliza principalmente outra forma - Poço profundo ou artesiano", "3"),
+            categoria("Não possui ligação com a rede geral - Fonte, nascente ou mina", "2"),
+            categoria("Não possui ligação com a rede geral - Rios, açudes, córregos, lagos e igarapés", "4"),
+            categoria("Não possui ligação com a rede geral - Carro-pipa", "-"),
+        ]}]
+        self.assertEqual(c.agrupar_agua(c.categorias(resposta)["1302900"]), {"rede": 10, "poco": 5, "rio": 4, "outra": 0})
+
+
+class Economia(unittest.TestCase):
+    def test_setor_nao_publicado_fica_nulo(self):
+        def variavel(codigo, serie):
+            return {"id": codigo, "resultados": [{"series": [{"serie": serie}]}]}
+        resposta = [variavel("37", {"2021": "10", "2022": "12"}), variavel("513", {"2021": "4", "2022": "..."})]
+        self.assertEqual(c.pib_por_ano(resposta), [{"ano": 2021, "total": 10000, "agropecuaria": 4000},
+                                                   {"ano": 2022, "total": 12000, "agropecuaria": None}])
+
+
+class Ideb(unittest.TestCase):
+    def test_acha_o_cabecalho_tecnico_e_ignora_ano_sem_nota(self):
+        linhas = [
+            {"A": "Ministério da Educação"},
+            {"B": "CO_MUNICIPIO", "D": "REDE", "E": "VL_OBSERVADO_2023", "F": "VL_OBSERVADO_2025", "G": "VL_PROJECAO_2021"},
+            {"B": "1302900", "D": "Pública", "E": "-", "F": "5,44", "G": "9"},
+            {"B": "9999999", "D": "Pública", "E": "4", "F": "4"},
+        ]
+        self.assertEqual(c.ler_ideb(linhas), {"1302900": {"Pública": {"2025": 5.4}}})
+
+    def test_planilha_sem_cabecalho_e_erro(self):
+        with self.assertRaises(c.ErroDados):
+            c.ler_ideb([{"A": "outra coisa"}])
+
+
+class Saude(unittest.TestCase):
+    def test_vacinacao_le_so_os_anos_da_tabela(self):
+        html = """data.addRows([ [' Total' ,{v: 59.7 ,f: '59,70'} ] , ["2019" ,{v: 60.0128 ,f: '60,01'} ] ]);"""
+        self.assertEqual(c.ler_vacinacao(html), {"2019": 60.0})
+
+    def test_filtro_ignorado_pelo_tabnet_e_erro(self):
+        serie = {v: {str(a): 90.0 for a in c.ANOS_VACINACAO} for v in c.VACINAS}
+        doc = {"locais": [{"nome": n, "vacinas": serie} for n in c.LOCAIS_VACINACAO]}
+        with self.assertRaisesRegex(c.ErroDados, "filtro"):
+            c.validar_vacinacao(doc)
+
+    def test_mortalidade_ignora_ano_sem_valor(self):
+        resposta = [{"res": [{"localidade": "13", "res": {"2024": "-", "2023": "17.09"}}]}]
+        self.assertEqual(c.ler_mortalidade(resposta), {"13": {"2023": 17.09}})
+
+
+class Isolamento(unittest.TestCase):
+    def test_falha_de_uma_fonte_nao_impede_as_outras(self):
+        def quebra():
+            raise KeyError("mudou")
+        chamadas = []
+        partes = {"a": (quebra, chamadas.append), "b": (lambda: {"ok": 1}, chamadas.append)}
+        with tempfile.TemporaryDirectory() as pasta, patch.object(c, "PARTES", partes), patch.object(c, "DESTINO", Path(pasta)), \
+                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            with self.assertRaisesRegex(c.ErroDados, "a$"):
+                c.main([])
+            self.assertEqual([p.name for p in Path(pasta).iterdir()], ["b.json"])
 
 
 class Chuva(unittest.TestCase):

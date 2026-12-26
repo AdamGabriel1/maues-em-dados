@@ -1,0 +1,26 @@
+name: Testes
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: python scripts/coletar_escolas.py --validar && python scripts/coletar_municipio.py --validar
+      - run: python -m unittest discover tests
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

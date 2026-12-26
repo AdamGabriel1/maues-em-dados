@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { mediaMensal, MESES, MESES_LONGOS, numero, soma, type Dados } from './dados.ts'
 import { Grafico } from './Grafico.tsx'
-import { CORES, eixo, Legenda, margem } from './graficos.tsx'
+import { CORES, eixo, Legenda, margem, GRADE, cursor } from './graficos.tsx'
 
 const mm = (v: number) => `${numero(Math.round(v))} mm`
 
@@ -37,10 +37,10 @@ export default function Chuva({ chuva }: Dados) {
         <Legenda itens={[[String(ultimo), CORES[2]], [`Média de ${inicio} a ${ultimo - 1}`, CORES[0]]]} />
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={porMes} margin={margem} barGap={2} title="Chuva por mês, em milímetros">
-            <CartesianGrid vertical={false} stroke="#dbe2dd" />
+            <CartesianGrid vertical={false} stroke={GRADE} />
             <XAxis dataKey="nome" {...eixo} />
             <YAxis {...eixo} axisLine={false} width={52} tickFormatter={numero} />
-            <Tooltip formatter={(v) => mm(Number(v))} cursor={{ fill: '#e9efeb' }} />
+            <Tooltip formatter={(v) => mm(Number(v))} cursor={cursor} />
             <Bar dataKey="atual" name={String(ultimo)} fill={CORES[2]} isAnimationActive={false} />
             <Bar dataKey="media" name="Média" fill={CORES[0]} isAnimationActive={false} />
           </BarChart>
@@ -53,12 +53,12 @@ export default function Chuva({ chuva }: Dados) {
       >
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={porAno} margin={margem} title="Chuva por ano, em milímetros">
-            <CartesianGrid vertical={false} stroke="#dbe2dd" />
+            <CartesianGrid vertical={false} stroke={GRADE} />
             <XAxis dataKey="ano" {...eixo} minTickGap={16} />
             <YAxis {...eixo} axisLine={false} width={52} tickFormatter={numero} />
-            <Tooltip formatter={(v) => mm(Number(v))} cursor={{ fill: '#e9efeb' }} />
+            <Tooltip formatter={(v) => mm(Number(v))} cursor={cursor} />
             <Bar dataKey="total" name="Chuva" fill={CORES[2]} isAnimationActive={false} />
-            <ReferenceLine y={mediaAnual} stroke="#14231d" strokeDasharray="5 4" />
+            <ReferenceLine y={mediaAnual} stroke="var(--tinta)" strokeDasharray="5 4" />
           </BarChart>
         </ResponsiveContainer>
       </Grafico>

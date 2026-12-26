@@ -19,6 +19,8 @@ jobs:
   montar:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      coleta_incompleta: ${{ steps.escolas.outcome == 'failure' || steps.demais.outcome == 'failure' || steps.rios.outcome == 'failure' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -28,13 +30,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Se uma fonte falhar, as outras seguem; o job "avisar" marca a execução como falha no fim.
       - name: Coletar no INEP o que mudou
+        id: escolas
+        continue-on-error: true
         if: github.event_name != 'push' && github.event.schedule != '41 10 * * *'
         run: python scripts/coletar_escolas.py
       - name: Coletar as demais fontes
+        id: demais
+        continue-on-error: true
         if: github.event_name != 'push' && github.event.schedule != '41 10 * * *'
         run: python scripts/coletar_municipio.py
       - name: Coletar os rios
+        id: rios
+        continue-on-error: true
         if: github.event.schedule == '41 10 * * *'
         run: python scripts/coletar_municipio.py rio
       - name: Validar os dados
@@ -66,6 +75,16 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v5
+
+  # Os dados que deram certo já foram publicados: este job só serve para o GitHub avisar da falha.
+  avisar:
+    if: needs.montar.outputs.coleta_incompleta == 'true'
+    needs: [montar, publicar]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Uma ou mais fontes falharam. Veja os passos de coleta do job montar."
+          exit 1
 
   # Guarda no repositório os dados que acabaram de ir ao ar.
   registrar:

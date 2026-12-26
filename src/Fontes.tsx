@@ -1,6 +1,6 @@
 import { data, type Dados } from './dados.ts'
 
-export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos }: Dados) {
+export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao }: Dados) {
   const base = import.meta.env.BASE_URL
   return (
     <div className="texto">
@@ -35,10 +35,42 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         o site do INEP indica Creative Commons Atribuição-SemDerivações 3.0 para o seu conteúdo. Este painel não é um site oficial.
       </p>
 
+      <h3>IDEB</h3>
+      <p>
+        As notas vêm das <a href={ideb.meta.url}>planilhas por município do INEP</a>, edição de {ideb.meta.ano_referencia}. Mostramos a
+        rede pública e, na tabela, cada rede de Maués. Onde o INEP não divulgou nota, o ano fica sem valor.
+      </p>
+
+      <h2>Saúde</h2>
+      <p>
+        A <a href={mortalidade.meta.url}>mortalidade infantil</a> é calculada pelo Ministério da Saúde e publicada pelo IBGE. A{' '}
+        <a href={vacinacao.meta.url}>cobertura vacinal</a> vem do TabNet do DataSUS e termina em 2022: a partir de 2023 o registro mudou
+        de sistema, e os dois não são comparados aqui.
+      </p>
+
       <h2>População</h2>
       <p>
         Usamos os <a href={populacao.meta.url}>censos e as estimativas do IBGE</a>. O censo conta as pessoas; a estimativa é uma
         projeção para os anos sem censo. Conferimos se as faixas de idade somam o total do censo.
+      </p>
+
+      <h2>Nascimentos</h2>
+      <p>
+        Vêm das <a href={nascimentos.meta.url}>Estatísticas do Registro Civil do IBGE</a>, pelo lugar onde a mãe mora. A porcentagem de
+        mães com menos de 20 anos não conta os registros sem idade informada. Antes de 2021 os números de Maués oscilam demais (5% em
+        2020, 25% em 2021), e por isso ficam fora.
+      </p>
+
+      <h2>Saneamento</h2>
+      <p>
+        Vem do <a href={saneamento.meta.url}>Censo Demográfico de 2022</a>. Agrupamos as respostas do IBGE: no abastecimento de água, o
+        que não vem principalmente da rede é somado pela forma usada, tenha o domicílio ligação à rede ou não.
+      </p>
+
+      <h2>Economia</h2>
+      <p>
+        O <a href={economia.meta.url}>PIB municipal</a>, as lavouras e os rebanhos são estimativas do IBGE. O PIB por setor sai anos depois
+        do total. Abacaxi e coco são contados em mil frutos. Pesca e extrativismo não aparecem nessas pesquisas.
       </p>
 
       <h2>Orçamento</h2>
@@ -116,6 +148,12 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li><a href={`${base}data/guarana.json`}>Guaraná (JSON)</a></li>
         <li><a href={`${base}data/servicos.json`}>Telefones (JSON)</a></li>
         <li><a href={`${base}data/queimadas.json`}>Queimadas (JSON)</a></li>
+        <li><a href={`${base}data/nascimentos.json`}>Nascimentos (JSON)</a></li>
+        <li><a href={`${base}data/saneamento.json`}>Saneamento (JSON)</a></li>
+        <li><a href={`${base}data/economia.json`}>Economia (JSON)</a></li>
+        <li><a href={`${base}data/ideb.json`}>IDEB (JSON)</a></li>
+        <li><a href={`${base}data/mortalidade.json`}>Mortalidade infantil (JSON)</a></li>
+        <li><a href={`${base}data/vacinacao.json`}>Vacinação (JSON)</a></li>
       </ul>
       <h3>Arquivos originais do Censo Escolar</h3>
       <ul className="anos">

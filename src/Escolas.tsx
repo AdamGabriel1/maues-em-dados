@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ETAPAS, filtrar, INFRA, numero, SEM_FILTRO, soma, type Dados, type Etapa, type Filtros, type Infra, type Tabela } from './dados.ts'
+import { useSearchParams } from 'react-router'
+import { ETAPAS, filtrar, filtrosDaUrl, INFRA, numero, soma, type Dados, type Etapa, type Filtros, type Infra, type Tabela } from './dados.ts'
 import { BaixarCsv, Barras, Fonte, Grafico } from './Grafico.tsx'
 
 const Historico = lazy(() => import('./Historico.tsx'))
+const Ideb = lazy(() => import('./Ideb.tsx'))
 const etapas = Object.entries(ETAPAS) as [Etapa, string][]
 const infra = Object.entries(INFRA) as [Infra, string][]
 const simNao = (v: boolean) => (v ? 'Sim' : 'Não')
@@ -20,9 +22,11 @@ function AoChegarPerto({ children }: { children: ReactNode }) {
   return <div ref={alvo} style={{ minHeight: 400 }}>{perto && children}</div>
 }
 
-export default function Escolas({ escolas, serie }: Dados) {
-  const [filtros, setFiltros] = useState<Filtros>(SEM_FILTRO)
-  const [ordem, setOrdem] = useState('matriculas')
+export default function Escolas({ escolas, serie, ideb }: Dados) {
+  const [params, setParams] = useSearchParams()
+  const filtros = useMemo(() => filtrosDaUrl(params), [params])
+  const ordem = params.get('ordem') ?? 'matriculas'
+  const [copiado, setCopiado] = useState(false)
   const [limite, setLimite] = useState(PAGINA)
   const { meta } = escolas
 
@@ -31,10 +35,17 @@ export default function Escolas({ escolas, serie }: Dados) {
     return ordem === 'nome' ? r : r.sort((a, b) => b.matriculas - a.matriculas)
   }, [escolas, filtros, ordem])
 
-  function mudar(campo: keyof Filtros, valor: string) {
-    setFiltros({ ...filtros, [campo]: valor })
+  function mudar(campo: keyof Filtros | 'ordem', valor: string) {
+    setParams((atual) => {
+      const novo = new URLSearchParams(atual)
+      if (valor) novo.set(campo, valor)
+      else novo.delete(campo)
+      return novo
+    }, { replace: true })
     setLimite(PAGINA)
+    setCopiado(false)
   }
+  const copiarLink = () => navigator.clipboard.writeText(location.href).then(() => setCopiado(true), () => {})
   const seletor = (campo: keyof Filtros, rotulo: string, opcoes: [string, string][]) => (
     <label>
       {rotulo}
@@ -82,7 +93,10 @@ export default function Escolas({ escolas, serie }: Dados) {
           <strong>{numero(total)}</strong> {total === 1 ? 'matrícula' : 'matrículas'}
         </p>
         {Object.values(filtros).some(Boolean) && (
-          <button type="button" onClick={() => setFiltros(SEM_FILTRO)}>Limpar filtros</button>
+          <div className="botoes">
+            <button type="button" onClick={copiarLink}>{copiado ? 'Link copiado' : 'Copiar link da busca'}</button>
+            <button type="button" onClick={() => setParams({}, { replace: true })}>Limpar filtros</button>
+          </div>
         )}
       </div>
 
@@ -118,7 +132,7 @@ export default function Escolas({ escolas, serie }: Dados) {
             <h3>Lista de escolas</h3>
             <label>
               Ordenar por
-              <select value={ordem} onChange={(e) => setOrdem(e.target.value)}>
+              <select value={ordem} onChange={(e) => mudar('ordem', e.target.value)}>
                 <option value="matriculas">Mais matrículas</option>
                 <option value="nome">Nome</option>
               </select>
@@ -151,6 +165,17 @@ export default function Escolas({ escolas, serie }: Dados) {
           <Fonte meta={meta} />
         </>
       )}
+
+      <h2>Qualidade do ensino (IDEB)</h2>
+      <p>
+        O IDEB junta a aprovação dos alunos com as notas em português e matemática, de 0 a 10. Sai a cada dois anos. Não muda com os
+        filtros.
+      </p>
+      <AoChegarPerto>
+        <Suspense fallback={<p className="espera">Carregando gráficos…</p>}>
+          <Ideb ideb={ideb} />
+        </Suspense>
+      </AoChegarPerto>
 
       <h2>Desde {serie.dados[0].ano}</h2>
       <p>Estes gráficos mostram todas as escolas ativas e não mudam com os filtros.</p>

@@ -1,7 +1,7 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { MESES, MESES_LONGOS, numero, porcento, type Dados } from './dados.ts'
 import { Grafico } from './Grafico.tsx'
-import { CORES, eixo, Legenda, margem } from './graficos.tsx'
+import { CORES, eixo, Legenda, margem, GRADE } from './graficos.tsx'
 
 const EMBRAPA = 'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/668643/1/InstTec142001.pdf'
 
@@ -65,7 +65,7 @@ export default function Guarana({ guarana }: Dados) {
         <Legenda itens={[['Maués', CORES[1]], ['Amazonas', CORES[0]]]} />
         <ResponsiveContainer width="100%" height={280}>
           <LineChart data={anos} margin={margem} title="Produção de guaraná por ano">
-            <CartesianGrid vertical={false} stroke="#dbe2dd" />
+            <CartesianGrid vertical={false} stroke={GRADE} />
             <XAxis dataKey="ano" {...eixo} minTickGap={16} />
             <YAxis {...eixo} axisLine={false} width={52} tickFormatter={numero} />
             <Tooltip formatter={(v) => `${numero(Number(v))} t`} />

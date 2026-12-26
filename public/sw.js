@@ -21,6 +21,15 @@ self.addEventListener('fetch', (e) => {
 })
 
 // A primeira visita carrega antes de este arquivo assumir: a página manda a lista do que já baixou.
-self.addEventListener('message', (e) => e.waitUntil(
-  caches.open(CACHE).then((c) => Promise.allSettled(e.data.map(async (u) => (await c.match(u)) ?? c.add(u)))),
-))
+self.addEventListener('message', (e) => e.waitUntil(atualizar(e.data)))
+
+async function atualizar({ urls, completo }) {
+  const c = await caches.open(CACHE)
+  const resultados = await Promise.allSettled(urls.map(async (u) => (await c.match(u)) ?? c.add(u)))
+  // Cada publicação muda o nome dos arquivos de /assets/: sem limpar, o aparelho guardaria todas as versões.
+  if (!completo || resultados.some((r) => r.status === 'rejected')) return
+  const atuais = new Set(urls.map((u) => new URL(u, location.origin).href))
+  for (const pedido of await c.keys()) {
+    if (pedido.url.includes('/assets/') && !atuais.has(pedido.url)) await c.delete(pedido)
+  }
+}
