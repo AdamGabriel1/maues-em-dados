@@ -62,6 +62,7 @@ export default function Rios({ rio }: Dados) {
         Cada régua tem seu próprio zero. Compare um rio com a história dele, nunca o número de uma cidade com o de outra. Este painel
         não é um alerta: em caso de cheia ou seca, siga a Defesa Civil e o <a href="https://www.sgb.gov.br/sace/">monitoramento do SGB</a>.
       </p>
+      <h2 className="so-leitor">Estações</h2>
       {rio.estacoes.map((e) => <Rio key={e.codigo} estacao={e} meta={rio.meta} />)}
     </>
   )

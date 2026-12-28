@@ -15,6 +15,7 @@ export default function Saneamento({ saneamento }: Dados) {
         {parte(maues.lixo.queimado)}% queimavam o lixo e {parte(maues.agua.rio)}% pegavam água principalmente de rio, igarapé ou lago.
       </p>
       <p>São {numero(maues.domicilios)} domicílios ocupados. Os números contam a principal forma usada em cada um.</p>
+      <h2 className="so-leitor">Gráficos</h2>
       {temas.map((tema) => {
         const itens = Object.entries(SANEAMENTO[tema].itens)
         return (

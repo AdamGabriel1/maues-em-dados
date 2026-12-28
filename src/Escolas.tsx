@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
-import { ETAPAS, filtrar, filtrosDaUrl, INFRA, numero, soma, type Dados, type Etapa, type Filtros, type Infra, type Tabela } from './dados.ts'
+import { ETAPAS, filtrar, filtrosDaUrl, INFRA, numero, porcento, soma, type Dados, type Etapa, type Filtros, type Infra, type Tabela } from './dados.ts'
 import { BaixarCsv, Barras, Fonte, Grafico } from './Grafico.tsx'
 
 const Historico = lazy(() => import('./Historico.tsx'))
@@ -22,7 +22,7 @@ function AoChegarPerto({ children }: { children: ReactNode }) {
   return <div ref={alvo} style={{ minHeight: 400 }}>{perto && children}</div>
 }
 
-export default function Escolas({ escolas, serie, ideb }: Dados) {
+export default function Escolas({ escolas, serie, ideb, vizinhos }: Dados) {
   const [params, setParams] = useSearchParams()
   const filtros = useMemo(() => filtrosDaUrl(params), [params])
   const ordem = params.get('ordem') ?? 'matriculas'
@@ -165,6 +165,19 @@ export default function Escolas({ escolas, serie, ideb }: Dados) {
           <Fonte meta={meta} />
         </>
       )}
+
+      <h2>Maués e os vizinhos</h2>
+      <Grafico
+        titulo={`Escolas em ${vizinhos.meta.ano_referencia}`} meta={vizinhos.meta} arquivo="comparacao-escolas"
+        nota="Escolas em atividade, de todas as redes. Não muda com os filtros."
+        tabela={{
+          colunas: ['Município', 'Escolas', 'Matrículas', 'Com internet', 'Na zona rural'],
+          linhas: vizinhos.municipios.map((m) => [m.nome, m.escolas, m.matriculas, m.com_internet, m.rurais]),
+        }}
+      >
+        <p>Parte das escolas com internet:</p>
+        <Barras itens={vizinhos.municipios.map((m) => ({ nome: m.nome, valor: porcento(m.com_internet, m.escolas) }))} total={100} formato={(v) => `${v}%`} />
+      </Grafico>
 
       <h2>Qualidade do ensino (IDEB)</h2>
       <p>

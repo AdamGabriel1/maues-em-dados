@@ -24,6 +24,7 @@ export default function Populacao({ populacao, nascimentos }: Dados) {
         O IBGE estima {numero(maues.estimativas[ano])} moradores em Maués em {ano}. No Censo de 2022 eram {numero(maues.censos[2022])},
         e {porcento(jovens, total)}% tinham menos de 15 anos.
       </p>
+      <h2 className="so-leitor">Gráficos</h2>
       <Grafico
         titulo="Moradores de Maués" meta={meta} arquivo="maues-populacao"
         nota="O censo conta as pessoas; a estimativa é uma projeção. O Censo de 2022 encontrou menos gente do que as estimativas previam, e elas foram refeitas depois."

@@ -1,10 +1,12 @@
 import { useId, type ReactNode } from 'react'
-import { data, numero, paraCsv, type Meta, type Tabela } from './dados.ts'
+import { data, desatualizado, numero, paraCsv, type Meta, type Tabela } from './dados.ts'
+import { baixarImagem } from './imagem.ts'
 
 export function Fonte({ meta }: { meta: Meta }) {
   return (
     <p className="fonte">
       Fonte: <a href={meta.url}>{meta.fonte}</a>, {meta.ano_referencia}. Coletado em {data(meta.coletado_em)}.
+      {desatualizado(meta.coletado_em) && <strong className="antigo"> Atenção: a coleta está atrasada e pode haver dados mais novos na fonte.</strong>}
     </p>
   )
 }
@@ -53,7 +55,10 @@ export function Grafico({ titulo, nota, tabela, meta, arquivo, children }: Props
             </table>
           </div>
         </details>
-        <BaixarCsv tabela={tabela} meta={meta} arquivo={arquivo} />
+        <div className="botoes">
+          <BaixarCsv tabela={tabela} meta={meta} arquivo={arquivo} />
+          <button type="button" onClick={(e) => baixarImagem(e.currentTarget.closest('figure')!, meta, arquivo)}>Baixar PNG</button>
+        </div>
       </div>
       <Fonte meta={meta} />
     </figure>

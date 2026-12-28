@@ -96,7 +96,7 @@ def baixar(url):
 
 # ---------- leitura e limpeza ----------
 
-def ler_csv(z, trecho):
+def ler_csv(z, trecho, municipio=MUNICIPIO):
     nomes = [n for n in z.namelist() if trecho in n.lower() and n.lower().endswith(".csv")]
     exigir(len(nomes) == 1, f"esperava um CSV '{trecho}' no ZIP, achei {nomes}")
     with z.open(nomes[0]) as bruto:
@@ -104,19 +104,19 @@ def ler_csv(z, trecho):
         colunas = next(leitor)
         exigir("CO_MUNICIPIO" in colunas, f"{nomes[0]} não tem CO_MUNICIPIO")
         i = colunas.index("CO_MUNICIPIO")
-        return [dict(zip(colunas, l, strict=True)) for l in leitor if l[i] == MUNICIPIO]
+        return [dict(zip(colunas, l, strict=True)) for l in leitor if l[i] == municipio]
 
 
-def ler_zip(arquivo):
+def ler_zip(arquivo, municipio=MUNICIPIO):
     """Até 2024 há um CSV por ano; desde 2025, tabelas ligadas por CO_ENTIDADE."""
     with zipfile.ZipFile(arquivo) as z:
         if any("tabela_escola" in n.lower() for n in z.namelist()):
-            matriculas = {m["CO_ENTIDADE"]: m for m in ler_csv(z, "tabela_matricula")}
-            return [{**matriculas.get(e["CO_ENTIDADE"], {}), **e} for e in ler_csv(z, "tabela_escola")]
-        return ler_csv(z, "microdados_ed_basica")
+            matriculas = {m["CO_ENTIDADE"]: m for m in ler_csv(z, "tabela_matricula", municipio)}
+            return [{**matriculas.get(e["CO_ENTIDADE"], {}), **e} for e in ler_csv(z, "tabela_escola", municipio)]
+        return ler_csv(z, "microdados_ed_basica", municipio)
 
 
-def limpar(linha, ano):
+def limpar(linha, ano, municipio="Maués"):
     onde = f'{ano}, escola {linha.get("CO_ENTIDADE")}'
 
     def valor(coluna):
@@ -132,7 +132,7 @@ def limpar(linha, ano):
         return opcoes[valor(coluna)]
 
     exigir(valor("NU_ANO_CENSO") == str(ano), f"{onde}: ano do arquivo é {valor('NU_ANO_CENSO')}")
-    exigir(valor("NO_MUNICIPIO") == "Maués", f"{onde}: município é {valor('NO_MUNICIPIO')}")
+    exigir(valor("NO_MUNICIPIO") == municipio, f"{onde}: município é {valor('NO_MUNICIPIO')}")
     nome = " ".join(valor("NO_ENTIDADE").split())
     exigir(nome, f"{onde}: sem nome")
     sim_nao = {"0": False, "1": True, "": None}
@@ -151,8 +151,8 @@ def limpar(linha, ano):
     return escola
 
 
-def escolas_ativas(linhas, ano):
-    escolas = [limpar(l, ano) for l in linhas if l["TP_SITUACAO_FUNCIONAMENTO"].strip() == ATIVA]
+def escolas_ativas(linhas, ano, municipio="Maués"):
+    escolas = [limpar(l, ano, municipio) for l in linhas if l["TP_SITUACAO_FUNCIONAMENTO"].strip() == ATIVA]
     exigir(len({e["codigo"] for e in escolas}) == len(escolas), f"{ano}: código de escola repetido")
     return sorted(escolas, key=lambda e: e["nome"])
 

@@ -1,6 +1,6 @@
 import { data, type Dados } from './dados.ts'
 
-export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao }: Dados) {
+export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged }: Dados) {
   const base = import.meta.env.BASE_URL
   return (
     <div className="texto">
@@ -69,8 +69,8 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
 
       <h2>Economia</h2>
       <p>
-        O <a href={economia.meta.url}>PIB municipal</a>, as lavouras e os rebanhos são estimativas do IBGE. O PIB por setor sai anos depois
-        do total. Abacaxi e coco são contados em mil frutos. Pesca e extrativismo não aparecem nessas pesquisas.
+        O <a href={economia.meta.url}>PIB municipal</a>, as lavouras, os rebanhos, o extrativismo e a criação de peixes são estimativas do IBGE. O PIB por setor sai anos depois
+        do total. Abacaxi e coco são contados em mil frutos. A pesca em rios e lagos não aparece nessas pesquisas.
       </p>
 
       <h2>Orçamento</h2>
@@ -131,10 +131,26 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li>O AQUA está no fim da vida útil e sua órbita vem mudando. Leia os anos mais recentes com cautela.</li>
       </ul>
 
+      <h2>Fontes acrescentadas</h2>
+      <ul>
+        {([
+          [saude_rede.meta, 'Estabelecimentos, leitos e equipes de atenção primária (e-Gestor). Telefones, e-mails e nomes de consultórios particulares ficam fora.'],
+          [emprego.meta, 'Só quem trabalha em empresas e órgãos com CNPJ.'],
+          [assistencia.meta, 'Números mensais; mostramos o último mês de cada ano.'],
+          [eleicoes.meta, 'Somamos as zonas eleitorais. Nomes de urna e partidos como vieram.'],
+          [energia.meta, 'Médias do conjunto elétrico, que vai além de Maués.'],
+          [seguranca.meta, 'Homicídios calculados pelo Atlas a partir dos registros de óbito.'],
+          [infraestrutura.meta, 'Frota registrada, internet em casa no Censo e densidade de acessos da Anatel.'],
+          [caged.meta, 'Somamos declarações no prazo e fora dele e descontamos as exclusões. A série começa em 2025.'],
+          [vizinhos.meta, 'Resumo das escolas de Itacoatiara e Parintins, contado do mesmo jeito que o de Maués.'],
+        ] as const).map(([meta, nota]) => <li key={meta.fonte}><a href={meta.url}>{meta.fonte}</a> ({meta.ano_referencia}). {nota}</li>)}
+      </ul>
       <h2 id="api">API</h2>
       <p>
         Os mesmos dados em JSON, sem chave e com acesso liberado para outros sites. Comece pelo <a href={`${base}api/v1/index.json`}>índice</a>.
-        Os endereços com <code>v1</code> mantêm o formato; mudanças que quebrem programas vão para <code>v2</code>.
+        Os endereços com <code>v1</code> mantêm o formato; mudanças que quebrem programas vão para <code>v2</code>. Há também o{' '}
+        <a href={`${base}api/v1/historico.json`}>histórico anual de tudo</a> (<a href={`${base}api/v1/historico.csv`}>em CSV</a>) e o formato de cada arquivo em{' '}
+        <a href={`${base}api/v1/index.json`}>JSON Schema</a>, listado no índice.
       </p>
 
       <h2>Arquivos</h2>
@@ -154,6 +170,10 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li><a href={`${base}data/ideb.json`}>IDEB (JSON)</a></li>
         <li><a href={`${base}data/mortalidade.json`}>Mortalidade infantil (JSON)</a></li>
         <li><a href={`${base}data/vacinacao.json`}>Vacinação (JSON)</a></li>
+        {[['saude_rede', 'Rede de saúde'], ['emprego', 'Emprego'], ['assistencia', 'Assistência social'], ['eleicoes', 'Eleições'], ['energia', 'Energia'],
+          ['seguranca', 'Homicídios'], ['infraestrutura', 'Veículos e internet'], ['vizinhos', 'Escolas dos vizinhos'], ['caged', 'Admissões e demissões']].map(([arquivo, nome]) => (
+          <li key={arquivo}><a href={`${base}data/${arquivo}.json`}>{nome} (JSON)</a></li>
+        ))}
       </ul>
       <h3>Arquivos originais do Censo Escolar</h3>
       <ul className="anos">

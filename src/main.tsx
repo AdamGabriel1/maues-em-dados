@@ -1,10 +1,11 @@
 import { lazy, StrictMode, Suspense, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router'
+import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import type { Dados } from './dados.ts'
 import Escolas from './Escolas.tsx'
 import Fontes from './Fontes.tsx'
 import Inicio from './Inicio.tsx'
+import Simples from './Simples.tsx'
 import Servicos from './Servicos.tsx'
 import './estilo.css'
 
@@ -19,6 +20,12 @@ const paginas = {
   Queimadas: () => import('./Queimadas.tsx'),
   Chuva: () => import('./Chuva.tsx'),
   Guarana: () => import('./Guarana.tsx'),
+  Assistencia: () => import('./Assistencia.tsx'),
+  Eleicoes: () => import('./Eleicoes.tsx'),
+  Infraestrutura: () => import('./Infraestrutura.tsx'),
+  Comparar: () => import('./Comparar.tsx'),
+  Mudancas: () => import('./Mudancas.tsx'),
+  Guia: () => import('./Guia.tsx'),
 }
 const Economia = lazy(() => paginas.Economia().catch(() => ({ default: SemConexao })))
 const Saneamento = lazy(() => paginas.Saneamento().catch(() => ({ default: SemConexao })))
@@ -29,8 +36,23 @@ const Orcamento = lazy(() => paginas.Orcamento().catch(() => ({ default: SemCone
 const Populacao = lazy(() => paginas.Populacao().catch(() => ({ default: SemConexao })))
 const Queimadas = lazy(() => paginas.Queimadas().catch(() => ({ default: SemConexao })))
 const Rios = lazy(() => paginas.Rios().catch(() => ({ default: SemConexao })))
+const Assistencia = lazy(() => paginas.Assistencia().catch(() => ({ default: SemConexao })))
+const Eleicoes = lazy(() => paginas.Eleicoes().catch(() => ({ default: SemConexao })))
+const Infraestrutura = lazy(() => paginas.Infraestrutura().catch(() => ({ default: SemConexao })))
+const Comparar = lazy(() => paginas.Comparar().catch(() => ({ default: SemConexao })))
+const Mudancas = lazy(() => paginas.Mudancas().catch(() => ({ default: SemConexao })))
+const Guia = lazy(() => paginas.Guia().catch(() => ({ default: SemConexao })))
 
-const PAGINAS: Record<string, string> = { '/': 'Visão geral', '/escolas': 'Escolas', '/populacao': 'População', '/saude': 'Saúde', '/economia': 'Economia', '/orcamento': 'Orçamento', '/saneamento': 'Saneamento', '/rios': 'Rios', '/chuva': 'Chuva', '/queimadas': 'Queimadas', '/guarana': 'Guaraná', '/servicos': 'Telefones', '/fontes': 'Fontes' }
+/** O menu tem duas linhas: os temas e, abaixo, as páginas do tema aberto. */
+const MENU: [string, Record<string, string>][] = [
+  ['Início', { '/': 'Visão geral', '/comparar': 'Comparar', '/mudancas': 'O que mudou', '/guia': 'Guia' }],
+  ['Pessoas', { '/populacao': 'População', '/escolas': 'Escolas', '/saude': 'Saúde', '/assistencia': 'Assistência' }],
+  ['Economia', { '/economia': 'Economia', '/orcamento': 'Orçamento', '/guarana': 'Guaraná' }],
+  ['Cidade', { '/saneamento': 'Saneamento', '/infraestrutura': 'Luz e internet', '/eleicoes': 'Eleições', '/servicos': 'Telefones' }],
+  ['Ambiente', { '/rios': 'Rios', '/chuva': 'Chuva', '/queimadas': 'Queimadas' }],
+  ['Fontes', { '/fontes': 'Fontes' }],
+]
+const PAGINAS: Record<string, string> = Object.assign({}, ...MENU.map(([, paginas]) => paginas))
 
 async function carregar(): Promise<Dados> {
   const ler = async (nome: string) => {
@@ -38,8 +60,8 @@ async function carregar(): Promise<Dados> {
     if (!r.ok) throw new Error(`${nome}: ${r.status}`)
     return r.json()
   }
-  const [escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas', 'chuva', 'guarana', 'servicos', 'nascimentos', 'saneamento', 'economia', 'ideb', 'mortalidade', 'vacinacao'].map(ler))
-  return { escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao }
+  const [escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas', 'chuva', 'guarana', 'servicos', 'nascimentos', 'saneamento', 'economia', 'ideb', 'mortalidade', 'vacinacao', 'saude_rede', 'emprego', 'assistencia', 'eleicoes', 'energia', 'seguranca', 'infraestrutura', 'vizinhos', 'caged'].map(ler))
+  return { escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged }
 }
 
 function Site() {
@@ -48,6 +70,7 @@ function Site() {
   const { pathname } = useLocation()
   const conteudo = useRef<HTMLElement>(null)
   const primeira = useRef(pathname)
+  const atual = MENU.find(([, paginas]) => pathname in paginas) ?? MENU[0]
 
   const buscar = () => {
     setErro(false)
@@ -57,7 +80,7 @@ function Site() {
 
   // No celular o menu rola na horizontal: a página atual precisa aparecer.
   useEffect(() => {
-    document.querySelector('nav a.active')?.scrollIntoView({ block: 'nearest', inline: 'center' })
+    for (const a of document.querySelectorAll('nav a.active')) a.scrollIntoView({ block: 'nearest', inline: 'center' })
   }, [pathname])
 
   useEffect(() => {
@@ -77,9 +100,16 @@ function Site() {
             <img src={`${import.meta.env.BASE_URL}icone.svg`} alt="" width="30" height="30" />
             Maués em Dados
           </NavLink>
-          <nav aria-label="Páginas">
-            {Object.entries(PAGINAS).map(([rota, nome]) => <NavLink key={rota} to={rota} end>{nome}</NavLink>)}
+          <nav aria-label="Temas" className="temas">
+            {MENU.map(([tema, paginas]) => (
+              <Link key={tema} to={Object.keys(paginas)[0]} className={tema === atual[0] ? 'active' : ''} aria-current={tema === atual[0] ? 'true' : undefined}>{tema}</Link>
+            ))}
           </nav>
+          {Object.keys(atual[1]).length > 1 && (
+            <nav aria-label={`Páginas de ${atual[0]}`} className="paginas">
+              {Object.entries(atual[1]).map(([rota, nome]) => <NavLink key={rota} to={rota} end>{nome}</NavLink>)}
+            </nav>
+          )}
         </div>
       </header>
       <main ref={conteudo} tabIndex={-1}>
@@ -93,6 +123,7 @@ function Site() {
           <p className="espera" role="status">Carregando dados…</p>
         ) : (
           <Suspense fallback={<p className="espera" role="status">Carregando…</p>}>
+          <Simples rota={pathname} />
           <Routes>
             <Route path="/" element={<Inicio {...dados} />} />
             <Route path="/escolas" element={<Escolas {...dados} />} />
@@ -105,6 +136,12 @@ function Site() {
             <Route path="/queimadas" element={<Queimadas {...dados} />} />
             <Route path="/chuva" element={<Chuva {...dados} />} />
             <Route path="/guarana" element={<Guarana {...dados} />} />
+            <Route path="/assistencia" element={<Assistencia {...dados} />} />
+            <Route path="/eleicoes" element={<Eleicoes {...dados} />} />
+            <Route path="/infraestrutura" element={<Infraestrutura {...dados} />} />
+            <Route path="/comparar" element={<Comparar {...dados} />} />
+            <Route path="/mudancas" element={<Mudancas {...dados} />} />
+            <Route path="/guia" element={<Guia />} />
             <Route path="/servicos" element={<Servicos {...dados} />} />
             <Route path="/fontes" element={<Fontes {...dados} />} />
             <Route path="*" element={<><h1>Página não encontrada</h1><p>Use o menu para escolher outra página.</p></>} />

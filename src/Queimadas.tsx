@@ -30,6 +30,7 @@ export default function Queimadas({ queimadas }: Dados) {
         Um foco é um ponto de calor visto do espaço. Não é o número de incêndios nem a área queimada. Em caso de fogo, ligue para os
         Bombeiros (193). Último registro nos arquivos: {data(ate)}.
       </p>
+      <h2 className="so-leitor">Gráficos</h2>
       <Grafico
         titulo="Focos em Maués por ano" meta={meta} arquivo="maues-focos-por-ano"
         nota={completos < 12 ? `${ano} está incompleto.` : undefined}

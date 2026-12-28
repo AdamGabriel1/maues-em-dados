@@ -30,6 +30,7 @@ export default function Chuva({ chuva }: Dados) {
         {mes >= 0 && <>Última medição completa: {MESES_LONGOS[mes]} de {ultimo}, com {mm(anos[ultimo][mes]!)}. A média do mês é {mm(media[mes])}. </>}
         Um milímetro é um litro de água por metro quadrado. As leituras chegam com meses de atraso: esta página não é previsão nem alerta.
       </p>
+      <h2 className="so-leitor">Gráficos</h2>
       <Grafico
         titulo={`Mês a mês em ${ultimo}`} meta={meta} arquivo="maues-chuva-por-mes"
         tabela={{ colunas: ['Mês', `${ultimo} (mm)`, `Média ${inicio}-${ultimo - 1} (mm)`], linhas: porMes.map((p) => [p.nome, p.atual ?? 'sem dado', p.media]) }}

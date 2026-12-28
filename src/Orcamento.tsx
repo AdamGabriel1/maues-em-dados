@@ -10,6 +10,7 @@ export default function Orcamento({ orcamento }: Dados) {
   const [ano, setAno] = useState(anos.at(-1)!.ano)
   const contas = anos.find((a) => a.ano === ano)!
   const areas = Object.entries(contas.funcoes).map(([nome, valor]) => ({ nome, valor })).sort((a, b) => b.valor - a.valor)
+  const origens = Object.entries(contas.origens ?? {}).map(([nome, valor]) => ({ nome, valor })).sort((a, b) => b.valor - a.valor)
   const comAno = municipios.flatMap((m) => m.anos.filter((a) => a.ano === ano).map((a) => ({ nome: m.nome, contas: a })))
   const comparacao = areas.slice(0, 6).map(({ nome }) => ({
     nome, ...Object.fromEntries(comAno.map((m) => [m.nome, porcento(m.contas.funcoes[nome] ?? 0, m.contas.despesa)])),
@@ -26,6 +27,7 @@ export default function Orcamento({ orcamento }: Dados) {
           {anos.toReversed().map((a) => <option key={a.ano}>{a.ano}</option>)}
         </select></label>
       </p>
+      <h2 className="so-leitor">Gráficos</h2>
       <div className="dupla">
         <Grafico
           titulo={`Para onde foi o dinheiro em ${ano}`} meta={meta} arquivo={`maues-despesas-${ano}`}
@@ -51,6 +53,15 @@ export default function Orcamento({ orcamento }: Dados) {
           </ResponsiveContainer>
         </Grafico>
       </div>
+      {origens.length > 0 ? (
+        <Grafico
+          titulo={`De onde veio o dinheiro em ${ano}`} meta={meta} arquivo={`maues-receitas-${ano}`}
+          nota="Receita já descontadas as deduções. Antes de 2018 a classificação era outra e não há esta divisão."
+          tabela={{ colunas: ['Origem', 'Reais', '% da receita'], linhas: origens.map((a) => [a.nome, a.valor, porcento(a.valor, contas.receita)]) }}
+        >
+          <Barras itens={origens} formato={milhoes} />
+        </Grafico>
+      ) : <p>Não há divisão da receita por origem para {ano}.</p>}
       <Grafico
         titulo="Receita e despesa por ano" meta={meta} arquivo="maues-receita-e-despesa"
         nota="Valores da época, sem corrigir a inflação: parte do crescimento é só aumento de preços."

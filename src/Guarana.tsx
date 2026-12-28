@@ -34,7 +34,7 @@ export default function Guarana({ guarana }: Dados) {
         por hectare.
       </p>
       <section className="grafico" aria-labelledby="calendario">
-        <h3 id="calendario">Calendário do cultivo</h3>
+        <h2 id="calendario">Calendário do cultivo</h2>
         <p>{tarefas.length ? `Em ${MESES_LONGOS[agora]}: ${tarefas.join(', ')}.` : `Nenhuma etapa marcada para ${MESES_LONGOS[agora]}.`}</p>
         <div className="rolagem calendario" tabIndex={0} role="region" aria-label="Tabela: calendário do cultivo">
           <table>

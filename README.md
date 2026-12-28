@@ -23,7 +23,21 @@ Projeto independente, sem vínculo com a Prefeitura ou com o INEP.
 | Telefones e serviços | Pronta, atualização manual |
 | Focos de queimada (INPE, desde 2003) | Pronta |
 | API pública em JSON (`/api/v1/`) | Pronta |
-| Comparação com Itacoatiara e Parintins | Pronta em população e orçamento |
+| Comparação com Itacoatiara e Parintins | Pronta, com página própria |
+| Estabelecimentos de saúde e leitos (CNES) | Pronta |
+| Emprego formal (IBGE, desde 2022) | Pronta |
+| Admissões e demissões por mês (Novo CAGED, desde 2025) | Pronta |
+| Equipes de saúde da família (e-Gestor, desde 2021) | Pronta |
+| Internet fixa e celular (Anatel) | Pronta |
+| Menu por tema e explicação em palavras simples | Prontos |
+| CadÚnico e Bolsa Família (MDS) | Pronta |
+| Eleições (TSE, desde 2008) | Pronta |
+| Horas sem energia (ANEEL, desde 2020) | Pronta |
+| Homicídios (Atlas da Violência) | Pronta |
+| Veículos e internet em casa (IBGE) | Pronta |
+| Extrativismo e peixe de criação (IBGE) | Pronta |
+| Receita da prefeitura por origem (desde 2018) | Pronta |
+| Páginas "O que mudou" e "Guia", download em PNG e aviso de dado velho | Prontos |
 | Uso offline e instalação como aplicativo | Pronto, depois da primeira visita |
 | Tema escuro (segue o aparelho), impressão e link para uma busca de escolas | Pronto |
 
@@ -53,7 +67,10 @@ python scripts/coletar_escolas.py --validar   # confere os JSON, sem internet
 python scripts/coletar_municipio.py           # tudo menos escolas (a primeira coleta de focos baixa cerca de 800 MB)
 python scripts/coletar_municipio.py rio       # só uma parte; o IDEB (ideb) baixa cerca de 60 MB
 python scripts/coletar_municipio.py --validar
+python scripts/verificar_fontes.py            # só confere se as fontes respondem
 ```
+
+O CAGED precisa do `7z` (ou `bsdtar`). O FTP do Ministério do Trabalho é lento: cada mês leva uns 4 minutos, e só os meses novos são baixados.
 
 O script lê os links na página do INEP, filtra Maués, valida e grava em `public/data/`:
 
@@ -82,6 +99,7 @@ O nome do repositório vira a `base` do site automaticamente.
 | Push na `main` | Valida os dados já versionados, testa e publica |
 | Dia 5 de cada mês, ou execução manual | Também coleta todas as fontes e registra os dados novos no repositório |
 | Todo dia | Coleta só os rios, registra e publica |
+| Toda segunda | Só confere se as fontes respondem (`Fontes`) |
 
 A publicação só começa se validação, testes e build passarem. Caso contrário, o site no ar não muda.
 
@@ -101,7 +119,13 @@ Se a `main` exigir pull request, o job `registrar` não conseguirá guardar os d
 - A vacinação termina em 2022. Dali em diante o Ministério da Saúde publica em painéis sem exportação automática.
 - A mortalidade infantil de um município pequeno oscila muito de um ano para outro, e o ano mais recente pode ser revisado.
 - O IDEB mede aprovação e provas de português e matemática, não a qualidade inteira de uma escola.
-- Pesca e extrativismo não aparecem nas pesquisas de lavouras e rebanhos.
+- A pesca em rios e lagos não é medida: há só extrativismo vegetal e peixe de criação.
+- Emprego conta só quem trabalha em empresas e órgãos com CNPJ.
+- As horas sem energia são a média do conjunto elétrico, maior que o município.
+- Os homicídios municipais do Atlas da Violência chegam com alguns anos de atraso.
+- O CAGED começa em 2025 e só conta carteira assinada. Meses já baixados não são baixados de novo; para pegar correções da fonte, apague `caged.json`.
+- A Anatel publica zero para o celular em Maués de 2023 a 2025. Esses anos ficam sem dado.
+- Quedas de mais de 50% no último ano de uma série geram só um aviso na coleta, não impedem a publicação.
 - Saneamento é o retrato do Censo de 2022.
 - São contadas só escolas em atividade. Paralisadas e extintas ficam fora.
 - Matrícula não é o mesmo que estudante: uma pessoa pode ter mais de uma.
@@ -124,7 +148,7 @@ Para acrescentar uma fonte: escreva `coletar_x` e `validar_x` em `scripts/coleta
 
 ## Dados pessoais
 
-Só entram dados das escolas. Telefones e as tabelas de gestores e docentes não são publicados. A validação recusa qualquer campo fora da lista permitida.
+Das escolas só entram dados da própria escola: telefones e as tabelas de gestores e docentes não são publicados, e a validação recusa qualquer campo fora da lista permitida. Na saúde, telefones, e-mails e o nome e endereço de unidades particulares ficam de fora. Nas eleições entram os nomes de urna de quem se candidatou a prefeito, como no resultado oficial.
 
 ## Licença dos dados
 
@@ -132,7 +156,7 @@ Os dados de escolas são do INEP, filtrados e resumidos aqui; as demais fontes e
 
 ## API
 
-JSON estático, sem chave, liberado para outros sites. O endereço base é `https://adamgabriel1.github.io/maues-em-dados/api/v1/`, e `index.json` lista tudo. É gerada a partir de `public/data` a cada publicação (`scripts/api.mjs`).
+JSON estático, sem chave, liberado para outros sites. O endereço base é `https://adamgabriel1.github.io/maues-em-dados/api/v1/`, e `index.json` lista tudo. É gerada a partir de `public/data` a cada publicação (`scripts/api.mjs`). Inclui `historico.json` e `historico.csv`, com todas as séries anuais, e um JSON Schema de cada recurso em `schema/`.
 
 ## Licença do código
 

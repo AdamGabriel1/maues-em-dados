@@ -1,6 +1,8 @@
 // Gera a API estática (dist/api/v1) a partir dos mesmos JSON que o site usa.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { paraCsv, series } from '../src/dados.ts'
+import { esquema } from './esquema.mjs'
 
 const raiz = join(import.meta.dirname, '..')
 const ler = (nome) => JSON.parse(readFileSync(join(raiz, 'public/data', `${nome}.json`)))
@@ -9,8 +11,12 @@ const indice = []
 function gravar(caminho, descricao, meta, conteudo) {
   const arquivo = join(raiz, 'dist/api/v1', caminho)
   mkdirSync(join(arquivo, '..'), { recursive: true })
-  writeFileSync(arquivo, JSON.stringify({ meta, ...conteudo }))
-  indice.push({ caminho, descricao, fonte: meta.fonte, coletado_em: meta.coletado_em })
+  const documento = { meta, ...conteudo }
+  writeFileSync(arquivo, JSON.stringify(documento))
+  const formato = join(raiz, 'dist/api/v1/schema', caminho)
+  mkdirSync(join(formato, '..'), { recursive: true })
+  writeFileSync(formato, JSON.stringify({ $schema: 'https://json-schema.org/draft/2020-12/schema', title: descricao, ...esquema([documento]) }))
+  indice.push({ caminho, descricao, esquema: `schema/${caminho}`, fonte: meta.fonte, coletado_em: meta.coletado_em })
 }
 
 const escolas = ler('escolas')
@@ -55,6 +61,43 @@ const mortalidade = ler('mortalidade')
 gravar('saude/mortalidade-infantil.json', 'Óbitos antes de um ano por mil nascidos vivos', mortalidade.meta, { locais: mortalidade.locais })
 const vacinacao = ler('vacinacao')
 gravar('saude/vacinacao.json', 'Cobertura vacinal de crianças até 2022', vacinacao.meta, { metas: vacinacao.metas, locais: vacinacao.locais })
+
+const rede = ler('saude_rede')
+gravar('saude/estabelecimentos.json', 'Estabelecimentos de saúde e leitos', rede.meta, { unidades: rede.unidades, leitos: rede.leitos })
+const emprego = ler('emprego')
+gravar('emprego.json', 'Pessoas ocupadas em empresas e órgãos', emprego.meta, { municipios: emprego.municipios, setores: emprego.setores })
+const assistencia = ler('assistencia')
+gravar('assistencia.json', 'CadÚnico e Bolsa Família', assistencia.meta, { municipios: assistencia.municipios })
+const eleicoes = ler('eleicoes')
+gravar('eleicoes.json', 'Comparecimento e votos para prefeito', eleicoes.meta, { eleicoes: eleicoes.eleicoes })
+const energia = ler('energia')
+gravar('energia.json', 'Horas e vezes sem energia por ano', energia.meta, { anos: energia.anos })
+const seguranca = ler('seguranca')
+gravar('saude/homicidios.json', 'Homicídios e taxa por 100 mil', seguranca.meta, { locais: seguranca.locais })
+const infraestrutura = ler('infraestrutura')
+gravar('infraestrutura.json', 'Frota de veículos e internet em casa', infraestrutura.meta, { municipios: infraestrutura.municipios })
+const vizinhos = ler('vizinhos')
+gravar('educacao/vizinhos.json', 'Escolas de Maués e vizinhos no último censo', vizinhos.meta, { municipios: vizinhos.municipios })
+
+const caged = ler('caged')
+gravar('emprego-mensal.json', 'Admissões e desligamentos com carteira, por mês', caged.meta, { meses: caged.meses, setores_12_meses: caged.setores_12_meses })
+
+// Todas as séries anuais de Maués em uma tabela só, para abrir em planilha.
+const historico = series({
+  populacao, serie, ideb, mortalidade, seguranca, nascimentos, economia, emprego, guarana, orcamento, assistencia, infraestrutura, energia, chuva, queimadas,
+})
+const anos = [...new Set(historico.flatMap((s) => Object.keys(s.anos)))].sort()
+const linhas = anos.map((a) => [a, ...historico.map((s) => s.anos[a] ?? '')])
+const metaHistorico = {
+  fonte: 'Maués em Dados, a partir das fontes listadas em cada série',
+  url: 'https://adamgabriel1.github.io/maues-em-dados/',
+  ano_referencia: `${anos[0]}-${anos.at(-1)}`,
+  coletado_em: historico.map((s) => s.meta.coletado_em).sort().at(-1),
+}
+gravar('historico.json', 'Todas as séries anuais de Maués', metaHistorico, {
+  series: historico.map(({ id, nome, unidade, meta, anos }) => ({ id, nome, unidade, fonte: meta.fonte, anos })),
+})
+writeFileSync(join(raiz, 'dist/api/v1/historico.csv'), paraCsv({ colunas: ['Ano', ...historico.map((s) => `${s.nome} (${s.unidade})`)], linhas }, metaHistorico))
 
 writeFileSync(join(raiz, 'dist/api/v1/index.json'), JSON.stringify({ versao: 1, recursos: indice }, null, 2))
 console.log(`api/v1: ${indice.length} recursos`)
