@@ -3,12 +3,13 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { atividades } from './atividades.ts'
 import { boletim, paraWhatsApp } from './boletim.ts'
+import { PARA_QUE, procurar, repassesDoAno, todasAsCompras, vale } from './dinheiro.ts'
 import { CALENDARIO, COLHEITA, DEFESOS, mesesDoPeriodo, noPeriodo, PLANTIO } from './calendario.ts'
 import type { Dados } from './dados.ts'
 
 const ler = (nome: string) => JSON.parse(readFileSync(new URL(`../public/data/${nome}.json`, import.meta.url), 'utf8'))
 const dados = Object.fromEntries(
-  ['populacao', 'ideb', 'mortalidade', 'seguranca', 'nascimentos', 'economia', 'emprego', 'guarana', 'orcamento', 'assistencia', 'infraestrutura', 'energia', 'chuva', 'queimadas', 'rio', 'caged', 'saneamento', 'monitor']
+  ['populacao', 'ideb', 'mortalidade', 'seguranca', 'nascimentos', 'economia', 'emprego', 'guarana', 'orcamento', 'assistencia', 'infraestrutura', 'energia', 'chuva', 'queimadas', 'rio', 'caged', 'saneamento', 'monitor', 'repasses', 'compras']
     .map((n) => [n, ler(n)]).concat([['serie', ler('escolas-serie')]]),
 ) as unknown as Dados
 
@@ -52,4 +53,18 @@ test('atividades têm respostas calculadas e a água soma o total de domicílios
 
 test('monitor só cita fontes conhecidas', () => {
   for (const falhas of Object.values(dados.monitor.dias)) assert.ok(falhas.every((f) => dados.monitor.fontes.includes(f)))
+})
+
+test('repasses do ano somam os meses e todo tipo publicado tem explicação', () => {
+  const r = repassesDoAno({ ...dados.repasses, meses: { '2024-12': { Fundeb: 9 }, '2025-01': { Fundeb: 1, Saúde: 5 }, '2025-02': { Fundeb: 2 } } }, '2025')
+  assert.deepEqual(r, { meses: [{ mes: 1, total: 6 }, { mes: 2, total: 2 }], itens: [{ nome: 'Saúde', valor: 5 }, { nome: 'Fundeb', valor: 3 }], total: 8 })
+  for (const tipos of Object.values(dados.repasses.meses)) for (const t in tipos) assert.ok(PARA_QUE[t], t)
+})
+
+test('busca de compras ignora acento e deixa as sem valor no fim', () => {
+  const base = { ...todasAsCompras(dados.compras)[0], data: '2025-05-01', modalidade: 'Pregão' }
+  const lista = [{ ...base, id: 'a', objeto: 'Combustível', homologado: null }, { ...base, id: 'b', objeto: 'combustivel e óleo', homologado: 5 }, { ...base, id: 'c', objeto: 'Merenda', homologado: 9 }]
+  assert.deepEqual(procurar(lista, '2025', 'COMBUSTIVEL').map((c) => c.id), ['b', 'a'])
+  assert.equal(procurar(lista, '2024', '').length, 0)
+  assert.equal(vale({ ...base, situacao: 'Revogada' }), false)
 })

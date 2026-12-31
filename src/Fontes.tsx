@@ -1,7 +1,7 @@
 import { EMBRAPA_CULTURAS, MPA_DEFESOS } from './calendario.ts'
 import { data, type Dados } from './dados.ts'
 
-export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged }: Dados) {
+export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged, repasses, compras }: Dados) {
   const base = import.meta.env.BASE_URL
   return (
     <div className="texto">
@@ -84,6 +84,18 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li>Pagamentos entre órgãos da própria prefeitura (intraorçamentários) ficam fora, para não contar duas vezes.</li>
         <li>Os valores não foram corrigidos pela inflação.</li>
         {orcamento.ausencias.map((a) => <li key={a}>Ficou fora: {a}.</li>)}
+      </ul>
+
+      <h2>Repasses, emendas e compras</h2>
+      <p>
+        Os repasses e as emendas vêm do <a href={repasses.meta.url}>Portal da Transparência</a> do governo federal; as compras, do
+        {' '}<a href={compras.meta.url}>PNCP</a>, onde a prefeitura publica suas compras.
+      </p>
+      <ul>
+        <li>A fonte também lista pessoas, comércios e órgãos estaduais da cidade. Contamos só os órgãos municipais.</li>
+        <li>Estes números não batem com a receita do Siconfi: lá entram também o dinheiro do estado e o que a prefeitura arrecada, e as regras de registro são outras.</li>
+        <li>As compras começam em 2024, quando a lei nova passou a valer sozinha, e naquele ano a prefeitura publicou poucas. Se a prefeitura não publicou no PNCP, a compra não aparece aqui.</li>
+        <li>Só entram compras feitas com o CNPJ da prefeitura. O SAAE e a Câmara têm outros.</li>
       </ul>
 
       <h2>Rios</h2>
@@ -178,7 +190,7 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li><a href={`${base}data/mortalidade.json`}>Mortalidade infantil (JSON)</a></li>
         <li><a href={`${base}data/vacinacao.json`}>Vacinação (JSON)</a></li>
         {[['saude_rede', 'Rede de saúde'], ['emprego', 'Emprego'], ['assistencia', 'Assistência social'], ['eleicoes', 'Eleições'], ['energia', 'Energia'],
-          ['seguranca', 'Homicídios'], ['infraestrutura', 'Veículos e internet'], ['vizinhos', 'Escolas dos vizinhos'], ['caged', 'Admissões e demissões'], ['monitor', 'Verificação das fontes']].map(([arquivo, nome]) => (
+          ['seguranca', 'Homicídios'], ['infraestrutura', 'Veículos e internet'], ['vizinhos', 'Escolas dos vizinhos'], ['caged', 'Admissões e demissões'], ['repasses', 'Repasses e emendas'], ['compras', 'Compras da prefeitura'], ['monitor', 'Verificação das fontes']].map(([arquivo, nome]) => (
           <li key={arquivo}><a href={`${base}data/${arquivo}.json`}>{nome} (JSON)</a></li>
         ))}
       </ul>

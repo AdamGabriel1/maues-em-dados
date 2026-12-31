@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 import zipfile
 import xml.etree.ElementTree as ET
@@ -1364,6 +1365,183 @@ def validar_vizinhos(doc):
     exigir(all(m["escolas"] > 20 and m["matriculas"] > 1000 for m in doc["municipios"]), "vizinhos: escolas fora do esperado")
 
 
+# ---------- repasses federais e emendas (Portal da Transparência) ----------
+
+CGU = "https://portaldatransparencia.gov.br/download-de-dados"
+PRIMEIRO_REPASSE = 2022
+MESES_REVISTOS = 3  # a CGU corrige os meses mais novos
+
+
+def tipo_de_repasse(x):
+    acao, funcao = x["NOME AÇÃO"].upper(), x["NOME FUNÇÃO"]
+    if "FUNDEB" in acao:
+        return "Fundeb"
+    if "FUNDO DE PARTICIPACAO DOS MUNICIPIOS" in acao:
+        return "Fundo de Participação dos Municípios"
+    if funcao == "Saúde":
+        return "Saúde"
+    if funcao == "Assistência social":
+        return "Assistência social"
+    if funcao == "Educação" or "SALARIO-EDUCACAO" in acao:
+        return "Merenda, transporte e outros da educação"
+    if re.search(r"PETROLEO|RECURSOS MINERAIS|RECURSOS HIDRICOS|DOMINIO ECONOMICO|TERRITORIAL RURAL|ROYALT|\bIOF\b", acao):
+        return "Royalties e impostos divididos"
+    return "Outros repasses"
+
+
+def do_municipio(nome):
+    """Só órgãos municipais. A fonte também lista pessoas, comércios e escolas estaduais da cidade."""
+    return bool(re.search(r"\bMUNICIP(IO|AL)\b|PREFEITURA|SERVICO AUTONOMO DE AGUA", nome.upper()))
+
+
+def linhas_da_cidade(linhas):
+    """Cabeçalho e linhas que citam Maués: ler o CSV do Brasil inteiro leva minutos."""
+    linhas = iter(linhas)
+    yield next(linhas)
+    yield from (x for x in linhas if "MAUES" in x or "MAUÉS" in x)
+
+
+def somar_repasses(linhas):
+    soma = defaultdict(float)
+    for x in csv.DictReader(linhas_da_cidade(linhas), delimiter=";"):
+        if x["UF"] == "AM" and x["NOME MUNICÍPIO"].strip() == "MAUES" and do_municipio(x["NOME FAVORECIDO"]):
+            soma[tipo_de_repasse(x)] += float(x["VALOR TRANSFERIDO"].replace(",", "."))
+    return {k: round(v, 2) for k, v in sorted(soma.items())}
+
+
+def somar_emendas(linhas):
+    """Uma linha por emenda e ano de pagamento, só com o que chegou a órgãos municipais."""
+    soma = defaultdict(float)
+    for x in csv.DictReader(linhas_da_cidade(linhas), delimiter=";"):
+        if x["UF Favorecido"] == "AM" and x["Município Favorecido"] == "MAUÉS" and x["Tipo Favorecido"] == "Pessoa Jurídica" \
+                and do_municipio(x["Favorecido"]):
+            chave = (x["Ano/Mês"][:4], x["Nome do Autor da Emenda"].strip(), x["Tipo de Emenda"].strip(), x["Favorecido"].strip())
+            soma[chave] += float(x["Valor Recebido"].replace(",", "."))
+    return [{"ano": int(a), "autor": autor, "tipo": tipo, "destino": destino, "valor": round(v, 2)}
+            for (a, autor, tipo, destino), v in sorted(soma.items(), key=lambda i: (-int(i[0][0]), -i[1])) if v > 0]
+
+
+def abrir_cgu(caminho):
+    """Zip do Portal, ou None se ainda não existe. Ele responde 405 a quem pede rápido demais: um por vez, com espera."""
+    pedido = urllib.request.Request(f"{CGU}/{caminho}", headers={"User-Agent": "maues-em-dados"})
+    for espera in (10, 120, 300):
+        time.sleep(espera)
+        try:
+            with urllib.request.urlopen(pedido, timeout=60) as r:
+                return zipfile.ZipFile(io.BytesIO(r.read()))
+        except OSError as erro:
+            if getattr(erro, "code", None) in (403, 404):
+                return None
+            falha = erro
+    raise ErroDados(f"não foi possível acessar {CGU}/{caminho}: {falha}")
+
+
+def coletar_repasses():
+    hoje = date.today()
+    anterior = ler_json(DESTINO / "repasses.json")
+    valores = dict(anterior["meses"]) if anterior else {}
+    with abrir_cgu("emendas-parlamentares/UNICO") as z, z.open("EmendasParlamentares_PorFavorecido.csv") as f:
+        emendas = somar_emendas(io.TextIOWrapper(f, "latin-1"))
+    # O mês em curso está pela metade. Do mais novo para o mais velho: se o Portal recusar, falta só o começo.
+    meses = [f"{a}-{m:02}" for a in range(PRIMEIRO_REPASSE, hoje.year + 1) for m in range(1, 13) if (a, m) < (hoje.year, hoje.month)][::-1]
+    for i, mes in enumerate(meses):
+        if mes in valores and i >= MESES_REVISTOS:
+            continue
+        try:
+            arquivo = abrir_cgu(f"transferencias/{mes.replace('-', '')}")
+        except ErroDados as erro:
+            if i < MESES_REVISTOS or len(valores) < 24:
+                raise
+            print(f"aviso: repasses antes de {min(valores)} ficam para a próxima coleta: {erro}", file=sys.stderr)
+            break
+        if arquivo is None:
+            exigir(i < 2, f"repasses: o Portal não tem {mes}")  # os mais novos demoram a sair
+            continue
+        with arquivo as z, z.open(z.namelist()[0]) as f:
+            valores[mes] = somar_repasses(io.TextIOWrapper(f, "latin-1"))
+        print(f"  repasses {mes}", file=sys.stderr, flush=True)
+    valores = dict(sorted(valores.items()))
+    return {"meta": meta("Controladoria-Geral da União, Portal da Transparência", "https://portaldatransparencia.gov.br/download-de-dados",
+                         f"{min(valores)[:4]}-{max(valores)[:4]}"),
+            "meses": valores, "emendas": emendas}
+
+
+def validar_repasses(doc):
+    meses = list(doc["meses"])
+    todos = [f"{a}-{m:02}" for a in range(PRIMEIRO_REPASSE, 2100) for m in range(1, 13)]
+    exigir(len(meses) >= 24 and meses == todos[todos.index(meses[0]):][:len(meses)], "repasses: meses faltando")
+    for mes, tipos in doc["meses"].items():
+        # Todo mês tem FPM: sem ele, o nome do município ou da ação mudou.
+        exigir(tipos.get("Fundo de Participação dos Municípios", 0) > 0, f"repasses {mes}: sem o Fundo de Participação")
+        exigir(1_000_000 < sum(tipos.values()) < 200_000_000, f"repasses {mes}: total fora do esperado")
+    exigir(doc["emendas"] and all(set(e) == {"ano", "autor", "tipo", "destino", "valor"} and do_municipio(e["destino"]) for e in doc["emendas"]),
+           "emendas: destino que não é órgão municipal")
+
+
+# ---------- compras da prefeitura (PNCP) ----------
+
+PNCP = "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao"
+CNPJ_PREFEITURA = "04282869000127"
+PRIMEIRA_COMPRA = 2024  # ano em que a Lei 14.133 passou a valer sozinha
+MODALIDADES = {4: "Concorrência", 5: "Concorrência", 6: "Pregão", 7: "Pregão", 8: "Dispensa", 9: "Inexigibilidade", 12: "Credenciamento"}
+TRIMESTRES_REVISTOS = 4  # o resultado sai meses depois da publicação
+
+
+def pedir_pncp(url):
+    """O PNCP é lento e recusa pedidos seguidos: um por vez, com espera."""
+    pedido = urllib.request.Request(url, headers={"User-Agent": "maues-em-dados", "Accept": "application/json"})
+    for tentativa in range(6):
+        try:
+            with urllib.request.urlopen(pedido, timeout=90) as r:
+                return json.loads(r.read() or b"{}")  # 204: nenhuma compra
+        except OSError as erro:
+            codigo = getattr(erro, "code", None)
+            if tentativa == 5 or (codigo and codigo < 500 and codigo != 429):
+                raise
+            time.sleep(15 * (tentativa + 1))
+
+
+def ler_compra(x):
+    objeto = re.sub(r"^\s*\[[^\]]*\]\s*-?\s*", "", x["objetoCompra"])  # "[LICITANET] - "
+    objeto = re.sub(r"\d{3}\.?\d{3}\.?\d{3}-\d{2}", "[CPF omitido]", " ".join(objeto.split()))
+    return {"id": f'{x["anoCompra"]}/{x["sequencialCompra"]}', "data": x["dataPublicacaoPncp"][:10], "modalidade": MODALIDADES[x["modalidadeId"]],
+            "objeto": objeto, "estimado": x["valorTotalEstimado"], "homologado": x["valorTotalHomologado"],
+            "registro_de_precos": bool(x["srp"]), "situacao": x["situacaoCompraNome"]}
+
+
+def coletar_compras():
+    hoje = date.today()
+    anterior = ler_json(DESTINO / "compras.json")
+    trimestres = dict(anterior["trimestres"]) if anterior else {}
+    todos = [(a, t) for a in range(PRIMEIRA_COMPRA, hoje.year + 1) for t in range(4) if date(a, t * 3 + 1, 1) <= hoje]
+    for a, t in todos:
+        nome = f"{a}-T{t + 1}"
+        if nome in trimestres and (a, t) not in todos[-TRIMESTRES_REVISTOS:]:
+            continue
+        inicio, fim = date(a, t * 3 + 1, 1), date(a, t * 3 + 3, calendar.monthrange(a, t * 3 + 3)[1])
+        compras = {}
+        for modalidade in MODALIDADES:
+            for pagina in range(1, 100):
+                doc = pedir_pncp(f"{PNCP}?dataInicial={inicio:%Y%m%d}&dataFinal={fim:%Y%m%d}&codigoModalidadeContratacao={modalidade}"
+                                 f"&cnpj={CNPJ_PREFEITURA}&uf=AM&pagina={pagina}&tamanhoPagina=50")
+                for x in doc.get("data", []):
+                    exigir(x["orgaoEntidade"]["cnpj"] == CNPJ_PREFEITURA, "PNCP: devolveu compra de outro órgão")
+                    compras[x["numeroControlePNCP"]] = ler_compra(x)
+                if pagina >= doc.get("totalPaginas", 0):
+                    break
+        trimestres[nome] = sorted(compras.values(), key=lambda c: c["data"])
+        print(f"  compras {nome}: {len(compras)}", file=sys.stderr, flush=True)
+    return {"meta": meta("Portal Nacional de Contratações Públicas (PNCP)", "https://pncp.gov.br/app/editais?q=maues",
+                         f"{PRIMEIRA_COMPRA}-{hoje.year}"),
+            "cnpj": CNPJ_PREFEITURA, "trimestres": dict(sorted(trimestres.items()))}
+
+
+def validar_compras(doc):
+    compras = [c for t in doc["trimestres"].values() for c in t]
+    exigir(len(compras) >= 10 and len({c["id"] for c in compras}) == len(compras), "compras: poucas ou repetidas")
+    exigir(all(c["objeto"] and (c["homologado"] or 0) >= 0 and (c["estimado"] or 0) >= 0 for c in compras), "compras: valor ou objeto inválido")
+
+
 # ---------- quedas bruscas ----------
 
 def quedas_bruscas(doc, limite=0.5):
@@ -1414,6 +1592,8 @@ PARTES = {
     "seguranca": (coletar_seguranca, validar_seguranca),
     "infraestrutura": (coletar_infraestrutura, validar_infraestrutura),
     "vizinhos": (coletar_vizinhos, validar_vizinhos),
+    "repasses": (coletar_repasses, validar_repasses),
+    "compras": (coletar_compras, validar_compras),
 }
 
 

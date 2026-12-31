@@ -14,6 +14,7 @@ const TEXTOS: Record<string, string[]> = {
   '/assistencia': ['Quantas famílias estão no cadastro do governo e quantas recebem o Bolsa Família.'],
   '/economia': ['O que Maués produz, o que a floresta e a roça dão e quantas pessoas têm emprego.', 'Admissão é quando alguém é contratado. Desligamento é quando sai do emprego.'],
   '/orcamento': ['Quanto dinheiro a prefeitura recebeu, de onde veio e em que foi gasto.'],
+  '/dinheiro': ['Quanto dinheiro o governo do Brasil mandou para a prefeitura e para que serve.', 'Também mostra o que a prefeitura quis comprar. Isso não quer dizer que já pagou.'],
   '/guarana': ['Quanto guaraná se colhe e em que época se faz cada trabalho.'],
   '/saneamento': ['De onde vem a água das casas e para onde vão o esgoto e o lixo.'],
   '/infraestrutura': ['Quantas horas faltou luz, quem tem internet e quantos veículos existem.'],

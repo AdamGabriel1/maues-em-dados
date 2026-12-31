@@ -36,6 +36,8 @@ Projeto independente, sem vínculo com a Prefeitura ou com o INEP.
 | Homicídios (Atlas da Violência) | Pronta |
 | Veículos e internet em casa (IBGE) | Pronta |
 | Extrativismo e peixe de criação (IBGE) | Pronta |
+| Repasses federais e emendas (Portal da Transparência, desde 2022) | Pronta |
+| Compras da prefeitura (PNCP, desde 2024) | Pronta |
 | Receita da prefeitura por origem (desde 2018) | Pronta |
 | Páginas "O que mudou" e "Guia", download em PNG e aviso de dado velho | Prontos |
 | Boletim do mês, com texto para WhatsApp e PNG | Pronto |
