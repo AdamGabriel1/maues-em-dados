@@ -1,9 +1,11 @@
 """Só confere se os endereços usados na coleta respondem, sem baixar os arquivos.
 
   python scripts/verificar_fontes.py
+  python scripts/verificar_fontes.py --gravar   também registra o dia em public/data/monitor.json
 
 Sai com código 1 se algum falhar, para o GitHub avisar antes da coleta do mês.
 """
+import json
 import sys
 import urllib.request
 
@@ -52,6 +54,22 @@ def verificar(enderecos=ENDERECOS, pedir=responde):
     return falhas
 
 
+DIAS_GUARDADOS = 90
+
+
+def registrar(anterior, falhas, hoje, enderecos=ENDERECOS):
+    """Guarda, para cada dia verificado, só os nomes das fontes que não responderam."""
+    dias = {**(anterior["dias"] if anterior else {}), hoje: falhas}
+    dias = dict(sorted(dias.items())[-DIAS_GUARDADOS:])
+    return {"meta": c.meta("Maués em Dados, verificação automática", "https://github.com/AdamGabriel1/maues-em-dados", f"{min(dias)[:4]}-{hoje[:4]}"),
+            "fontes": list(enderecos), "dias": dias}
+
+
 if __name__ == "__main__":
-    if falhas := verificar():
+    falhas = verificar()
+    if "--gravar" in sys.argv:
+        arquivo = c.DESTINO / "monitor.json"
+        doc = registrar(c.ler_json(arquivo), falhas, c.date.today().isoformat())
+        arquivo.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
+    if falhas:
         sys.exit(f"sem resposta: {', '.join(falhas)}")

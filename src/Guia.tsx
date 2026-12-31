@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
 
 const PUBLICOS: [string, string, [string, string][]][] = [
-  ['Sou professor ou professora', 'Para planejar aulas e conhecer a rede de ensino.', [['/escolas', 'Escolas, matrículas e IDEB'], ['/populacao', 'Crianças e jovens no município'], ['/saneamento', 'Água e esgoto nas casas dos alunos'], ['/infraestrutura', 'Internet e energia']]],
+  ['Sou professor ou professora', 'Para planejar aulas e conhecer a rede de ensino.', [['/aula', 'Exercícios para imprimir'], ['/escolas', 'Escolas, matrículas e IDEB'], ['/populacao', 'Crianças e jovens no município'], ['/saneamento', 'Água e esgoto nas casas dos alunos'], ['/infraestrutura', 'Internet e energia']]],
   ['Sou estudante', 'Para trabalhos de escola: todo gráfico pode ser baixado, com a fonte junto.', [['/comparar', 'Maués e os vizinhos'], ['/guarana', 'O guaraná'], ['/rios', 'Os rios'], ['/queimadas', 'Queimadas'], ['/eleicoes', 'Eleições']]],
   ['Trabalho na saúde', 'Para situar o território atendido.', [['/saude', 'Unidades, leitos, mortalidade e vacinação'], ['/saneamento', 'Saneamento'], ['/assistencia', 'Famílias de baixa renda'], ['/servicos', 'Telefones úteis']]],
-  ['Trabalho na roça, no rio ou no comércio', 'Para acompanhar produção, clima e renda.', [['/economia', 'Lavouras, extrativismo, pesca criada e empregos'], ['/chuva', 'Chuva'], ['/rios', 'Nível dos rios'], ['/guarana', 'Calendário do guaraná']]],
+  ['Trabalho na roça, no rio ou no comércio', 'Para acompanhar produção, clima e renda.', [['/economia', 'Lavouras, extrativismo, pesca criada e empregos'], ['/chuva', 'Chuva'], ['/rios', 'Nível dos rios'], ['/calendario', 'Calendário de plantio e defeso']]],
 ]
 
 const PALAVRAS: [string, string][] = [

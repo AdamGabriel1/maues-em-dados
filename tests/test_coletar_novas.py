@@ -125,6 +125,11 @@ class Monitor(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             self.assertEqual(verificar_fontes.verificar({"A": "a", "B": "b"}, pedir), ["B"])
 
+    def test_registro_guarda_um_por_dia_e_descarta_os_antigos(self):
+        doc = verificar_fontes.registrar({"dias": {f"2025-{m:02}-{d:02}": [] for m in (1, 2, 3, 4) for d in range(1, 29)}}, ["B"], "2025-04-28")
+        self.assertEqual((len(doc["dias"]), doc["dias"]["2025-04-28"]), (verificar_fontes.DIAS_GUARDADOS, ["B"]))
+        self.assertEqual(list(verificar_fontes.registrar(None, [], "2026-01-01")["dias"]), ["2026-01-01"])
+
 
 if __name__ == "__main__":
     unittest.main()

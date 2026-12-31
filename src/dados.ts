@@ -68,6 +68,8 @@ export type Dados = {
     leitos: { mes: string; total: number; sus: number } | null
     equipes: Record<string, { mes: number; saude_da_familia: number; ribeirinhas: number; atencao_primaria: number }>
   }
+  /** Para cada dia verificado, as fontes que não responderam. */
+  monitor: { meta: Meta; fontes: string[]; dias: Record<string, string[]> }
   caged: { meta: Meta; meses: Record<string, Movimento>; setores_12_meses: Record<string, Movimento> }
   emprego: {
     meta: Meta

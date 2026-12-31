@@ -26,6 +26,10 @@ const paginas = {
   Comparar: () => import('./Comparar.tsx'),
   Mudancas: () => import('./Mudancas.tsx'),
   Guia: () => import('./Guia.tsx'),
+  Monitor: () => import('./Monitor.tsx'),
+  Calendario: () => import('./Calendario.tsx'),
+  Aula: () => import('./Aula.tsx'),
+  Boletim: () => import('./Boletim.tsx'),
 }
 const Economia = lazy(() => paginas.Economia().catch(() => ({ default: SemConexao })))
 const Saneamento = lazy(() => paginas.Saneamento().catch(() => ({ default: SemConexao })))
@@ -42,15 +46,19 @@ const Infraestrutura = lazy(() => paginas.Infraestrutura().catch(() => ({ defaul
 const Comparar = lazy(() => paginas.Comparar().catch(() => ({ default: SemConexao })))
 const Mudancas = lazy(() => paginas.Mudancas().catch(() => ({ default: SemConexao })))
 const Guia = lazy(() => paginas.Guia().catch(() => ({ default: SemConexao })))
+const Boletim = lazy(() => paginas.Boletim().catch(() => ({ default: SemConexao })))
+const Aula = lazy(() => paginas.Aula().catch(() => ({ default: SemConexao })))
+const Calendario = lazy(() => paginas.Calendario().catch(() => ({ default: SemConexao })))
+const Monitor = lazy(() => paginas.Monitor().catch(() => ({ default: SemConexao })))
 
 /** O menu tem duas linhas: os temas e, abaixo, as páginas do tema aberto. */
 const MENU: [string, Record<string, string>][] = [
-  ['Início', { '/': 'Visão geral', '/comparar': 'Comparar', '/mudancas': 'O que mudou', '/guia': 'Guia' }],
+  ['Início', { '/': 'Visão geral', '/comparar': 'Comparar', '/mudancas': 'O que mudou', '/boletim': 'Boletim', '/aula': 'Sala de aula', '/guia': 'Guia' }],
   ['Pessoas', { '/populacao': 'População', '/escolas': 'Escolas', '/saude': 'Saúde', '/assistencia': 'Assistência' }],
   ['Economia', { '/economia': 'Economia', '/orcamento': 'Orçamento', '/guarana': 'Guaraná' }],
   ['Cidade', { '/saneamento': 'Saneamento', '/infraestrutura': 'Luz e internet', '/eleicoes': 'Eleições', '/servicos': 'Telefones' }],
-  ['Ambiente', { '/rios': 'Rios', '/chuva': 'Chuva', '/queimadas': 'Queimadas' }],
-  ['Fontes', { '/fontes': 'Fontes' }],
+  ['Ambiente', { '/rios': 'Rios', '/chuva': 'Chuva', '/queimadas': 'Queimadas', '/calendario': 'Calendário' }],
+  ['Fontes', { '/fontes': 'Fontes', '/monitor': 'Monitor' }],
 ]
 const PAGINAS: Record<string, string> = Object.assign({}, ...MENU.map(([, paginas]) => paginas))
 
@@ -60,8 +68,8 @@ async function carregar(): Promise<Dados> {
     if (!r.ok) throw new Error(`${nome}: ${r.status}`)
     return r.json()
   }
-  const [escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas', 'chuva', 'guarana', 'servicos', 'nascimentos', 'saneamento', 'economia', 'ideb', 'mortalidade', 'vacinacao', 'saude_rede', 'emprego', 'assistencia', 'eleicoes', 'energia', 'seguranca', 'infraestrutura', 'vizinhos', 'caged'].map(ler))
-  return { escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged }
+  const [escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged, monitor] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas', 'chuva', 'guarana', 'servicos', 'nascimentos', 'saneamento', 'economia', 'ideb', 'mortalidade', 'vacinacao', 'saude_rede', 'emprego', 'assistencia', 'eleicoes', 'energia', 'seguranca', 'infraestrutura', 'vizinhos', 'caged', 'monitor'].map(ler))
+  return { escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged, monitor }
 }
 
 function Site() {
@@ -142,6 +150,10 @@ function Site() {
             <Route path="/comparar" element={<Comparar {...dados} />} />
             <Route path="/mudancas" element={<Mudancas {...dados} />} />
             <Route path="/guia" element={<Guia />} />
+            <Route path="/monitor" element={<Monitor {...dados} />} />
+            <Route path="/calendario" element={<Calendario {...dados} />} />
+            <Route path="/aula" element={<Aula {...dados} />} />
+            <Route path="/boletim" element={<Boletim {...dados} />} />
             <Route path="/servicos" element={<Servicos {...dados} />} />
             <Route path="/fontes" element={<Fontes {...dados} />} />
             <Route path="*" element={<><h1>Página não encontrada</h1><p>Use o menu para escolher outra página.</p></>} />

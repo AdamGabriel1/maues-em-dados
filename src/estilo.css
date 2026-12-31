@@ -154,7 +154,17 @@ dd { margin: 0; font-weight: 600; }
   nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: thin; scrollbar-color: #ffffff55 transparent; }
   nav a:focus-visible { outline-offset: -3px; }
 }
+.marcar { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+.marcar input { min-height: 0; width: 1.25rem; height: 1.25rem; }
+.so-papel { display: none; }
+.grafico h4 { margin: .75rem 0 .25rem; }
+.grafico section p { margin-bottom: .35rem; }
 @media print {
+  .nao-imprime { display: none !important; }
+  .so-papel { display: block; }
+  .atividade { break-inside: avoid; }
+  .linhas { display: block; height: 3.5rem; border-bottom: 1px solid #999; }
+  .respostas { break-before: page; }
   header, footer, .pular, .simples:not([open]), .filtros, .resultado button, .acoes, .chamada, .mais { display: none !important; }
   .grafico { break-inside: avoid; }
   :root { background: #fff; }

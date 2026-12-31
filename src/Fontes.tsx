@@ -1,3 +1,4 @@
+import { EMBRAPA_CULTURAS, MPA_DEFESOS } from './calendario.ts'
 import { data, type Dados } from './dados.ts'
 
 export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged }: Dados) {
@@ -131,6 +132,12 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li>O AQUA está no fim da vida útil e sua órbita vem mudando. Leia os anos mais recentes com cautela.</li>
       </ul>
 
+      <h2>Calendário</h2>
+      <p>
+        As épocas de plantio e colheita são do <a href={EMBRAPA_CULTURAS}>Calendário Agrícola da Embrapa</a> para o Amazonas, de 2005. O defeso
+        vem da <a href={MPA_DEFESOS}>tabela do Ministério da Pesca</a>, copiada à mão: não é atualizada sozinha.
+      </p>
+
       <h2>Fontes acrescentadas</h2>
       <ul>
         {([
@@ -171,7 +178,7 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li><a href={`${base}data/mortalidade.json`}>Mortalidade infantil (JSON)</a></li>
         <li><a href={`${base}data/vacinacao.json`}>Vacinação (JSON)</a></li>
         {[['saude_rede', 'Rede de saúde'], ['emprego', 'Emprego'], ['assistencia', 'Assistência social'], ['eleicoes', 'Eleições'], ['energia', 'Energia'],
-          ['seguranca', 'Homicídios'], ['infraestrutura', 'Veículos e internet'], ['vizinhos', 'Escolas dos vizinhos'], ['caged', 'Admissões e demissões']].map(([arquivo, nome]) => (
+          ['seguranca', 'Homicídios'], ['infraestrutura', 'Veículos e internet'], ['vizinhos', 'Escolas dos vizinhos'], ['caged', 'Admissões e demissões'], ['monitor', 'Verificação das fontes']].map(([arquivo, nome]) => (
           <li key={arquivo}><a href={`${base}data/${arquivo}.json`}>{nome} (JSON)</a></li>
         ))}
       </ul>

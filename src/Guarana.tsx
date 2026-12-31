@@ -1,21 +1,9 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { MESES, MESES_LONGOS, numero, porcento, type Dados } from './dados.ts'
+import { CALENDARIO, EMBRAPA_GUARANA } from './calendario.ts'
+import { MESES_LONGOS, numero, porcento, type Dados } from './dados.ts'
 import { Grafico } from './Grafico.tsx'
+import { TabelaMeses } from './TabelaMeses.tsx'
 import { CORES, eixo, Legenda, margem, GRADE } from './graficos.tsx'
-
-const EMBRAPA = 'https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/668643/1/InstTec142001.pdf'
-
-/** Meses de 1 a 12, da tabela 2 da Instrução Técnica 14 (Embrapa Amazônia Ocidental, 2001). */
-const CALENDARIO: [string, number[]][] = [
-  ['Encomendar mudas', [1, 2, 3]],
-  ['Escolher a área', [6, 7, 8, 9]],
-  ['Abrir e adubar as covas', [11, 12]],
-  ['Plantar', [12, 1, 2, 3, 4]],
-  ['Podar', [1]],
-  ['Roçar e adubar as plantas adultas', [1, 3, 4, 5, 6]],
-  ['Controlar o tripes', [5, 6, 7, 8]],
-  ['Colher e beneficiar', [10, 11, 12]],
-]
 
 export default function Guarana({ guarana }: Dados) {
   const { meta, anos } = guarana
@@ -36,26 +24,12 @@ export default function Guarana({ guarana }: Dados) {
       <section className="grafico" aria-labelledby="calendario">
         <h2 id="calendario">Calendário do cultivo</h2>
         <p>{tarefas.length ? `Em ${MESES_LONGOS[agora]}: ${tarefas.join(', ')}.` : `Nenhuma etapa marcada para ${MESES_LONGOS[agora]}.`}</p>
-        <div className="rolagem calendario" tabIndex={0} role="region" aria-label="Tabela: calendário do cultivo">
-          <table>
-            <thead>
-              <tr><th scope="col">Etapa</th>{MESES.map((m, i) => <th key={m} scope="col" className={i === agora ? 'agora' : undefined}>{m}</th>)}</tr>
-            </thead>
-            <tbody>
-              {CALENDARIO.map(([nome, meses]) => (
-                <tr key={nome}>
-                  <th scope="row">{nome}</th>
-                  {MESES.map((m, i) => <td key={m}>{meses.includes(i + 1) && <span className="marcado"><span className="so-leitor">sim</span></span>}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <TabelaMeses titulo="calendário do cultivo" linhas={CALENDARIO} />
         <p className="nota">
           O calendário vale para o Amazonas e varia com a chuva de cada ano. Outra publicação da Embrapa recomenda plantar só até março.
           Para doses e produtos, procure um técnico agrícola.
         </p>
-        <p className="fonte">Fonte: <a href={EMBRAPA}>Embrapa Amazônia Ocidental, Instrução Técnica 14</a>, 2001.</p>
+        <p className="fonte">Fonte: <a href={EMBRAPA_GUARANA}>Embrapa Amazônia Ocidental, Instrução Técnica 14</a>, 2001.</p>
       </section>
       <Grafico
         titulo="Produção por ano, em toneladas" meta={meta} arquivo="maues-guarana-producao"
