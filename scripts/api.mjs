@@ -82,6 +82,14 @@ gravar('educacao/vizinhos.json', 'Escolas de Maués e vizinhos no último censo'
 const caged = ler('caged')
 gravar('emprego-mensal.json', 'Admissões e desligamentos com carteira, por mês', caged.meta, { meses: caged.meses, setores_12_meses: caged.setores_12_meses })
 
+const repasses = ler('repasses')
+gravar('repasses.json', 'Repasses federais por mês e finalidade, e emendas pagas a órgãos municipais', repasses.meta, { meses: repasses.meses, emendas: repasses.emendas })
+const compras = ler('compras')
+gravar('compras.json', 'Compras da prefeitura publicadas no PNCP, por trimestre', compras.meta, { trimestres: compras.trimestres })
+
+const monitor = ler('monitor')
+gravar('monitor.json', 'Fontes que não responderam em cada dia verificado', monitor.meta, { fontes: monitor.fontes, dias: monitor.dias })
+
 // Todas as séries anuais de Maués em uma tabela só, para abrir em planilha.
 const historico = series({
   populacao, serie, ideb, mortalidade, seguranca, nascimentos, economia, emprego, guarana, orcamento, assistencia, infraestrutura, energia, chuva, queimadas,

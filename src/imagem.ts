@@ -62,6 +62,10 @@ export async function baixarImagem(figura: HTMLElement, meta: Meta, arquivo: str
       ctx.fillText(item.textContent!, MARGEM + 26, y + 15)
     }])
   }
+  for (const p of figura.querySelectorAll<HTMLElement>('[data-imagem]')) {
+    if (p.dataset.imagem === 'titulo') passos.push([10, () => {}])
+    texto(p.textContent!, 17, p.dataset.imagem === 'titulo' ? 700 : 400, cor('--tinta'))
+  }
   for (const li of figura.querySelectorAll('.barras li')) {
     const nome = li.querySelector('span')!.textContent!
     const valor = li.querySelector('strong')!.textContent!

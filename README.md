@@ -36,8 +36,14 @@ Projeto independente, sem vínculo com a Prefeitura ou com o INEP.
 | Homicídios (Atlas da Violência) | Pronta |
 | Veículos e internet em casa (IBGE) | Pronta |
 | Extrativismo e peixe de criação (IBGE) | Pronta |
+| Repasses federais e emendas (Portal da Transparência, desde 2022) | Pronta |
+| Compras da prefeitura (PNCP, desde 2024) | Pronta |
 | Receita da prefeitura por origem (desde 2018) | Pronta |
 | Páginas "O que mudou" e "Guia", download em PNG e aviso de dado velho | Prontos |
+| Boletim do mês, com texto para WhatsApp e PNG | Pronto |
+| Exercícios para sala de aula, com respostas calculadas | Prontos |
+| Calendário de plantio, colheita e defeso | Pronto, defeso com atualização manual |
+| Monitor das fontes (um registro por dia) | Pronto |
 | Uso offline e instalação como aplicativo | Pronto, depois da primeira visita |
 | Tema escuro (segue o aparelho), impressão e link para uma busca de escolas | Pronto |
 
@@ -68,6 +74,7 @@ python scripts/coletar_municipio.py           # tudo menos escolas (a primeira c
 python scripts/coletar_municipio.py rio       # só uma parte; o IDEB (ideb) baixa cerca de 60 MB
 python scripts/coletar_municipio.py --validar
 python scripts/verificar_fontes.py            # só confere se as fontes respondem
+python scripts/verificar_fontes.py --gravar   # também registra o dia na página Monitor
 ```
 
 O CAGED precisa do `7z` (ou `bsdtar`). O FTP do Ministério do Trabalho é lento: cada mês leva uns 4 minutos, e só os meses novos são baixados.
@@ -85,6 +92,10 @@ No Censo Escolar, se algo falhar, o script termina com erro e não altera os arq
 
 `public/data/servicos.json` é editado à mão, porque não há uma fonte única. Ao revisar, abra a `url` de cada item, corrija o que mudou e atualize `conferido_em`. Depois de seis meses sem revisão, a página avisa o leitor. Não inclua celular de pessoas nem número sem fonte.
 
+### Calendário e defeso
+
+As épocas de plantio e os períodos de defeso ficam em `src/calendario.ts`, copiados à mão das fontes. Confira a tabela do Ministério da Pesca antes de cada outubro e atualize a data de consulta em `src/Calendario.tsx`.
+
 ## Publicação
 
 1. Crie no GitHub um repositório público e escolha **GitHub Actions** como origem em **Settings > Pages**.
@@ -98,7 +109,7 @@ O nome do repositório vira a `base` do site automaticamente.
 | Pull request | Valida os dados, testa e monta o site, sem publicar |
 | Push na `main` | Valida os dados já versionados, testa e publica |
 | Dia 5 de cada mês, ou execução manual | Também coleta todas as fontes e registra os dados novos no repositório |
-| Todo dia | Coleta só os rios, registra e publica |
+| Todo dia | Coleta só os rios, anota quais fontes respondem, registra e publica |
 | Toda segunda | Só confere se as fontes respondem (`Fontes`) |
 
 A publicação só começa se validação, testes e build passarem. Caso contrário, o site no ar não muda.

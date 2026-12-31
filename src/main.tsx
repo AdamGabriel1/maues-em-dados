@@ -26,6 +26,11 @@ const paginas = {
   Comparar: () => import('./Comparar.tsx'),
   Mudancas: () => import('./Mudancas.tsx'),
   Guia: () => import('./Guia.tsx'),
+  Monitor: () => import('./Monitor.tsx'),
+  Calendario: () => import('./Calendario.tsx'),
+  Aula: () => import('./Aula.tsx'),
+  Boletim: () => import('./Boletim.tsx'),
+  Dinheiro: () => import('./Dinheiro.tsx'),
 }
 const Economia = lazy(() => paginas.Economia().catch(() => ({ default: SemConexao })))
 const Saneamento = lazy(() => paginas.Saneamento().catch(() => ({ default: SemConexao })))
@@ -33,6 +38,7 @@ const Saude = lazy(() => paginas.Saude().catch(() => ({ default: SemConexao })))
 const Chuva = lazy(() => paginas.Chuva().catch(() => ({ default: SemConexao })))
 const Guarana = lazy(() => paginas.Guarana().catch(() => ({ default: SemConexao })))
 const Orcamento = lazy(() => paginas.Orcamento().catch(() => ({ default: SemConexao })))
+const Dinheiro = lazy(() => paginas.Dinheiro().catch(() => ({ default: SemConexao })))
 const Populacao = lazy(() => paginas.Populacao().catch(() => ({ default: SemConexao })))
 const Queimadas = lazy(() => paginas.Queimadas().catch(() => ({ default: SemConexao })))
 const Rios = lazy(() => paginas.Rios().catch(() => ({ default: SemConexao })))
@@ -42,15 +48,19 @@ const Infraestrutura = lazy(() => paginas.Infraestrutura().catch(() => ({ defaul
 const Comparar = lazy(() => paginas.Comparar().catch(() => ({ default: SemConexao })))
 const Mudancas = lazy(() => paginas.Mudancas().catch(() => ({ default: SemConexao })))
 const Guia = lazy(() => paginas.Guia().catch(() => ({ default: SemConexao })))
+const Boletim = lazy(() => paginas.Boletim().catch(() => ({ default: SemConexao })))
+const Aula = lazy(() => paginas.Aula().catch(() => ({ default: SemConexao })))
+const Calendario = lazy(() => paginas.Calendario().catch(() => ({ default: SemConexao })))
+const Monitor = lazy(() => paginas.Monitor().catch(() => ({ default: SemConexao })))
 
 /** O menu tem duas linhas: os temas e, abaixo, as páginas do tema aberto. */
 const MENU: [string, Record<string, string>][] = [
-  ['Início', { '/': 'Visão geral', '/comparar': 'Comparar', '/mudancas': 'O que mudou', '/guia': 'Guia' }],
+  ['Início', { '/': 'Visão geral', '/comparar': 'Comparar', '/mudancas': 'O que mudou', '/boletim': 'Boletim', '/aula': 'Sala de aula', '/guia': 'Guia' }],
   ['Pessoas', { '/populacao': 'População', '/escolas': 'Escolas', '/saude': 'Saúde', '/assistencia': 'Assistência' }],
-  ['Economia', { '/economia': 'Economia', '/orcamento': 'Orçamento', '/guarana': 'Guaraná' }],
+  ['Economia', { '/economia': 'Economia', '/orcamento': 'Orçamento', '/dinheiro': 'Cadê o dinheiro', '/guarana': 'Guaraná' }],
   ['Cidade', { '/saneamento': 'Saneamento', '/infraestrutura': 'Luz e internet', '/eleicoes': 'Eleições', '/servicos': 'Telefones' }],
-  ['Ambiente', { '/rios': 'Rios', '/chuva': 'Chuva', '/queimadas': 'Queimadas' }],
-  ['Fontes', { '/fontes': 'Fontes' }],
+  ['Ambiente', { '/rios': 'Rios', '/chuva': 'Chuva', '/queimadas': 'Queimadas', '/calendario': 'Calendário' }],
+  ['Fontes', { '/fontes': 'Fontes', '/monitor': 'Monitor' }],
 ]
 const PAGINAS: Record<string, string> = Object.assign({}, ...MENU.map(([, paginas]) => paginas))
 
@@ -60,8 +70,8 @@ async function carregar(): Promise<Dados> {
     if (!r.ok) throw new Error(`${nome}: ${r.status}`)
     return r.json()
   }
-  const [escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas', 'chuva', 'guarana', 'servicos', 'nascimentos', 'saneamento', 'economia', 'ideb', 'mortalidade', 'vacinacao', 'saude_rede', 'emprego', 'assistencia', 'eleicoes', 'energia', 'seguranca', 'infraestrutura', 'vizinhos', 'caged'].map(ler))
-  return { escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged }
+  const [escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged, monitor, repasses, compras] = await Promise.all(['escolas', 'escolas-serie', 'populacao', 'orcamento', 'rio', 'queimadas', 'chuva', 'guarana', 'servicos', 'nascimentos', 'saneamento', 'economia', 'ideb', 'mortalidade', 'vacinacao', 'saude_rede', 'emprego', 'assistencia', 'eleicoes', 'energia', 'seguranca', 'infraestrutura', 'vizinhos', 'caged', 'monitor', 'repasses', 'compras'].map(ler))
+  return { escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged, monitor, repasses, compras }
 }
 
 function Site() {
@@ -132,6 +142,7 @@ function Site() {
             <Route path="/saneamento" element={<Saneamento {...dados} />} />
             <Route path="/populacao" element={<Populacao {...dados} />} />
             <Route path="/orcamento" element={<Orcamento {...dados} />} />
+            <Route path="/dinheiro" element={<Dinheiro {...dados} />} />
             <Route path="/rios" element={<Rios {...dados} />} />
             <Route path="/queimadas" element={<Queimadas {...dados} />} />
             <Route path="/chuva" element={<Chuva {...dados} />} />
@@ -142,6 +153,10 @@ function Site() {
             <Route path="/comparar" element={<Comparar {...dados} />} />
             <Route path="/mudancas" element={<Mudancas {...dados} />} />
             <Route path="/guia" element={<Guia />} />
+            <Route path="/monitor" element={<Monitor {...dados} />} />
+            <Route path="/calendario" element={<Calendario {...dados} />} />
+            <Route path="/aula" element={<Aula {...dados} />} />
+            <Route path="/boletim" element={<Boletim {...dados} />} />
             <Route path="/servicos" element={<Servicos {...dados} />} />
             <Route path="/fontes" element={<Fontes {...dados} />} />
             <Route path="*" element={<><h1>Página não encontrada</h1><p>Use o menu para escolher outra página.</p></>} />

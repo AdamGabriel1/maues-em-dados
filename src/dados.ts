@@ -68,6 +68,11 @@ export type Dados = {
     leitos: { mes: string; total: number; sus: number } | null
     equipes: Record<string, { mes: number; saude_da_familia: number; ribeirinhas: number; atencao_primaria: number }>
   }
+  /** Reais por mês ("2026-01") e tipo, só para órgãos municipais. */
+  repasses: { meta: Meta; meses: Record<string, Record<string, number>>; emendas: { ano: number; autor: string; tipo: string; destino: string; valor: number }[] }
+  compras: { meta: Meta; cnpj: string; trimestres: Record<string, Compra[]> }
+  /** Para cada dia verificado, as fontes que não responderam. */
+  monitor: { meta: Meta; fontes: string[]; dias: Record<string, string[]> }
   caged: { meta: Meta; meses: Record<string, Movimento>; setores_12_meses: Record<string, Movimento> }
   emprego: {
     meta: Meta
@@ -89,6 +94,18 @@ export type Dados = {
     }[]
   }
   vizinhos: { meta: Meta; municipios: { codigo: string; nome: string; ano: number; escolas: number; matriculas: number; com_internet: number; rurais: number }[] }
+}
+
+/** `homologado` é o valor vencedor, não o que foi pago. `id` é "ano/número" no PNCP. */
+export type Compra = {
+  id: string
+  data: string
+  modalidade: string
+  objeto: string
+  estimado: number | null
+  homologado: number | null
+  registro_de_precos: boolean
+  situacao: string
 }
 
 export type Movimento = { admissoes: number; desligamentos: number }

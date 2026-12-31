@@ -29,6 +29,38 @@ class Saude(unittest.TestCase):
         self.assertIsNone(c.ler_leitos(io.StringIO(csv), "000000"))
 
 
+class Dinheiro(unittest.TestCase):
+    def test_repasses_so_de_orgaos_municipais_de_maues(self):
+        cab = "UF;NOME MUNICÍPIO;NOME FUNÇÃO;NOME AÇÃO;NOME FAVORECIDO;VALOR TRANSFERIDO\n"
+        linhas = ["AM;MAUES;Educação;COMPLEMENTACAO DO FUNDEB;MUNICIPIO DE MAUES;10,50", "AM;MAUES;Encargos especiais;TRANSFERENCIA AO FUNDEB;MUNICIPIO DE MAUES;1,00",
+                  "AM;MAUES;Encargos especiais;TRANSFERENCIA AO FUNDO DE PARTICIPACAO DOS MUNICIPIOS - FPM;MUNICIPIO DE MAUES;5,00",
+                  "AM;MAUES;Encargos especiais;COTAS DO SALARIO-EDUCACAO;MUNICIPIO DE MAUES;3,00",
+                  "AM;MAUES;Saúde;PISO;FUNDO MUNICIPAL DE SAUDE - FMS;2,00", "AM;MAUES;Saúde;PISO;FULANO MAUES LTDA;900,00",
+                  "AM;MANAUS;Saúde;PISO;FUNDO MUNICIPAL DE SAUDE MAUES;900,00"]
+        self.assertEqual(c.somar_repasses(io.StringIO(cab + "\n".join(linhas))),
+                         {"Fundeb": 11.5, "Fundo de Participação dos Municípios": 5, "Merenda, transporte e outros da educação": 3, "Saúde": 2})
+
+    def test_emendas_nao_publicam_pessoas_nem_comercios(self):
+        cab = "Ano/Mês;Nome do Autor da Emenda;Tipo de Emenda;Favorecido;Tipo Favorecido;UF Favorecido;Município Favorecido;Valor Recebido\n"
+        linhas = ["202601;X;Individual;MUNICIPIO DE MAUES;Pessoa Jurídica;AM;MAUÉS;10,00", "202602;X;Individual;MUNICIPIO DE MAUES;Pessoa Jurídica;AM;MAUÉS;5,00",
+                  "202602;X;Individual;MARIA DE TAL;Pessoa Fisica;AM;MAUÉS;5,00", "202602;X;Individual;LOJA LTDA;Pessoa Jurídica;AM;MAUÉS;5,00"]
+        self.assertEqual(c.somar_emendas(io.StringIO(cab + "\n".join(linhas))),
+                         [{"ano": 2026, "autor": "X", "tipo": "Individual", "destino": "MUNICIPIO DE MAUES", "valor": 15}])
+
+    def test_compra_sem_prefixo_do_sistema_e_sem_cpf(self):
+        compra = c.ler_compra({"objetoCompra": "[LICITANET] -  Locação de  imóvel de FULANO, CPF 123.456.789-00", "anoCompra": 2026, "sequencialCompra": 7, "modalidadeId": 8,
+                               "dataPublicacaoPncp": "2026-01-19T23:24:45", "valorTotalEstimado": 1, "valorTotalHomologado": None, "srp": False, "situacaoCompraNome": "Divulgada no PNCP"})
+        self.assertEqual((compra["id"], compra["objeto"], compra["data"]), ("2026/7", "Locação de imóvel de FULANO, CPF [CPF omitido]", "2026-01-19"))
+
+    def test_repasses_recusa_mes_faltando(self):
+        meses = {f"{a}-{m:02}": {"Fundo de Participação dos Municípios": 2e6} for a in (2024, 2025) for m in range(1, 13)}
+        emendas = [{"ano": 2025, "autor": "X", "tipo": "Y", "destino": "MUNICIPIO DE MAUES", "valor": 1}]
+        c.validar_repasses({"meses": meses, "emendas": emendas})
+        del meses["2025-03"]
+        with self.assertRaises(c.ErroDados):
+            c.validar_repasses({"meses": {**meses, "2026-01": meses["2024-01"]}, "emendas": emendas})
+
+
 class Assistencia(unittest.TestCase):
     def test_fica_o_ultimo_mes_de_cada_campo(self):
         r = c.ler_assistencia([
@@ -124,6 +156,11 @@ class Monitor(unittest.TestCase):
                 raise OSError("fora")
         with redirect_stdout(io.StringIO()):
             self.assertEqual(verificar_fontes.verificar({"A": "a", "B": "b"}, pedir), ["B"])
+
+    def test_registro_guarda_um_por_dia_e_descarta_os_antigos(self):
+        doc = verificar_fontes.registrar({"dias": {f"2025-{m:02}-{d:02}": [] for m in (1, 2, 3, 4) for d in range(1, 29)}}, ["B"], "2025-04-28")
+        self.assertEqual((len(doc["dias"]), doc["dias"]["2025-04-28"]), (verificar_fontes.DIAS_GUARDADOS, ["B"]))
+        self.assertEqual(list(verificar_fontes.registrar(None, [], "2026-01-01")["dias"]), ["2026-01-01"])
 
 
 if __name__ == "__main__":

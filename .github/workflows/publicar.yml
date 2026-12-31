@@ -46,6 +46,11 @@ jobs:
         continue-on-error: true
         if: github.event.schedule == '41 10 * * *'
         run: python scripts/coletar_municipio.py rio
+      # Uma fonte fora do ar é justamente o que se quer registrar: não interrompe nada.
+      - name: Registrar quais fontes respondem
+        continue-on-error: true
+        if: github.event_name != 'push'
+        run: python scripts/verificar_fontes.py --gravar
       - name: Validar os dados
         run: python scripts/coletar_escolas.py --validar && python scripts/coletar_municipio.py --validar
       - run: python -m unittest discover tests
