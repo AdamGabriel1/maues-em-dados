@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { ETAPAS, filtrar, filtrosDaUrl, INFRA, numero, porcento, soma, type Dados, type Etapa, type Filtros, type Infra, type Tabela } from './dados.ts'
 import { BaixarCsv, Barras, Fonte, Grafico } from './Grafico.tsx'
 
@@ -153,6 +153,7 @@ export default function Escolas({ escolas, serie, ideb, vizinhos }: Dados) {
                     {infra.map(([k, nome]) => <div key={k}><dt>{nome}</dt><dd>{simNao(e.infra[k])}</dd></div>)}
                     <div><dt>Código INEP</dt><dd>{e.codigo}</dd></div>
                   </dl>
+                  <p><Link to={`/historia?codigo=${e.codigo}`} aria-label={`Ver a história de ${e.nome}`}>Ver ano a ano</Link></p>
                 </details>
               </li>
             ))}

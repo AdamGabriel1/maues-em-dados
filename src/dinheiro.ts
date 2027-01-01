@@ -1,4 +1,4 @@
-import { soma, type Compra, type Dados } from './dados.ts'
+import { semAcento, soma, type Compra, type Dados } from './dados.ts'
 
 /** Para que serve cada repasse, em palavras do dia a dia. */
 export const PARA_QUE: Record<string, string> = {
@@ -26,7 +26,6 @@ export const todasAsCompras = ({ trimestres }: Dados['compras']): Compra[] => Ob
 /** Processo revogado, anulado ou suspenso continua na lista, mas não entra na soma. */
 export const vale = (c: Compra) => c.situacao.startsWith('Divulgada')
 
-const semAcento = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
 /** Compras do ano com todas as palavras buscadas, da mais cara para a mais barata; sem resultado ficam no fim. */
 export function procurar(compras: Compra[], ano: string, busca: string) {

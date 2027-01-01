@@ -114,7 +114,7 @@ class Isolamento(unittest.TestCase):
             raise KeyError("mudou")
         chamadas = []
         partes = {"a": (quebra, chamadas.append), "b": (lambda: {"ok": 1}, chamadas.append)}
-        with tempfile.TemporaryDirectory() as pasta, patch.object(c, "PARTES", partes), patch.object(c, "DESTINO", Path(pasta)), \
+        with tempfile.TemporaryDirectory() as pasta, patch.object(c, "PARTES", partes), patch.object(c, "DESTINO", Path(pasta)), patch.object(c, "registrar_coleta"), \
                 redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
             with self.assertRaisesRegex(c.ErroDados, "a$"):
                 c.main([])

@@ -30,6 +30,7 @@ ENDERECOS = {
     "Anatel": f"{c.ANATEL}/acessos_banda_larga_fixa.zip",
     "CAGED": "ftp://ftp.mtps.gov.br/pdet/microdados/NOVO%20CAGED/Leia-me.txt",
     "Portal da Transparência": f"{c.CGU}/transferencias/202401",
+    "TransfereGov": f"{c.ESPECIAIS}/plano_acao_especial?limit=1",
     "PNCP": f"https://pncp.gov.br/api/pncp/v1/orgaos/{c.CNPJ_PREFEITURA}",
     "Ipeadata": "https://www.ipeadata.gov.br/api/odata4/Metadados('AVIOL12_THOMIC')",
 }

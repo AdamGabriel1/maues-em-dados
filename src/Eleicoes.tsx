@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { decimal, numero, type Dados, type Eleicao } from './dados.ts'
 import { Barras, Grafico } from './Grafico.tsx'
 import { PorAno } from './graficos.tsx'
@@ -43,6 +44,7 @@ export default function Eleicoes({ eleicoes }: Dados) {
       </Grafico>
 
       <h2>Prefeito</h2>
+      <p><Link to="/votos">Ver os votos em cada local de votação</Link></p>
       <p>
         <label>Eleição <select className="solto" value={ano} onChange={(e) => setAno(Number(e.target.value))}>
           {municipais.toReversed().map((e) => <option key={e.ano}>{e.ano}</option>)}

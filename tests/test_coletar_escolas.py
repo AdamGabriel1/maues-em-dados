@@ -149,5 +149,18 @@ class Pagina(unittest.TestCase):
             c.extrair_links("<html></html>")
 
 
+class Historico(unittest.TestCase):
+    def test_sinais_entendem_pergunta_negada_ausente_e_banheiro_antigo(self):
+        l = {"IN_INTERNET": "0", "IN_AGUA_INEXISTENTE": "0", "IN_ENERGIA_INEXISTENTE": "1", "IN_BANHEIRO_DENTRO_PREDIO": "0", "IN_BANHEIRO_FORA_PREDIO": "1", "IN_BIBLIOTECA": ""}
+        self.assertEqual(c.sinais(l), "010-1---")
+
+    def test_registro_de_coletas_guarda_doze(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as pasta:
+            for i in range(14):
+                c.registrar_coleta("x", i + .4, i != 13, Path(pasta))
+            partes = c.ler_json(Path(pasta) / "coletas.json")["partes"]["x"]
+        self.assertEqual((len(partes), partes[0][1], partes[-1][1:]), (12, 2, [13, False]))
+
 if __name__ == "__main__":
     unittest.main()

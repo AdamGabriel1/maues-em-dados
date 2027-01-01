@@ -239,12 +239,12 @@ export const decimal = (v: number) => v.toLocaleString('pt-BR', { minimumFractio
 export const metros = (cm: number) => `${(cm / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} m`
 export const milhoes = (reais: number) => `R$ ${(reais / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`
 /** Como `milhoes`, mas não arredonda valores pequenos para zero. */
-export const reais = (v: number) => (v >= 1e6 ? milhoes(v) : `R$ ${Math.round(v / 1000).toLocaleString('pt-BR')} mil`)
+export const reais = (v: number) => (v === 0 ? 'R$ 0' : v >= 1e6 ? milhoes(v) : `R$ ${Math.round(v / 1000).toLocaleString('pt-BR')} mil`)
 
 export type Filtros = { busca: string; rede: string; zona: string; etapa: string; internet: string }
 export const SEM_FILTRO: Filtros = { busca: '', rede: '', zona: '', etapa: '', internet: '' }
 
-const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+export const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
 /** Lê os filtros do endereço, para que uma busca possa ser compartilhada. */
 export function filtrosDaUrl(params: URLSearchParams): Filtros {

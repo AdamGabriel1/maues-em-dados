@@ -90,6 +90,13 @@ gravar('compras.json', 'Compras da prefeitura publicadas no PNCP, por trimestre'
 const locais = ler('locais')
 gravar('locais.json', 'Localização das escolas e das unidades públicas de saúde', locais.meta, { escolas: locais.pontos_escolas, atendimento: locais.atendimento })
 
+const porEscola = ler('escolas-historico')
+gravar('escolas/historico.json', 'O que cada escola tinha em cada ano', porEscola.meta, { itens: porEscola.itens, nomes: porEscola.nomes, anos: porEscola.anos })
+const secoes = ler('secoes')
+gravar('eleicoes/secoes.json', 'Votos por local de votação e seção', secoes.meta, { eleicoes: secoes.eleicoes })
+const emendas = ler('emendas')
+gravar('emendas.json', 'Emendas parlamentares: finalidade e execução declarada', emendas.meta, { especiais: emendas.especiais, convenios: emendas.convenios, parcerias: emendas.parcerias })
+
 const monitor = ler('monitor')
 gravar('monitor.json', 'Fontes que não responderam em cada dia verificado', monitor.meta, { fontes: monitor.fontes, dias: monitor.dias })
 
