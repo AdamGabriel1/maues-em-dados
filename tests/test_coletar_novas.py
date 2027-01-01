@@ -61,6 +61,25 @@ class Dinheiro(unittest.TestCase):
             c.validar_repasses({"meses": {**meses, "2026-01": meses["2024-01"]}, "emendas": emendas})
 
 
+class Mapa(unittest.TestCase):
+    ANEL = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]
+
+    def test_ponto_do_geopackage(self):
+        import struct
+        ponto = struct.pack("<BI2d", 1, 1, -57.7, -3.4)
+        self.assertEqual(c.ler_ponto(b"GP\0\1" + b"\0" * 4 + ponto), (-57.7, -3.4))
+        self.assertEqual(c.ler_ponto(b"GP\0\3" + b"\0" * 36 + ponto), (-57.7, -3.4))
+        self.assertIsNone(c.ler_ponto(b"GP\0\x11" + b"\0" * 4 + ponto))
+
+    def test_so_unidade_publica_que_atende_dentro_do_municipio(self):
+        def unidade(cnes, tipo=2, natureza="1244", lon=5, **extra):
+            return {"codigo_cnes": cnes, "codigo_tipo_unidade": tipo, "descricao_natureza_juridica_estabelecimento": natureza, "nome_fantasia": "UBS  X",
+                    "longitude_estabelecimento_decimo_grau": lon, "latitude_estabelecimento_decimo_grau": 5, **extra}
+        lista = [unidade(1), unidade(2, tipo=43), unidade(3, natureza="2062"), unidade(4, lon=50), unidade(5, lon=None),
+                 unidade(6, codigo_motivo_desabilitacao_estabelecimento="01")]
+        self.assertEqual(c.ler_atendimento(lista, self.ANEL), [{"cnes": 1, "nome": "UBS X", "tipo": "Centro de saúde", "lon": 5, "lat": 5}])
+
+
 class Assistencia(unittest.TestCase):
     def test_fica_o_ultimo_mes_de_cada_campo(self):
         r = c.ler_assistencia([

@@ -9,7 +9,7 @@ import type { Dados } from './dados.ts'
 
 const ler = (nome: string) => JSON.parse(readFileSync(new URL(`../public/data/${nome}.json`, import.meta.url), 'utf8'))
 const dados = Object.fromEntries(
-  ['populacao', 'ideb', 'mortalidade', 'seguranca', 'nascimentos', 'economia', 'emprego', 'guarana', 'orcamento', 'assistencia', 'infraestrutura', 'energia', 'chuva', 'queimadas', 'rio', 'caged', 'saneamento', 'monitor', 'repasses', 'compras']
+  ['populacao', 'ideb', 'mortalidade', 'seguranca', 'nascimentos', 'economia', 'emprego', 'guarana', 'orcamento', 'assistencia', 'infraestrutura', 'energia', 'chuva', 'queimadas', 'rio', 'caged', 'saneamento', 'monitor', 'repasses', 'compras', 'locais']
     .map((n) => [n, ler(n)]).concat([['serie', ler('escolas-serie')]]),
 ) as unknown as Dados
 

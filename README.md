@@ -44,6 +44,11 @@ Projeto independente, sem vínculo com a Prefeitura ou com o INEP.
 | Exercícios para sala de aula, com respostas calculadas | Prontos |
 | Calendário de plantio, colheita e defeso | Pronto, defeso com atualização manual |
 | Monitor das fontes (um registro por dia) | Pronto |
+| Prazos com lembrete para a agenda | Pronto, matrículas com atualização manual em dezembro |
+| Metas do país comparadas com Maués | Prontas |
+| Pedido de informação à prefeitura (Fala.BR) | Pronto |
+| Cartões em imagem para WhatsApp | Prontos |
+| Mapa das escolas e das unidades de saúde | Pronto |
 | Uso offline e instalação como aplicativo | Pronto, depois da primeira visita |
 | Tema escuro (segue o aparelho), impressão e link para uma busca de escolas | Pronto |
 

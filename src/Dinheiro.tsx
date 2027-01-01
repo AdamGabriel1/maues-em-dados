@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { data, MESES, MESES_LONGOS, numero, reais, soma, type Dados } from './dados.ts'
 import { anosDe, PARA_QUE, procurar, repassesDoAno, todasAsCompras, vale } from './dinheiro.ts'
 import { PorAno } from './graficos.tsx'
@@ -72,7 +73,7 @@ export default function Dinheiro({ repasses, compras }: Dados) {
       <h2>O que a prefeitura quis comprar</h2>
       <p>
         <strong>Preço combinado não é gasto.</strong> A lista mostra o valor vencedor de cada processo, com ou sem disputa. No registro de preços, a prefeitura pode comprar menos, ou nada.
-        Para saber o que foi pago, procure o portal da transparência da prefeitura.
+        Para saber o que foi pago, <Link to="/pedido">pergunte à prefeitura</Link>.
       </p>
       <form className="filtros" role="search" onSubmit={(e) => e.preventDefault()}>
         <label className="busca">Procurar compra<input type="search" value={busca} placeholder="merenda, combustível, obra" onChange={(e) => { setBusca(e.target.value); setLimite(PAGINA) }} /></label>
@@ -86,7 +87,8 @@ export default function Dinheiro({ repasses, compras }: Dados) {
             <span>{c.objeto}</span>
             <span className="nota">
               {c.modalidade}{c.registro_de_precos && ', registro de preços'}. Publicado em {data(c.data)}.{!vale(c) && ` ${c.situacao}.`}{' '}
-              <a href={`https://pncp.gov.br/app/editais/${compras.cnpj}/${c.id}`} aria-label={`Ver o processo ${c.id} no PNCP`}>Ver o processo</a>
+              <a href={`https://pncp.gov.br/app/editais/${compras.cnpj}/${c.id}`} aria-label={`Ver o processo ${c.id} no PNCP`}>Ver o processo</a>{' '}
+              <Link to={`/pedido?assunto=compra&id=${c.id}`} aria-label={`Perguntar à prefeitura sobre o processo ${c.id}`}>Perguntar à prefeitura</Link>
             </span>
           </li>
         ))}

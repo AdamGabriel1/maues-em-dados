@@ -1,7 +1,7 @@
 import { EMBRAPA_CULTURAS, MPA_DEFESOS } from './calendario.ts'
 import { data, type Dados } from './dados.ts'
 
-export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged, repasses, compras }: Dados) {
+export default function Fontes({ escolas, serie, populacao, orcamento, rio, queimadas, chuva, guarana, servicos, nascimentos, saneamento, economia, ideb, mortalidade, vacinacao, saude_rede, emprego, assistencia, eleicoes, energia, seguranca, infraestrutura, vizinhos, caged, repasses, compras, locais }: Dados) {
   const base = import.meta.env.BASE_URL
   return (
     <div className="texto">
@@ -98,6 +98,13 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li>Só entram compras feitas com o CNPJ da prefeitura. O SAAE e a Câmara têm outros.</li>
       </ul>
 
+      <h2>Mapa, metas e prazos</h2>
+      <p>
+        O Censo Escolar não publica a localização das escolas. Usamos a base do <a href={locais.meta.url}>geobr, do Ipea</a>, de 2023, e as coordenadas que as
+        unidades de saúde informam ao CNES. Pontos fora do contorno do município são descartados. A distância é em linha reta.
+      </p>
+      <p>As metas e os prazos foram copiados à mão das leis e dos avisos oficiais, ligados em cada item. As datas de matrícula precisam ser trocadas todo mês de dezembro.</p>
+
       <h2>Rios</h2>
       <p>
         Usamos as estações da <a href={rio.meta.url}>rede hidrometeorológica da ANA</a>. Juntamos a leitura da régua feita por
@@ -190,7 +197,7 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li><a href={`${base}data/mortalidade.json`}>Mortalidade infantil (JSON)</a></li>
         <li><a href={`${base}data/vacinacao.json`}>Vacinação (JSON)</a></li>
         {[['saude_rede', 'Rede de saúde'], ['emprego', 'Emprego'], ['assistencia', 'Assistência social'], ['eleicoes', 'Eleições'], ['energia', 'Energia'],
-          ['seguranca', 'Homicídios'], ['infraestrutura', 'Veículos e internet'], ['vizinhos', 'Escolas dos vizinhos'], ['caged', 'Admissões e demissões'], ['repasses', 'Repasses e emendas'], ['compras', 'Compras da prefeitura'], ['monitor', 'Verificação das fontes']].map(([arquivo, nome]) => (
+          ['seguranca', 'Homicídios'], ['infraestrutura', 'Veículos e internet'], ['vizinhos', 'Escolas dos vizinhos'], ['caged', 'Admissões e demissões'], ['repasses', 'Repasses e emendas'], ['compras', 'Compras da prefeitura'], ['locais', 'Mapa das escolas e da saúde'], ['monitor', 'Verificação das fontes']].map(([arquivo, nome]) => (
           <li key={arquivo}><a href={`${base}data/${arquivo}.json`}>{nome} (JSON)</a></li>
         ))}
       </ul>

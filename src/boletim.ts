@@ -3,7 +3,7 @@ import { data, mediaMensal, mesesCompletos, MESES_LONGOS, mudanca, numero, reais
 
 export type Bloco = { titulo: string; linhas: string[] }
 export const SITE = 'https://adamgabriel1.github.io/maues-em-dados/'
-const DIAS_ATUAL = 15
+export const DIAS_ATUAL = 15
 
 /** As notícias do mês em frases prontas. Cada frase traz a data do dado, porque as fontes têm atrasos diferentes. */
 export function boletim(d: Dados, hoje = new Date()): { titulo: string; blocos: Bloco[] } {

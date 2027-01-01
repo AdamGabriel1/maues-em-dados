@@ -87,6 +87,9 @@ gravar('repasses.json', 'Repasses federais por mês e finalidade, e emendas paga
 const compras = ler('compras')
 gravar('compras.json', 'Compras da prefeitura publicadas no PNCP, por trimestre', compras.meta, { trimestres: compras.trimestres })
 
+const locais = ler('locais')
+gravar('locais.json', 'Localização das escolas e das unidades públicas de saúde', locais.meta, { escolas: locais.pontos_escolas, atendimento: locais.atendimento })
+
 const monitor = ler('monitor')
 gravar('monitor.json', 'Fontes que não responderam em cada dia verificado', monitor.meta, { fontes: monitor.fontes, dias: monitor.dias })
 
