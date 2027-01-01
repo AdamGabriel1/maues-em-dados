@@ -4,6 +4,15 @@ const LARGURA = 900
 const MARGEM = 24
 const PINTURA = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'font-size', 'font-family', 'opacity'] as const
 
+export function baixarArquivo(blob: Blob, nome: string) {
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = nome
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 /** O SVG sozinho não enxerga o CSS da página: copia as cores já resolvidas para cada elemento. */
 async function imagemDoSvg(svg: SVGSVGElement) {
   const copia = svg.cloneNode(true) as SVGSVGElement
@@ -21,7 +30,7 @@ async function imagemDoSvg(svg: SVGSVGElement) {
   return { img, largura: width, altura: height }
 }
 
-function quebrar(ctx: CanvasRenderingContext2D, texto: string, maximo: number) {
+export function quebrar(ctx: CanvasRenderingContext2D, texto: string, maximo: number) {
   const linhas = ['']
   for (const palavra of texto.split(' ')) {
     const junto = `${linhas.at(-1)} ${palavra}`.trim()
@@ -103,11 +112,6 @@ export async function baixarImagem(figura: HTMLElement, meta: Meta, arquivo: str
     y += altura
   }
   tela.toBlob((blob) => {
-    const url = URL.createObjectURL(blob!)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `${arquivo}.png`
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    baixarArquivo(blob!, `${arquivo}.png`)
   })
 }

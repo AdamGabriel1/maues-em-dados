@@ -8,21 +8,25 @@ vacinação (DataSUS), orçamento (Tesouro), rios e chuva (ANA) e focos de queim
 Usa apenas a biblioteca padrão. Cada parte é gravada inteira ou não é gravada, e a falha de uma não impede as outras.
 """
 import calendar
+import contextlib
 import csv
 import ftplib
 import io
 import json
+import math
 import re
 import shutil
+import sqlite3
 import statistics
+import struct
 import subprocess
 import sys
 import tempfile
 import time
 import urllib.error
 import urllib.request
-import zipfile
 import xml.etree.ElementTree as ET
+import zipfile
 from collections import defaultdict
 from contextlib import contextmanager
 from datetime import date, timedelta
@@ -882,16 +886,20 @@ def ler_equipes(linhas):
     return anos
 
 
-def coletar_saude_rede():
-    tipos = {t["codigo_tipo_unidade"]: t["descricao_tipo_unidade"]
-             for t in baixar_json(f"{SAUDE}/tipounidades")["tipos_unidade"]}
+def listar_estabelecimentos():
     todos = []
     for pagina in range(100):
         lote = baixar_json(f"{SAUDE}/estabelecimentos?codigo_municipio={MAUES[:6]}&limit=20&offset={pagina * 20}")["estabelecimentos"]
         todos += lote
         if len(lote) < 20:
             break
-    todos = list({e["codigo_cnes"]: e for e in todos}.values())
+    return list({e["codigo_cnes"]: e for e in todos}.values())
+
+
+def coletar_saude_rede():
+    tipos = {t["codigo_tipo_unidade"]: t["descricao_tipo_unidade"]
+             for t in baixar_json(f"{SAUDE}/tipounidades")["tipos_unidade"]}
+    todos = listar_estabelecimentos()
     leitos = None
     for ano in (date.today().year, date.today().year - 1):
         with baixado(LEITOS.format(ano)) as tmp, zipfile.ZipFile(tmp) as z, z.open(z.namelist()[0]) as f:
@@ -911,6 +919,73 @@ def validar_saude_rede(doc):
     exigir(doc["equipes"] and all(0 < a["saude_da_familia"] < 200 for a in doc["equipes"].values()), "equipes fora do esperado")
     exigir(all(x["publica"] or (x["nome"] is None and x["local"] is None) for x in u), "CNES: dado de unidade privada exposto")
     exigir(doc["leitos"] is None or 0 <= doc["leitos"]["sus"] <= doc["leitos"]["total"] < 2000, "CNES: leitos fora do esperado")
+
+
+# ---------- mapa: onde ficam as escolas e o atendimento de saúde ----------
+
+# O Censo Escolar não publica coordenadas. O Ipea as reuniu com base no Catálogo de Escolas do INEP.
+ESCOLAS_IPEA = "https://github.com/ipeaGIT/geobr/releases/download/v1.7.0/schools_2023.gpkg"
+MALHA = f"https://servicodados.ibge.gov.br/api/v3/malhas/municipios/{MAUES}?qualidade=intermediaria&formato=application/vnd.geo%2Bjson"
+ATENDEM = {1: "Posto de saúde", 2: "Centro de saúde", 5: "Hospital", 72: "Saúde indígena"}
+
+
+def ler_ponto(geometria):
+    """(longitude, latitude) de um ponto no formato GeoPackage, ou None se vazio."""
+    if not geometria or geometria[3] >> 4 & 1:
+        return None
+    inicio = 8 + (0, 32, 48, 48, 64)[geometria[3] >> 1 & 7]
+    ordem = "<" if geometria[inicio] else ">"
+    return struct.unpack(ordem + "2d", geometria[inicio + 5:inicio + 21])
+
+
+def dentro(ponto, anel):
+    """O ponto está dentro do polígono? Conta quantas bordas uma linha para o leste cruza."""
+    x, y = ponto
+    return sum((y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1
+               for (x1, y1), (x2, y2) in zip(anel, anel[1:])) % 2 == 1
+
+
+def distancia_km(a, b):
+    """Em linha reta, pela superfície da Terra. Pontos em (longitude, latitude)."""
+    (lon1, lat1), (lon2, lat2) = [[math.radians(v) for v in p] for p in (a, b)]
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def ler_atendimento(estabelecimentos, anel):
+    locais = []
+    for e in estabelecimentos:
+        ponto = e.get("longitude_estabelecimento_decimo_grau"), e.get("latitude_estabelecimento_decimo_grau")
+        publica = str(e.get("descricao_natureza_juridica_estabelecimento") or "").startswith("1")
+        if e["codigo_tipo_unidade"] in ATENDEM and publica and not e.get("codigo_motivo_desabilitacao_estabelecimento") \
+                and None not in ponto and dentro(ponto, anel):
+            locais.append({"cnes": e["codigo_cnes"], "nome": " ".join(e["nome_fantasia"].split()), "tipo": ATENDEM[e["codigo_tipo_unidade"]],
+                           "lon": round(ponto[0], 4), "lat": round(ponto[1], 4)})
+    return sorted(locais, key=lambda u: u["nome"])
+
+
+def coletar_locais():
+    anel = max(baixar_json(MALHA)["features"][0]["geometry"]["coordinates"], key=len)
+    atendimento = ler_atendimento(listar_estabelecimentos(), anel)
+    exigir(atendimento, "nenhuma unidade de saúde com coordenadas")
+    anterior = ler_json(DESTINO / "locais.json")
+    if anterior and anterior["base_escolas"] == ESCOLAS_IPEA:  # arquivo de 100 MB que não muda
+        pontos = anterior["pontos_escolas"]
+    else:
+        with baixado(ESCOLAS_IPEA) as tmp, contextlib.closing(sqlite3.connect(":memory:")) as banco:
+            banco.deserialize(tmp.read())
+            linhas = banco.execute("SELECT code_school, geom FROM schools_2023 WHERE abbrev_state = 'AM' AND name_muni = 'Maués'").fetchall()
+        achados = {str(int(codigo)): ler_ponto(geometria) for codigo, geometria in linhas}
+        pontos = {codigo: [round(v, 4) for v in p] for codigo, p in sorted(achados.items()) if p and dentro(p, anel)}
+    return {"meta": meta("Ipea (geobr), INEP, Ministério da Saúde (CNES) e IBGE", "https://github.com/ipeaGIT/geobr", date.today().year),
+            "base_escolas": ESCOLAS_IPEA, "contorno": anel, "pontos_escolas": pontos, "atendimento": atendimento}
+
+
+def validar_locais(doc):
+    exigir(len(doc["pontos_escolas"]) >= 100, "mapa: poucas escolas com coordenadas")
+    exigir(len(doc["atendimento"]) >= 10, "mapa: poucas unidades de saúde com coordenadas")
+    exigir(all(dentro(p, doc["contorno"]) for p in [*doc["pontos_escolas"].values(), *((u["lon"], u["lat"]) for u in doc["atendimento"])]),
+           "mapa: ponto fora do município")
 
 
 # ---------- emprego formal (Cadastro Central de Empresas) ----------
@@ -1594,6 +1669,7 @@ PARTES = {
     "vizinhos": (coletar_vizinhos, validar_vizinhos),
     "repasses": (coletar_repasses, validar_repasses),
     "compras": (coletar_compras, validar_compras),
+    "locais": (coletar_locais, validar_locais),
 }
 
 

@@ -71,6 +71,13 @@ export type Dados = {
   /** Reais por mês ("2026-01") e tipo, só para órgãos municipais. */
   repasses: { meta: Meta; meses: Record<string, Record<string, number>>; emendas: { ano: number; autor: string; tipo: string; destino: string; valor: number }[] }
   compras: { meta: Meta; cnpj: string; trimestres: Record<string, Compra[]> }
+  /** Pontos em [longitude, latitude]; escolas pelo código do INEP. */
+  locais: {
+    meta: Meta
+    contorno: [number, number][]
+    pontos_escolas: Record<string, [number, number]>
+    atendimento: { cnes: number; nome: string; tipo: string; lon: number; lat: number }[]
+  }
   /** Para cada dia verificado, as fontes que não responderam. */
   monitor: { meta: Meta; fontes: string[]; dias: Record<string, string[]> }
   caged: { meta: Meta; meses: Record<string, Movimento>; setores_12_meses: Record<string, Movimento> }
