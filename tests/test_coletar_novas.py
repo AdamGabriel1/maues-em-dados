@@ -80,6 +80,41 @@ class Mapa(unittest.TestCase):
         self.assertEqual(c.ler_atendimento(lista, self.ANEL), [{"cnes": 1, "nome": "UBS X", "tipo": "Centro de saúde", "lon": 5, "lat": 5}])
 
 
+class Secoes(unittest.TestCase):
+    def test_soma_por_secao_na_ordem_dos_votos(self):
+        def v(secao, numero, votos, tipo="Eleição Ordinária", cargo="Prefeito", local="10"):
+            return {"DS_CARGO": cargo, "NM_TIPO_ELEICAO": tipo, "NR_TURNO": "1", "NR_VOTAVEL": numero, "QT_VOTOS": votos, "NM_VOTAVEL": "ANA  LIMA" if numero == "13" else "BIA",
+                    "NR_LOCAL_VOTACAO": local, "NM_LOCAL_VOTACAO": "Posto  B", "NR_SECAO": secao}
+        linhas = [v("2", "13", "5"), v("2", "15", "9"), v("1", "13", "3", tipo="ELEIÇÃO ORDINÁRIA", cargo="PREFEITO"), v("2", "95", "1"), v("2", "96", "4"),
+                  v("2", "13", "99", tipo="Eleição Suplementar"), v("2", "13", "99", cargo="Vereador"), v("7", "15", "1", local="11")]
+        [t] = c.somar_secoes(linhas, "Prefeito", {"10": {"nome": "Escola", "ponto": [1, 2]}})
+        self.assertEqual(t["candidaturas"], [{"numero": 15, "nome": "Bia"}, {"numero": 13, "nome": "Ana Lima"}])
+        self.assertEqual(t["locais"], [{"nome": "Escola", "ponto": [1, 2], "secoes": [[1, 0, 3, 0, 0], [2, 9, 5, 1, 4]]},
+                                       {"nome": "Posto B", "ponto": None, "secoes": [[7, 1, 0, 0, 0]]}])
+
+    def test_posicao_vem_da_eleicao_mais_proxima(self):
+        e = lambda ano, ponto: {"ano": ano, "turnos": [{"locais": [{"nome": "A", "ponto": ponto}]}]}
+        r = c.herdar_pontos([e(2012, [1, 1]), e(2022, [2, 2]), e(2026, None)])
+        self.assertEqual([x["turnos"][0]["locais"][0]["ponto"] for x in r], [[1, 1], [2, 2], [2, 2]])
+
+    def test_local_sem_posicao(self):
+        base = {"NR_LOCAL_VOTACAO": "1", "NM_LOCAL_VOTACAO": "A  B"}
+        self.assertIsNone(c.ler_locais([{**base, "NR_LATITUDE": "-1", "NR_LONGITUDE": "-1"}])["1"]["ponto"])
+        self.assertEqual(c.ler_locais([{**base, "NR_LATITUDE": "-3.39641", "NR_LONGITUDE": "-57.70869"}])["1"], {"nome": "A B", "ponto": [-57.7087, -3.3964]})
+
+
+class Emendas(unittest.TestCase):
+    def test_vale_o_relatorio_mais_novo_e_o_texto_livre_nao_passa(self):
+        plano = {"id_plano_acao": 1, "ano_plano_acao": 2023, "nome_parlamentar_emenda_plano_acao": "Fulano", "situacao_plano_acao": "CIENTE",
+                 "codigo_descricao_areas_politicas_publicas_plano_acao": "15-Urbanismo / 451-Infraestrutura Urbana , 10-Saúde / 301-Atenção Básica",
+                 "valor_custeio_plano_acao": 10.0, "valor_investimento_plano_acao": 5.5, "objeto_executor": "acusação a Beltrano"}
+        r = lambda dia, v: {"id_plano_acao": 1, "data_e_hora_relatorio_gestao_novo": dia + "T10:00:00", "valor_executado_relatorio_gestao_novo": v}
+        [e, impedida] = c.ler_especiais([plano, {**plano, "id_plano_acao": 2, "ano_plano_acao": 2022, "situacao_plano_acao": "IMPEDIDO"}], [r("2026-07-01", 8.0), r("2025-07-01", 2.0)])
+        self.assertEqual(e, {"ano": 2023, "autor": "FULANO", "areas": ["Infraestrutura Urbana", "Atenção Básica"], "valor": 15.5, "impedida": False,
+                             "executado": 8.0, "declarado_em": "2026-07-01"})
+        self.assertEqual((impedida["impedida"], impedida["executado"]), (True, None))
+
+
 class Assistencia(unittest.TestCase):
     def test_fica_o_ultimo_mes_de_cada_campo(self):
         r = c.ler_assistencia([

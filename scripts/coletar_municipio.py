@@ -33,7 +33,7 @@ from datetime import date, timedelta
 from urllib.parse import quote, urlencode
 
 from coletar_escolas import (DESTINO, ErroDados, abrir, escolas_ativas, exigir, ler_json, ler_zip, listar_links,
-                             resumir)
+                             registrar_coleta, resumir)
 
 MAUES = "1302900"
 MUNICIPIOS = {MAUES: "Maués", "1301902": "Itacoatiara", "1303403": "Parintins"}
@@ -1245,6 +1245,101 @@ def validar_eleicoes(doc):
             exigir(sum(c["eleito"] for c in e["prefeito"]) == 1, f'eleições {e["ano"]}: esperava um prefeito eleito')
 
 
+# ---------- votos por local de votação e seção (TSE) ----------
+
+PRIMEIRA_SECAO = 2012  # o primeiro ano em que o TSE publica também os locais
+CARGO_DA_SECAO = {0: "Prefeito", 2: "Governador"}  # resto do ano por 4
+
+
+def linhas_do_zip(url):
+    """Só as linhas de Maués: o arquivo de locais é do Brasil inteiro."""
+    with baixado(url) as tmp, zipfile.ZipFile(tmp) as z:
+        nome = next(n for n in z.namelist() if n.endswith(".csv"))
+        with z.open(nome) as f:
+            yield from (x for x in csv.DictReader(linhas_da_cidade(io.TextIOWrapper(f, "latin-1")), delimiter=";") if x["NM_MUNICIPIO"] == "MAUÉS")
+
+
+def ler_locais(linhas):
+    """{número do local: nome e ponto}. O TSE usa -1 quando não tem a localização."""
+    locais = {}
+    for x in linhas:
+        ponto = [float(x.get(c, "-1").replace(",", ".") or -1) for c in ("NR_LONGITUDE", "NR_LATITUDE")]
+        locais[x["NR_LOCAL_VOTACAO"]] = {"nome": " ".join(x["NM_LOCAL_VOTACAO"].split()),
+                                         "ponto": [round(v, 4) for v in ponto] if -1 not in ponto and any(ponto) else None}
+    return locais
+
+
+def somar_secoes(linhas, cargo, locais):
+    """Um bloco por turno: candidaturas na ordem dos votos e, em cada seção, os votos na mesma ordem, mais brancos e nulos."""
+    turnos = {}
+    for x in linhas:
+        # Em 2016 a fonte escreve tudo em maiúsculas.
+        if x["DS_CARGO"].title() != cargo or x["NM_TIPO_ELEICAO"].lower() != "eleição ordinária":
+            continue
+        t = turnos.setdefault(int(x["NR_TURNO"]), {"nomes": {}, "total": defaultdict(int), "secoes": defaultdict(lambda: defaultdict(int))})
+        numero, votos = int(x["NR_VOTAVEL"]), int(x["QT_VOTOS"])
+        if numero not in (95, 96):
+            t["nomes"][numero] = " ".join(x["NM_VOTAVEL"].title().split())
+            t["total"][numero] += votos
+        t["secoes"][x["NR_LOCAL_VOTACAO"], int(x["NR_SECAO"])][numero] += votos
+        # O arquivo de locais pode sair depois do de votos, que também traz o nome.
+        locais.setdefault(x["NR_LOCAL_VOTACAO"], {"nome": " ".join(x["NM_LOCAL_VOTACAO"].split()), "ponto": None})
+    saida = []
+    for turno, t in sorted(turnos.items()):
+        ordem = sorted(t["total"], key=lambda n: (-t["total"][n], n))
+        por_local = defaultdict(list)
+        for (local, secao), v in sorted(t["secoes"].items(), key=lambda i: i[0][1]):
+            por_local[local].append([secao, *(v[n] for n in [*ordem, 95, 96])])
+        saida.append({"turno": turno, "candidaturas": [{"numero": n, "nome": t["nomes"][n]} for n in ordem],
+                      "locais": [{**locais[k], "secoes": s} for k, s in por_local.items()]})
+    return saida
+
+
+def herdar_pontos(eleicoes):
+    """Local sem posição na fonte usa a do local de mesmo nome na eleição mais próxima. Em 2026 o TSE não publicou nenhuma."""
+    for e in eleicoes:
+        conhecidos = {l["nome"]: l["ponto"] for outra in sorted(eleicoes, key=lambda o: -abs(o["ano"] - e["ano"]))
+                      for t in outra["turnos"] for l in t["locais"] if l["ponto"]}
+        for t in e["turnos"]:
+            for l in t["locais"]:
+                l["ponto"] = l["ponto"] or conhecidos.get(l["nome"])
+    return eleicoes
+
+
+def coletar_secoes():
+    anterior = ler_json(DESTINO / "secoes.json")
+    prontas = {e["ano"]: e for e in anterior["eleicoes"]} if anterior else {}
+    eleicoes = []
+    for ano in range(PRIMEIRA_SECAO, date.today().year + 1, 2):
+        if ano in prontas and ano < date.today().year:
+            eleicoes.append(prontas[ano])
+            continue
+        votos = f"{TSE}/votacao_secao/votacao_secao_{ano}_AM.zip"
+        if not existe(votos):
+            continue
+        locais = ler_locais(linhas_do_zip(f"{TSE}/eleitorado_locais_votacao/eleitorado_local_votacao_{ano}.zip"))
+        cargo = CARGO_DA_SECAO[ano % 4]
+        turnos = somar_secoes(linhas_do_zip(votos), cargo, locais)
+        exigir(turnos, f"seções {ano}: Maués não aparece")
+        eleicoes.append({"ano": ano, "cargo": cargo, "turnos": turnos})
+        print(f"  seções {ano}", file=sys.stderr, flush=True)
+    return {"meta": meta("Tribunal Superior Eleitoral, votação por seção", "https://dadosabertos.tse.jus.br/",
+                         f'{eleicoes[0]["ano"]}-{eleicoes[-1]["ano"]}'), "eleicoes": herdar_pontos(eleicoes)}
+
+
+def validar_secoes(doc):
+    """Confere com o resultado oficial do município, que vem de outro arquivo do TSE."""
+    oficiais = {e["ano"]: e["prefeito"] for e in ler_json(DESTINO / "eleicoes.json")["eleicoes"]}
+    exigir(len(doc["eleicoes"]) >= 7, "seções: eleições faltando")
+    for e in doc["eleicoes"]:
+        for t in e["turnos"]:
+            total = [sum(s[i + 1] for l in t["locais"] for s in l["secoes"]) for i in range(len(t["candidaturas"]))]
+            exigir(len(t["locais"]) >= 15 and 8_000 < sum(total) < 60_000, f'seções {e["ano"]}: total fora do esperado')
+            if e["cargo"] == "Prefeito":
+                vencedor = max(c["votos"] for c in oficiais[e["ano"]] if c["turno"] == t["turno"])
+                exigir(vencedor in total, f'seções {e["ano"]}: votos do primeiro lugar não batem com o resultado oficial')
+
+
 # ---------- energia: horas sem luz (ANEEL) ----------
 
 ANEEL = "https://dadosabertos.aneel.gov.br"
@@ -1553,6 +1648,71 @@ def validar_repasses(doc):
            "emendas: destino que não é órgão municipal")
 
 
+# ---------- para que foi cada emenda, e o que já foi declarado como feito ----------
+
+ESPECIAIS = "https://api.transferegov.gestao.gov.br/transferenciasespeciais"
+
+
+def dia_iso(texto):
+    return "-".join(reversed(texto.split("/"))) if re.fullmatch(r"\d\d/\d\d/\d{4}", texto) else None
+
+
+def ler_especiais(planos, relatorios):
+    """Emendas que caem direto na conta da prefeitura.
+
+    O texto livre do objeto fica de fora de propósito: em Maués ele traz acusações a pessoas pelo nome.
+    """
+    mais_novo = {}
+    for r in sorted(relatorios, key=lambda r: r["data_e_hora_relatorio_gestao_novo"]):
+        mais_novo[r["id_plano_acao"]] = r
+    saida = []
+    for p in planos:
+        r = mais_novo.get(p["id_plano_acao"])
+        areas = re.findall(r"/ \d+-([^,]+)", p["codigo_descricao_areas_politicas_publicas_plano_acao"] or "")
+        saida.append({
+            "ano": p["ano_plano_acao"], "autor": p["nome_parlamentar_emenda_plano_acao"].strip().upper(), "areas": [a.strip() for a in areas],
+            "valor": round(p["valor_custeio_plano_acao"] + p["valor_investimento_plano_acao"], 2), "impedida": p["situacao_plano_acao"] == "IMPEDIDO",
+            "executado": r and round(r["valor_executado_relatorio_gestao_novo"], 2), "declarado_em": r and r["data_e_hora_relatorio_gestao_novo"][:10]})
+    return sorted(saida, key=lambda e: (-e["ano"], -e["valor"]))
+
+
+def ler_convenios(linhas):
+    unicos = {x["Número Convênio"]: x for x in csv.DictReader(linhas_da_cidade(linhas), delimiter=";") if x["Convenente"].strip() == "MUNICIPIO DE MAUES"}
+    return sorted(({"numero": n, "publicado": dia_iso(x["Data Publicação Convênio"]), "objeto": x["Objeto Convênio"].strip(),
+                    "valor": float(x["Valor Convênio"].replace(",", "."))} for n, x in unicos.items()), key=lambda c: c["publicado"] or "", reverse=True)
+
+
+def ler_parcerias(linhas):
+    """O código da parceria pode aparecer em mais de uma emenda: cada linha é uma parte do dinheiro."""
+    return sorted(({"autor": x["Autor da Emenda"].strip(), "destino": x["Beneficiário (Ente Recebedor)"].strip(), "objeto": " ".join(x["Objeto"].split()),
+                    "situacao": x["Situação da Parceria"].strip(), "inicio": dia_iso(x["Início Período Execução"]), "fim": dia_iso(x["Fim Período Execução"]),
+                    "valor": float(x["Valor (R$)"].replace(",", "."))}
+                   for x in csv.DictReader(linhas_da_cidade(linhas), delimiter=";") if x["UF"] == "AM" and x["Município"] == "MAUÉS"
+                   and do_municipio(x["Beneficiário (Ente Recebedor)"])), key=lambda p: p["inicio"] or "", reverse=True)
+
+
+def coletar_emendas():
+    planos = baixar_json(f"{ESPECIAIS}/plano_acao_especial?cnpj_beneficiario_plano_acao=eq.{CNPJ_PREFEITURA}")
+    exigir(planos, "emendas: a prefeitura não aparece no TransfereGov")
+    relatorios = baixar_json(f"{ESPECIAIS}/relatorio_gestao_novo_especial?id_plano_acao=in.({','.join(str(p['id_plano_acao']) for p in planos)})")
+    with abrir_cgu("emendas-parlamentares/UNICO") as z:
+        with z.open("EmendasParlamentares_Convenios.csv") as f:
+            convenios = ler_convenios(io.TextIOWrapper(f, "latin-1"))
+        with z.open("EmendasParlamentares_Parcerias.csv") as f:
+            parcerias = ler_parcerias(io.TextIOWrapper(f, "latin-1"))
+    especiais = ler_especiais(planos, relatorios)
+    return {"meta": meta("TransfereGov e Portal da Transparência (CGU)", "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares",
+                         f"{min(c['publicado'] for c in convenios if c['publicado'])[:4]}-{date.today().year}"),
+            "especiais": especiais, "convenios": convenios, "parcerias": parcerias}
+
+
+def validar_emendas(doc):
+    exigir(doc["especiais"] and doc["convenios"] and doc["parcerias"], "emendas: uma das listas veio vazia")
+    exigir(all(0 < e["valor"] < 50_000_000 for lista in ("especiais", "convenios", "parcerias") for e in doc[lista]), "emendas: valor fora do esperado")
+    exigir(all(set(e) == {"ano", "autor", "areas", "valor", "impedida", "executado", "declarado_em"} for e in doc["especiais"]), "emendas: campo inesperado")
+    exigir(all(e["executado"] is None or 0 <= e["executado"] <= e["valor"] * 1.5 for e in doc["especiais"]), "emendas: executado fora do esperado")
+
+
 # ---------- compras da prefeitura (PNCP) ----------
 
 PNCP = "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao"
@@ -1663,11 +1823,13 @@ PARTES = {
     "assistencia": (coletar_assistencia, validar_assistencia),
     "caged": (coletar_caged, validar_caged),
     "eleicoes": (coletar_eleicoes, validar_eleicoes),
+    "secoes": (coletar_secoes, validar_secoes),
     "energia": (coletar_energia, validar_energia),
     "seguranca": (coletar_seguranca, validar_seguranca),
     "infraestrutura": (coletar_infraestrutura, validar_infraestrutura),
     "vizinhos": (coletar_vizinhos, validar_vizinhos),
     "repasses": (coletar_repasses, validar_repasses),
+    "emendas": (coletar_emendas, validar_emendas),
     "compras": (coletar_compras, validar_compras),
     "locais": (coletar_locais, validar_locais),
 }
@@ -1680,6 +1842,7 @@ def main(argumentos):
     for nome in pedidas:
         coletar, validar = PARTES[nome]
         arquivo = DESTINO / f"{nome}.json"
+        inicio, deu_certo = time.monotonic(), False
         try:
             if "--validar" in argumentos:
                 doc = ler_json(arquivo)
@@ -1689,10 +1852,14 @@ def main(argumentos):
                 doc = coletar()
                 validar(doc)
                 arquivo.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
+                deu_certo = True
         except Exception as erro:  # uma fonte fora do ar ou que mudou de formato não derruba as outras
             falhas.append(nome)
             print(f"ERRO em {nome}: {type(erro).__name__}: {erro}", file=sys.stderr)
             continue
+        finally:
+            if "--validar" not in argumentos:
+                registrar_coleta(nome, time.monotonic() - inicio, deu_certo)
         for aviso in quedas_bruscas(doc):
             print(f"aviso: {nome}: {aviso}")
         print(f"{nome}: dados válidos")

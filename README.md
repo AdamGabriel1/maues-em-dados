@@ -49,6 +49,11 @@ Projeto independente, sem vínculo com a Prefeitura ou com o INEP.
 | Pedido de informação à prefeitura (Fala.BR) | Pronto |
 | Cartões em imagem para WhatsApp | Prontos |
 | Mapa das escolas e das unidades de saúde | Pronto |
+| História de cada escola, ano a ano | Pronta |
+| Votos por local de votação e seção, com mapa | Prontos |
+| Finalidade e execução declarada das emendas | Pronta |
+| Duração das coletas e execuções do GitHub | Prontas, no Monitor |
+| Imagens das páginas para redes sociais | `npm run capturas` |
 | Uso offline e instalação como aplicativo | Pronto, depois da primeira visita |
 | Tema escuro (segue o aparelho), impressão e link para uma busca de escolas | Pronto |
 

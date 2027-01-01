@@ -1,3 +1,4 @@
+import { Coletas, Execucoes } from './Bastidores.tsx'
 import { data, desatualizado, type Dados, type Meta } from './dados.ts'
 
 export default function Monitor(dados: Dados) {
@@ -46,6 +47,8 @@ export default function Monitor(dados: Dados) {
           </tbody>
         </table>
       </div>
+      <Coletas />
+      <Execucoes />
     </>
   )
 }

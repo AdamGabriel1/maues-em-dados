@@ -32,6 +32,13 @@ INFRA = {
     "internet": "IN_INTERNET", "agua_potavel": "IN_AGUA_POTAVEL", "energia_rede": "IN_ENERGIA_REDE_PUBLICA",
     "biblioteca": "IN_BIBLIOTECA", "quadra": "IN_QUADRA_ESPORTES", "informatica": "IN_LABORATORIO_INFORMATICA",
 }
+# Para o histórico por escola: pergunta do censo e se ela vem negada ("não tem água").
+# Banheiro mudou de nome: antes era "dentro" e "fora" do prédio.
+ITENS = {
+    "internet": (["IN_INTERNET"], False), "agua": (["IN_AGUA_INEXISTENTE"], True), "energia": (["IN_ENERGIA_INEXISTENTE"], True),
+    "esgoto": (["IN_ESGOTO_INEXISTENTE"], True), "banheiro": (["IN_BANHEIRO", "IN_BANHEIRO_DENTRO_PREDIO", "IN_BANHEIRO_FORA_PREDIO"], False),
+    "biblioteca": (["IN_BIBLIOTECA"], False), "quadra": (["IN_QUADRA_ESPORTES"], False), "informatica": (["IN_LABORATORIO_INFORMATICA"], False),
+}
 CAMPOS_META = {"fonte", "url", "ano_referencia", "coletado_em", "verificado_em"}
 CAMPOS_ESCOLA = {"codigo", "nome", "rede", "zona", "terra_indigena", "matriculas", "etapas", "infra"}
 VARIACAO_MAXIMA = 0.15  # a maior entre 2007 e 2025 foi 8,4%
@@ -81,17 +88,24 @@ def versao_do_arquivo(url):
 
 
 def baixar(url):
+    """Arquivo inteiro. O servidor do INEP às vezes corta no meio: recomeça até 4 vezes."""
     arquivo = tempfile.TemporaryFile()
-    with abrir(url) as resposta:
-        esperado = int(resposta.headers["Content-Length"])
+    for tentativa in range(4):
+        arquivo.seek(0)
+        arquivo.truncate()
         try:
-            while bloco := resposta.read(1 << 20):
-                arquivo.write(bloco)
-        except OSError as erro:
-            raise ErroDados(f"download interrompido: {url}: {erro}") from erro
-    exigir(arquivo.tell() == esperado, f"download incompleto: {url}")
-    arquivo.seek(0)
-    return arquivo
+            with abrir(url) as resposta:
+                esperado = int(resposta.headers["Content-Length"])
+                while bloco := resposta.read(1 << 20):
+                    arquivo.write(bloco)
+            exigir(arquivo.tell() == esperado, f"download incompleto: {url}")
+            arquivo.seek(0)
+            return arquivo
+        except (OSError, ErroDados) as erro:
+            if tentativa == 3:
+                arquivo.close()
+                raise ErroDados(f"download interrompido: {url}: {erro}") from erro
+            time.sleep(5 * (tentativa + 1))
 
 
 # ---------- leitura e limpeza ----------
@@ -168,6 +182,36 @@ def resumir(escolas, ano):
     }
 
 
+def sinais(linha):
+    """Um caractere por item: 1 tem, 0 não tem, - a pergunta não foi feita ou ficou sem resposta."""
+    saida = ""
+    for colunas, negada in ITENS.values():
+        valores = {linha.get(c, "").strip() for c in colunas} & {"0", "1"}
+        saida += "-" if not valores else str(int(("1" in valores) != negada))
+    return saida
+
+
+def historico_do_ano(linhas):
+    return {l["CO_ENTIDADE"].strip(): [int(l["QT_MAT_BAS"]), sinais(l)] for l in linhas if l["TP_SITUACAO_FUNCIONAMENTO"].strip() == ATIVA}
+
+
+def validar_historico(historico, serie):
+    exigir(historico["itens"] == list(ITENS), "histórico: itens mudaram")
+    exigir(list(historico["anos"]) == [str(d["ano"]) for d in serie["dados"]], "histórico: anos diferentes da série")
+    for d in serie["dados"]:
+        escolas = historico["anos"][str(d["ano"])]
+        exigir((len(escolas), sum(m for m, _ in escolas.values())) == (d["escolas"], d["matriculas"]), f'histórico {d["ano"]}: não bate com a série')
+        exigir(set(escolas) <= set(historico["nomes"]), f'histórico {d["ano"]}: escola sem nome')
+
+
+def registrar_coleta(nome, segundos, deu_certo, destino=DESTINO):
+    """Anota duração e resultado de cada coleta, para a página do monitor. Guarda as 12 últimas de cada parte."""
+    arquivo = destino / "coletas.json"
+    partes = (ler_json(arquivo) or {"partes": {}})["partes"]
+    partes[nome] = [*partes.get(nome, []), [date.today().isoformat(), round(segundos), deu_certo]][-12:]
+    arquivo.write_text(json.dumps({"partes": dict(sorted(partes.items()))}, separators=(",", ":")) + "\n", "utf-8")
+
+
 # ---------- validação e gravação ----------
 
 def validar_saida(escolas, serie):
@@ -198,19 +242,25 @@ def coletar(destino=DESTINO, listar=listar_links):
     hoje = date.today().isoformat()
     antiga, lista = ler_json(destino / "escolas-serie.json"), None
     guardados = {d["ano"]: d for d in antiga["dados"]} if antiga else {}
+    historico = ler_json(destino / "escolas-historico.json") or {"nomes": {}, "anos": {}}
+    if historico.get("itens") != list(ITENS):
+        historico["anos"] = {}
     links = listar()
     ultimo, dados = max(links), []
     for ano, url in links.items():
         versao = versao_do_arquivo(url)
         origem = {"url": url, "versao": versao, "coletado_em": hoje}
         atual = guardados.get(ano)
-        if atual and atual["origem"]["versao"] == versao and atual["origem"]["url"] == url:
+        if atual and atual["origem"]["versao"] == versao and atual["origem"]["url"] == url and str(ano) in historico["anos"]:
             print(f"{ano}: sem mudança")
             dados.append(atual)
             continue
         print(f"{ano}: baixando", flush=True)
         with baixar(url) as arquivo:
-            escolas = escolas_ativas(ler_zip(arquivo), ano)
+            linhas = ler_zip(arquivo)
+        escolas = escolas_ativas(linhas, ano)
+        historico["anos"][str(ano)] = historico_do_ano(linhas)
+        historico["nomes"] |= {e["codigo"]: e["nome"] for e in escolas if ano == ultimo or e["codigo"] not in historico["nomes"]}
         dados.append({**resumir(escolas, ano), "origem": origem})
         if ano == ultimo:
             lista = escolas
@@ -226,16 +276,26 @@ def coletar(destino=DESTINO, listar=listar_links):
                                "dados": dados},
     }
     validar_saida(*docs.values())
+    docs["escolas-historico.json"] = {"meta": docs["escolas-serie.json"]["meta"], "itens": list(ITENS), "nomes": historico["nomes"],
+                                      "anos": dict(sorted(historico["anos"].items()))}
+    validar_historico(docs["escolas-historico.json"], docs["escolas-serie.json"])
     for nome, doc in docs.items():
-        (destino / nome).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", "utf-8")
+        (destino / nome).write_text(json.dumps(doc, ensure_ascii=False, **({"separators": (",", ":")} if "historico" in nome else {"indent": 1})) + "\n", "utf-8")
 
 
 def main():
     try:
         if "--validar" in sys.argv:
-            validar_saida(ler_json(DESTINO / "escolas.json"), ler_json(DESTINO / "escolas-serie.json"))
+            serie = ler_json(DESTINO / "escolas-serie.json")
+            validar_saida(ler_json(DESTINO / "escolas.json"), serie)
+            validar_historico(ler_json(DESTINO / "escolas-historico.json"), serie)
         else:
-            coletar()
+            inicio, deu_certo = time.monotonic(), False
+            try:
+                coletar()
+                deu_certo = True
+            finally:
+                registrar_coleta("escolas", time.monotonic() - inicio, deu_certo)
     except (ErroDados, OSError, zipfile.BadZipFile, KeyError, TypeError, ValueError) as erro:
         sys.exit(f"ERRO: {type(erro).__name__}: {erro}\nNenhum arquivo foi alterado.")
     print("Dados válidos.")

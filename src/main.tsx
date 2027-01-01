@@ -36,6 +36,9 @@ const paginas = {
   Pedido: () => import('./Pedido.tsx'),
   Cartoes: () => import('./Cartoes.tsx'),
   Mapa: () => import('./Mapa.tsx'),
+  Historia: () => import('./Historia.tsx'),
+  Votos: () => import('./Votos.tsx'),
+  Emendas: () => import('./Emendas.tsx'),
 }
 const Economia = lazy(() => paginas.Economia().catch(() => ({ default: SemConexao })))
 const Saneamento = lazy(() => paginas.Saneamento().catch(() => ({ default: SemConexao })))
@@ -49,6 +52,9 @@ const Metas = lazy(() => paginas.Metas().catch(() => ({ default: SemConexao })))
 const Pedido = lazy(() => paginas.Pedido().catch(() => ({ default: SemConexao })))
 const Cartoes = lazy(() => paginas.Cartoes().catch(() => ({ default: SemConexao })))
 const Mapa = lazy(() => paginas.Mapa().catch(() => ({ default: SemConexao })))
+const Historia = lazy(() => paginas.Historia().catch(() => ({ default: SemConexao })))
+const Votos = lazy(() => paginas.Votos().catch(() => ({ default: SemConexao })))
+const Emendas = lazy(() => paginas.Emendas().catch(() => ({ default: SemConexao })))
 const Populacao = lazy(() => paginas.Populacao().catch(() => ({ default: SemConexao })))
 const Queimadas = lazy(() => paginas.Queimadas().catch(() => ({ default: SemConexao })))
 const Rios = lazy(() => paginas.Rios().catch(() => ({ default: SemConexao })))
@@ -66,9 +72,9 @@ const Monitor = lazy(() => paginas.Monitor().catch(() => ({ default: SemConexao 
 /** O menu tem duas linhas: os temas e, abaixo, as páginas do tema aberto. */
 const MENU: [string, Record<string, string>][] = [
   ['Início', { '/': 'Visão geral', '/comparar': 'Comparar', '/mudancas': 'O que mudou', '/metas': 'Metas', '/boletim': 'Boletim', '/cartoes': 'Cartões', '/aula': 'Sala de aula', '/guia': 'Guia' }],
-  ['Pessoas', { '/populacao': 'População', '/escolas': 'Escolas', '/saude': 'Saúde', '/assistencia': 'Assistência', '/mapa': 'Mapa' }],
-  ['Economia', { '/economia': 'Economia', '/orcamento': 'Orçamento', '/dinheiro': 'Cadê o dinheiro', '/guarana': 'Guaraná' }],
-  ['Cidade', { '/prazos': 'Prazos', '/pedido': 'Pergunte', '/saneamento': 'Saneamento', '/infraestrutura': 'Luz e internet', '/eleicoes': 'Eleições', '/servicos': 'Telefones' }],
+  ['Pessoas', { '/populacao': 'População', '/escolas': 'Escolas', '/historia': 'Escola por escola', '/saude': 'Saúde', '/assistencia': 'Assistência', '/mapa': 'Mapa' }],
+  ['Economia', { '/economia': 'Economia', '/orcamento': 'Orçamento', '/dinheiro': 'Cadê o dinheiro', '/emendas': 'Emendas', '/guarana': 'Guaraná' }],
+  ['Cidade', { '/prazos': 'Prazos', '/pedido': 'Pergunte', '/saneamento': 'Saneamento', '/infraestrutura': 'Luz e internet', '/eleicoes': 'Eleições', '/votos': 'Votos por lugar', '/servicos': 'Telefones' }],
   ['Ambiente', { '/rios': 'Rios', '/chuva': 'Chuva', '/queimadas': 'Queimadas', '/calendario': 'Calendário' }],
   ['Fontes', { '/fontes': 'Fontes', '/monitor': 'Monitor' }],
 ]
@@ -158,6 +164,9 @@ function Site() {
             <Route path="/pedido" element={<Pedido {...dados} />} />
             <Route path="/cartoes" element={<Cartoes {...dados} />} />
             <Route path="/mapa" element={<Mapa {...dados} />} />
+            <Route path="/historia" element={<Historia />} />
+            <Route path="/votos" element={<Votos {...dados} />} />
+            <Route path="/emendas" element={<Emendas />} />
             <Route path="/rios" element={<Rios {...dados} />} />
             <Route path="/queimadas" element={<Queimadas {...dados} />} />
             <Route path="/chuva" element={<Chuva {...dados} />} />

@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\" \"scripts/*.test.mjs\"",
     "build": "tsc --noEmit && vite build && node scripts/api.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "capturas": "node scripts/capturas.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

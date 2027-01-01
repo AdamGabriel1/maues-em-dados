@@ -98,6 +98,18 @@ export default function Fontes({ escolas, serie, populacao, orcamento, rio, quei
         <li>Só entram compras feitas com o CNPJ da prefeitura. O SAAE e a Câmara têm outros.</li>
       </ul>
 
+      <h2>Escola por escola, votos e emendas</h2>
+      <p>
+        O histórico das escolas junta os censos desde 2007. Cada ano só conta a pergunta que foi respondida. Banheiro soma as versões antigas da pergunta.
+      </p>
+      <p>
+        Os votos vêm do arquivo de votação por seção do TSE. Conferimos o total do primeiro lugar para prefeito com o resultado oficial do município.
+      </p>
+      <p>
+        Nas emendas, juntamos o TransfereGov e o Portal da Transparência. Deixamos de fora o texto livre que a prefeitura escreve no plano de trabalho, porque
+        ele pode citar pessoas. Ele está na fonte.
+      </p>
+
       <h2>Mapa, metas e prazos</h2>
       <p>
         O Censo Escolar não publica a localização das escolas. Usamos a base do <a href={locais.meta.url}>geobr, do Ipea</a>, de 2023, e as coordenadas que as

@@ -60,7 +60,7 @@ export default function Dinheiro({ repasses, compras }: Dados) {
       <dl>{itens.map((i) => <div key={i.nome}><dt><strong>{i.nome}</strong></dt><dd className="explica">{PARA_QUE[i.nome]}</dd></div>)}</dl>
 
       <h2>Emendas parlamentares</h2>
-      <p>Emenda é a parte do orçamento federal que deputados, senadores e bancadas escolhem para onde vai. Estes valores já estão somados nos repasses acima.</p>
+      <p>Emenda é a parte do orçamento federal que deputados, senadores e bancadas escolhem para onde vai. Estes valores já estão somados nos repasses acima. <Link to="/emendas">Ver para que foi cada uma</Link></p>
       <p>{seletor('Ano do pagamento', anoEmenda, anosEmendas, setAnoEmenda)}</p>
       <Grafico
         titulo={`Emendas pagas a Maués em ${anoEmenda}, por autor`} meta={{ ...repasses.meta, ano_referencia: anoEmenda }} arquivo={`maues-emendas-${anoEmenda}`}

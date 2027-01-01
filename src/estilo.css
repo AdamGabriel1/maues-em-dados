@@ -220,3 +220,11 @@ main label .solto { max-width: 100%; }
 label:has(> select.solto) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; max-width: 100%; }
 label > select.solto { margin-left: 0; }
 .rolagem + .botoes, .botoes + .legenda { margin-top: 1rem; }
+
+.voto { fill: var(--c3); fill-opacity: .55; stroke: var(--papel); vector-effect: non-scaling-stroke; }
+.voto.primeiro { fill: var(--rio); fill-opacity: .8; }
+.l-primeiro::before { background: var(--rio) !important; }
+.l-outro::before { background: var(--c3) !important; }
+.sinais-ano .tem { color: var(--rio); font-weight: 700; }
+.filtros.dois { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin-bottom: 1rem; }
+.filtros.dois > * { grid-column: auto; min-width: 0; }
